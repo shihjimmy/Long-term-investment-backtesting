@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1240e0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="正二回測"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>正二 70/30 回測</title>
+<meta name="claude:search" content="台股定期定額回測小工具，仿 YP 指投網的操作方式：選期間、填每月投入金額、勾選要比較的策略（0050 原型、正二 70% 加現金 30% 偏離再平衡、正二 100%、自訂比例），按下回測後用一張比較表列出總投入、期末金額、總報酬、年化報酬、最大回落與波動，附資產成長曲線、再平衡紀錄，以及「本月該買多少」的三步驟計算器。白底卡片、藍色主色。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b0e17);--card:light-dark(#fff,#141927);--ink:light-dark(#111827,#e8ecf6);--mut:light-dark(#5b6476,#9aa3b8);--line:light-dark(#e2e6ef,#262d40);--soft:light-dark(#eef2ff,#1a2140);--pri:light-dark(#1240e0,#7d9bff);--red:light-dark(#d1342f,#ff7a73);--grn:light-dark(#0f8a4b,#4fd08b);
+--c0:light-dark(#6b7280,#aeb4c2);--c1:light-dark(#1240e0,#7d9bff);--c2:light-dark(#e8590c,#ff9a52);--c3:light-dark(#8b3fd1,#c69bff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+html{-webkit-text-size-adjust:100%}button,label,select{-webkit-tap-highlight-color:transparent}
+h1{font-size:24px;margin:4px 0 4px;letter-spacing:.01em}.sub{color:var(--mut);margin:0 0 16px}
+.tabs{display:flex;gap:0;margin:0 -14px 14px;padding:0 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}
+.tab{flex:1}
+.tab{border:0;background:none;color:var(--mut);font:600 15px/1 inherit;font-family:inherit;padding:12px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--pri);border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
+.card h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:13px;flex:none}
+label.f{display:block;font-size:13px;color:var(--mut);margin:0 0 4px}
+input[type=number],select{width:100%;font:16px Inter,"Noto Sans TC",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.g3,.g4{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:500 14px "Noto Sans TC",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 12px}
+.seg button{flex:1;border:0;background:var(--card);color:var(--ink);padding:10px 8px;font:500 14px "Noto Sans TC",sans-serif;cursor:pointer;line-height:1.35}
+.seg button small{display:block;color:var(--mut);font-size:12px}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--pri);box-shadow:inset 0 -3px 0 var(--pri)}
+.seg button[aria-pressed=true] small{color:var(--pri)}
+.strat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(max-width:640px){.strat{grid-template-columns:1fr}}
+.sopt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.sopt input{margin-top:5px;width:18px;height:18px;accent-color:var(--pri)}
+.sopt b{display:flex;align-items:center;gap:6px}.sopt span.d{display:block;font-size:13px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.inl{width:64px!important;display:inline-block;padding:4px 6px!important;font-size:14px!important}
+details.adv{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}details.adv summary{cursor:pointer;color:var(--pri);font-weight:500}
+.go{display:block;width:100%;margin-top:14px;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:13px;font:700 16px "Noto Sans TC",sans-serif;cursor:pointer}
+.say{background:var(--soft);border-radius:10px;padding:14px 16px;margin:0 0 14px;font-size:15.5px}
+.say p{margin:0 0 6px}.say p:last-child{margin:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12.5px;color:var(--mut);font-weight:600;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:5px}
+.chart{position:relative;height:340px}@media(max-width:640px){.chart{height:260px}
+ h1{font-size:21px}.card{padding:14px;border-radius:10px}.card h2{font-size:16px}
+ .seg button{padding:9px 6px;font-size:14px}.seg button small{font-size:11px}
+ .chip{padding:7px 11px;font-size:13.5px}
+ #tbl tr:first-child{display:none}#tbl,#tbl tbody,#tbl tr{display:block}
+ #tbl tr{border:1px solid var(--line);border-radius:10px;padding:4px 12px 8px;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+ #tbl td{display:flex;justify-content:space-between;border:0;padding:5px 0;white-space:normal;position:static;background:none}
+ #tbl td:first-child{grid-column:1/-1;font-weight:700;font-size:15px;border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:4px}
+ #tbl td:not(:first-child)::before{content:attr(data-l);color:var(--mut);font-weight:400;font-size:12.5px;margin-right:6px}
+ #logt{font-size:13px}#logt th,#logt td{padding:7px 5px}#logt th{white-space:normal}#logt th:nth-child(n+5),#logt td:nth-child(n+5){display:none}
+ #tbl td:first-child{display:block;text-align:left}
+ .say{font-size:14.5px;padding:12px}
+ .big{font-size:22px}}
+.chart svg{width:100%;height:100%;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 14px #0002;display:none;min-width:170px;z-index:2}
+.tip div{display:flex;justify-content:space-between;gap:12px}
+.how{font-size:14px;color:var(--mut);margin:10px 0 0;padding-left:18px}.how li{margin:2px 0}
+.ans{border:2px solid var(--pri);border-radius:12px;padding:16px;margin-top:4px}
+.big{font-size:26px;font-weight:700;color:var(--pri);margin:2px 0 6px;line-height:1.3}
+.bar{position:relative;height:16px;border-radius:8px;background:light-dark(#e9edf5,#222a3d);margin:24px 0 26px}
+#qHi span{top:auto;bottom:-19px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--pri)}
+.bar em{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red)}
+.bar em span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--red);font-style:normal;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}@media(max-width:640px){.kv{grid-template-columns:1fr 1fr}}
+.kv div{background:var(--soft);border-radius:8px;padding:8px 10px}.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:16px}
+.foot{font-size:13px;color:var(--mut)}.foot li{margin:3px 0}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<h1>正二 + 現金 定期定額回測</h1>
+<p class="sub">選期間 → 填金額 → 勾策略 → 看比較表。<span id="upd"></span></p>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">回測比較</button><button class="tab" role="tab" id="t2" aria-selected="false">本月怎麼做</button><button class="tab" role="tab" id="t3" aria-selected="false">名詞與說明</button></div>
+
+<section id="p1">
+<div class="card"><h2><span class="num">1</span>資料與期間</h2>
+<div class="seg" id="src"><button data-v="real" aria-pressed="true">真實價格<small>2015-12 起</small></button><button data-v="synth" aria-pressed="false">長期模擬<small>1997 起，含兩次崩盤</small></button></div>
+<div class="chips" id="pre"></div>
+<div class="grid g2"><div><label class="f" for="bS">開始（第一筆扣款月底）</label><select id="bS"></select></div><div><label class="f" for="bE">結束</label><select id="bE"></select></div></div>
+</div>
+
+<div class="card"><h2><span class="num">2</span>投入金額</h2>
+<div class="grid g2"><div><label class="f" for="bM">每月定期定額（元）</label><input id="bM" type="number" inputmode="numeric" min="0" step="1000" value="10000"></div>
+<div><label class="f" for="bL">第一個月加碼單筆（元）</label><input id="bL" type="number" inputmode="numeric" min="0" step="10000" value="0"></div></div>
+</div>
+
+<div class="card"><h2><span class="num">3</span>要比較的策略</h2>
+<div class="strat">
+<label class="sopt"><input type="checkbox" id="k0" checked><span><b><i class="dot" style="background:var(--c0)"></i><span id="n0">0050 定期定額</span></b><span class="d">每月全部買原型，不留現金。比較基準。</span></span></label>
+<label class="sopt"><input type="checkbox" id="k1" checked><span><b><i class="dot" style="background:var(--c1)"></i>正二 70% ＋ 現金 30%</b><span class="d">每月 70% 買正二、30% 存現金；比例偏離超過門檻才調回 70%。</span></span></label>
+<label class="sopt"><input type="checkbox" id="k2"><span><b><i class="dot" style="background:var(--c2)"></i>正二 100%</b><span class="d">每月全部買正二，不留現金。</span></span></label>
+<label class="sopt"><input type="checkbox" id="k3"><span><b><i class="dot" style="background:var(--c3)"></i>自訂：正二 <input class="inl" id="cW" type="number" inputmode="numeric" min="5" max="95" step="5" value="50">% ＋ 現金</b><span class="d">規則同 70/30，只是目標比例不同。</span></span></label>
+</div>
+<details class="adv"><summary>進階設定（不懂可以不動）</summary>
+<div class="grid g4" style="margin-top:10px">
+<div><label class="f" for="bB">偏離門檻（百分點）</label><input id="bB" type="number" inputmode="numeric" min="0" max="40" step="1" value="10"></div>
+<div><label class="f" for="bR">現金年利率 %</label><input id="bR" type="number" inputmode="decimal" min="0" max="6" step="0.1" value="1"></div>
+<div><label class="f" for="bX">模擬正二額外成本 %/年</label><input id="bX" type="number" inputmode="decimal" min="-5" max="5" step="0.5" value="0"></div>
+<div><label class="f" for="bY">再平衡方式</label><select id="bY"><option value="band">偏離才調（建議）</option><option value="year">每 12 個月固定調</option><option value="buy">偏離時只用現金加碼、不賣</option></select></div>
+</div>
+<p class="hint">門檻 10 代表正二比例跑出 60%–80% 才調整。額外成本只影響「長期模擬」：填 +3 代表假設正二每年比模型多虧 3%（壓力測試）。</p>
+</details>
+<button class="go" id="go">開始回測</button>
+</div>
+
+<div id="res" hidden>
+<div class="card"><h2>回測結果</h2>
+<div class="say" id="say"></div>
+<div class="tw"><table id="tbl"></table></div>
+<p class="hint">粗體＝該欄表現最好。年化報酬率已考慮「錢是每月陸續投入」，所以不能直接拿總報酬除以年數。各欄意思見上方「名詞與說明」分頁。</p>
+</div>
+
+<div class="card"><div class="ctl"><h2 style="margin:0">資產怎麼長大</h2>
+<div class="chips" style="margin:0" id="mode"><button class="chip" data-v="v" aria-pressed="true">帳戶金額</button><button class="chip" data-v="r" aria-pressed="false">賺賠 %</button><button class="chip" data-v="d" aria-pressed="false">從高點回落</button></div></div>
+<div class="ctl"><div class="legend" id="lg"></div><label id="lgw" style="font-size:13px;display:flex;gap:5px;align-items:center"><input type="checkbox" id="lgc">對數刻度（看長期建議勾）</label></div>
+<div class="chart" id="ch"><svg id="sv"></svg><div class="tip" id="tip"></div></div>
+<ul class="how" id="how"></ul>
+</div>
+
+<div class="card" id="logc"><h2>再平衡紀錄</h2>
+<div class="chips" id="logsel"></div>
+<div class="tw"><table id="logt"></table></div>
+<p class="hint" id="logh"></p>
+</div>
+</div>
+</section>
+
+<section id="p2" hidden>
+<div class="card"><h2><span class="num">1</span>你現在有多少</h2>
+<div class="grid g2"><div><label class="f" for="qA">正二目前市值（元）</label><input id="qA" type="number" inputmode="numeric" min="0" step="1000" value="420000"></div>
+<div><label class="f" for="qC">準備給正二用的現金（元）</label><input id="qC" type="number" inputmode="numeric" min="0" step="1000" value="250000"></div></div></div>
+<div class="card"><h2><span class="num">2</span>這個月要投入多少、規則是什麼</h2>
+<div class="grid g3"><div><label class="f" for="qM">本月新投入（元）</label><input id="qM" type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
+<div><label class="f" for="qW">正二目標比例 %</label><input id="qW" type="number" inputmode="numeric" min="5" max="100" step="5" value="70"></div>
+<div><label class="f" for="qB">偏離門檻（百分點）</label><input id="qB" type="number" inputmode="numeric" min="1" max="40" step="1" value="10"></div></div></div>
+<div class="card"><h2><span class="num">3</span>本月要做的事</h2>
+<div class="ans"><div class="big" id="qAct"></div><div id="qStat"></div>
+<div class="bar"><i id="qBar"></i><em id="qLo"><span id="qLoT"></span></em><em id="qHi"><span id="qHiT"></span></em></div>
+<div class="hint" id="qBarL"></div>
+<div class="kv"><div><small>做完後 正二</small><b id="qA2"></b></div><div><small>做完後 現金</small><b id="qC2"></b></div><div><small>做完後 正二比例</small><b id="qW2"></b></div>
+<div><small>正二要再跌多少才加碼</small><b id="qDn"></b></div><div><small>正二要再漲多少才賣</small><b id="qUp"></b></div><div><small>相當於持有台股</small><b id="qEx"></b></div></div></div>
+<p class="hint">「相當於持有台股」：正二約 2 倍曝險，70% 正二 ≈ 1.4 倍的大盤。下個月把新的市值再填一次即可。</p>
+</div>
+</section>
+
+<section id="p3" hidden>
+<div class="card"><h2>表格欄位怎麼看</h2><ul class="foot">
+<li><b>總投入</b>：你從口袋拿出來的錢，每月金額 × 月數（加上單筆）。</li>
+<li><b>期末金額</b>：結束那天帳戶的總價值（股票＋現金）。</li>
+<li><b>總報酬率</b>：期末金額 ÷ 總投入 − 1。</li>
+<li><b>年化報酬率</b>：把「每個月陸續投入」算進去之後，等於每年賺幾 %（內部報酬率 IRR）。比較不同策略主要看這欄。</li>
+<li><b>最大回落</b>：帳戶從最高點跌到最低點的最大跌幅。例如 −31% 代表曾經從 100 萬掉到 69 萬。這是你要撐得住的痛。</li>
+<li><b>最慘時帳面</b>：途中帳戶價值相對「當時已投入本金」最差是多少；負數代表那時候是虧錢的。</li>
+<li><b>年化波動率</b>：每月起伏有多大，換算成一年；越大代表越顛簸。</li>
+<li><b>再平衡次數</b>：比例跑出門檻、被調回目標的次數。</li></ul></div>
+<div class="card"><h2>規則與資料</h2><ul class="foot">
+<li>每月最後一個交易日扣款；先把當月錢分成正二與現金，再檢查比例是否超出門檻，超過就買賣調回目標。</li>
+<li>手續費 0.1425% × 6 折；賣出另加證交稅 0.1%。現金按年利率計息。</li>
+<li>真實價格：Yahoo Finance 的 0050 還原股價與 00631L 收盤價（月資料）。最後一筆是 2026-12-07。</li>
+<li>長期模擬：00631L 2014 年才上市，之前用加權指數加 3% 股息推算 0050，再用校準公式推算正二（考慮每日重設的耗損與費用）。校準在樣本外每年約有 6% 的誤差，結果只能當方向參考。高利率時期（1997–2008）期貨逆價差較小，這段模擬偏樂觀，可在進階設定加額外成本測試。</li>
+<li>只看月底價格，月中更深的跌幅看不到，真實最大回落通常更大。</li>
+<li>這是歷史回測，不代表未來，也不是投資建議。</li></ul></div>
+</section>
+</div>
+<script>{
+const P50=[10.9677,10.6517,11.0579,11.6718,11.1211,11.401,11.8162,12.5287,12.684,12.9673,13.2689,13.1044,13.1227,13.3968,13.6868,13.7897,13.9488,14.3136,15.0433,15.352,15.6539,15.2199,16.0785,15.5218,15.503,16.3867,15.9415,16.0577,15.4866,15.6318,15.7673,16.6991,16.9723,16.9626,15.1375,14.9813,14.7373,14.9627,15.6268,15.9287,16.6633,15.7878,16.2809,16.8055,16.6127,17.1708,18.2872,18.5713,19.6775,18.8499,18.5775,15.958,17.9174,17.6973,18.8394,21.9104,21.4882,21.7415,21.7415,23.9156,25.8048,27.6505,28.7721,29.0632,30.325,29.5701,29.9691,29.4187,30.3485,29.6349,29.3646,29.8403,31.4621,31.2793,30.6053,30.5169,28.4508,28.6828,25.5891,26.4881,26.45,23.2675,22.2778,26.1688,24.7856,27.2064,27.3214,27.9653,26.9994,29.0117,29.6902,30.0538,29.3304,28.6187,28.2687,30.6488,31.6054,32.0798,34.2169,37.6791,37.7866,39.6371,44.5201,43.4036,43.5236,44.1476,46.0316,44.9396,46.9796,48.9793,46.8381,42.0327,41.0229,43.7359,47.0669,50.5251,51.4562,56.6508,63.4626,61.1103,64.2957,72.1609,80.6592,71.9124,89.9526,104.7625,107.148,102.85,106.25,112.05,104.95,96.9,91.65],PL=[0.81682,0.79409,0.83545,0.92,0.83818,0.875,0.92182,1.04091,1.06545,1.11727,1.15773,1.13182,1.13682,1.18409,1.25182,1.27227,1.28955,1.35182,1.47773,1.54091,1.59818,1.53955,1.68091,1.59136,1.58955,1.75818,1.66182,1.69091,1.59636,1.64273,1.67,1.82636,1.85727,1.85,1.45,1.47955,1.42455,1.49545,1.62727,1.69682,1.83545,1.65864,1.76136,1.85909,1.81636,1.91727,2.14,2.19909,2.43409,2.22136,2.14818,1.54273,2.03136,2.03045,2.30909,2.90682,2.87273,2.87727,2.88636,3.51364,4.09091,4.41364,4.87273,5.19773,5.92955,5.54545,6.04773,5.78636,6.05,5.71818,5.725,5.98636,6.63636,6.26591,6.20227,6.225,5.47727,5.54318,4.47045,4.73636,4.80227,3.78182,3.49773,4.64091,4.21818,4.96818,5.08409,5.34091,5.12955,5.82955,6.14773,6.35682,6.01591,5.80909,5.53636,6.52273,6.87273,6.90909,7.73409,8.84773,8.925,9.64091,11.4,10.63409,10.45,10.40682,10.86591,10.32955,10.925,11.40455,10.83864,8.68182,7.74091,8.725,9.70455,11.14545,11.78864,13.49091,16.14091,15.3,16.49545,20.225,24.44773,19.26,28.61,36.94,38.42,33.7,35.82,38.99,34.16,27.73,24.7],TW=[10066,9827,8709,7313,7797,8187,8085,9203,9091,8304,7903,7549,7654,6550,6834,7166,7177,6418,5998,6319,6882,7371,7317,8467,7327,8158,7599,7855,7721,8449,9745,9436,9855,8824,8940,8265,8115,7617,6432,5544,5257,4744,5936,5675,5798,5382,5049,4883,4353,4509,3637,3903,4441,5551,5872,5696,6167,6066,5676,5154,4940,4765,4192,4579,4647,4452,5015,4432,4321,4148,4556,4872,5318,5651,5611,6045,5772,5891,6375,6751,6522,6118,5978,5839,5421,5766,5846,5706,5845,6140,5994,6208,6006,5818,6012,6242,6312,6033,6119,5764,6203,6548,6532,6562,6614,7172,6847,6704,6455,6612,6883,7021,7568,7824,7700,7902,7884,7875,8145,8883,9287,8982,9412,9711,8586,8506,7521,8413,8573,8920,8619,7524,7024,7046,5719,4871,4460,4591,4248,4557,5211,5993,6890,6432,7078,6826,7509,7340,7582,8188,7640,7436,7920,8004,7374,7329,7761,7616,8238,8287,8372,8972,9145,8600,8683,9008,8989,8653,8644,7741,7225,7588,6904,7072,7517,8121,7933,7502,7302,7296,7270,7397,7715,7166,7580,7700,7850,7898,7919,8094,8255,8062,8108,8022,8174,8450,8407,8612,8463,8640,8849,8791,9076,9393,9316,9436,8967,8975,9187,9307,9362,9622,9586,9820,9701,9323,8665,8175,8181,8554,8321,8338,8081,8411,8745,8378,8536,8667,8984,9069,9167,9290,9241,9254,9448,9750,9812,9872,10041,10395,10427,10586,10330,10794,10560,10643,11104,10815,10906,10658,10875,10837,11058,11064,11006,9802,9888,9727,9932,10389,10641,10968,10498,10731,10824,10618,10830,11359,11490,11997,11495,11292,9708,10992,10942,11621,12665,12591,12516,12546,13723,14733,15138,15954,16431,17567,17068,17755,17247,17490,16935,16987,17428,18219,17674,17652,17693,16592,16808,14826,15000,15095,13425,12950,14880,14138,15265,15504,15868,15579,16579,16916,17145,16635,16354,16001,17434,17931,17890,18967,20294,20397,21174,23032,22199,22268,22225,22820,22263,23035,23525,23053,20696,20235,21347,22256,23543,24233,25821,28233,27626,28964,32064,35414,31723,38927,44733,46126,43120,46128,47940,45212,41120,38886];
+
+const BUY=0.001425*0.6, SELL=0.001425*0.6+0.001;
+function labels(y,m,n){const a=[];for(let i=0;i<n;i++){const k=m-1+i;a.push(`${y+Math.floor(k/12)}-${String(k%12+1).padStart(2,'0')}`)}a[n-1]='2026-12-07';return a}
+function series(src,shift){
+  if(src==='real'){const r1=[],r2=[];for(let i=1;i<P50.length;i++){r1.push(P50[i]/P50[i-1]-1);r2.push(PL[i]/PL[i-1]-1)}return{r1,r2,lab:labels(2015,12,P50.length)}}
+  const K=-1.29747,C0=-0.00137736+shift/12,r1=[],r2=[];
+  for(let i=1;i<TW.length;i++){const last=i===TW.length-1;let r=TW[i]/TW[i-1]-1+0.03/12*(last?7/30:1);r1.push(r);r2.push(Math.exp(2*Math.log1p(r)+K*r*r+C0)-1)}
+  return{r1,r2,lab:labels(1997,7,TW.length)}
+}
+// 一個組合：資產報酬 ra，目標資產比例 w（其餘現金），lump 單筆在第一個月投入
+function runP(o){
+  const {ra,s,e,w,band,cr,amt,lump,yearly,nosell,lab}=o;
+  let A=0,C=0,inv=0;const rows=[],ev=[],pr=[];
+  for(let t=s;t<=e;t++){
+    const last=t===e;
+    if(!last){const add=amt+(t===s?lump:0);inv+=add;C+=add*(1-w);A+=add*w*(1-BUY);
+      if(w<1){const tot=A+C,wA=A/tot,mon=t-s;
+        const due=(yearly&&mon>0&&mon%12===0)||(band>0&&Math.abs(wA-w)>band);
+        if(due){const tgt=w*tot,bA=A,bC=C;let act=null,d=0;
+          if(A>tgt&&!nosell){d=A-tgt;A-=d;C+=d*(1-SELL);act='賣正二'}
+          else if(A<tgt&&C>0){d=Math.min(tgt-A,C);C-=d;A+=d*(1-BUY);act='現金買正二'}
+          if(act&&d>1e-9)ev.push({m:lab[t],wA,bA,bC,act,d,A,C,inv})}}}
+    rows.push({m:lab[t],v:A+C,inv,A,C});
+    if(!last){const v0=A+C;A*=1+ra[t];C*=1+cr;pr.push(v0>0?(A+C)/v0-1:0)}
+  }
+  return{rows,ev,pr}
+}
+function xirr(rows,amt,lump){ // 以月為期：第 i 個月投入 amt（第 0 月加 lump），期末價值 F
+  const n=rows.length-1,F=rows[n].v;
+  const fv=m=>{let x=0;for(let i=0;i<n;i++)x+=(amt+(i===0?lump:0))*Math.pow(1+m,n-i);return x-F};
+  let lo=-0.99,hi=1;for(let k=0;k<200;k++){const m=(lo+hi)/2;fv(m)>0?hi=m:lo=m}
+  return Math.pow(1+(lo+hi)/2,12)-1}
+function mdd(rows){let pk=0,m=0;for(const r of rows){pk=Math.max(pk,r.v);if(pk>0)m=Math.min(m,r.v/pk-1)}return m}
+function worstLoss(rows){let m=0;for(const r of rows)if(r.inv>0)m=Math.min(m,r.v/r.inv-1);return m}
+function vol(pr){const n=pr.length;if(n<2)return 0;const mu=pr.reduce((a,b)=>a+b,0)/n;return Math.sqrt(pr.reduce((a,b)=>a+(b-mu)**2,0)/(n-1)*12)}
+
+if(typeof module!=='undefined')module.exports={series,runP,xirr,mdd,worstLoss,vol,labels};
+
+const $=id=>document.getElementById(id);
+const fm=x=>Math.round(x).toLocaleString('zh-TW');
+const wan=x=>{const a=Math.abs(x);return (a>=1e8?(x/1e8).toFixed(2)+' 億':(x/1e4).toLocaleString('zh-TW',{maximumFractionDigits:1})+' 萬')};
+const pc=(x,d=1)=>(x*100).toFixed(d)+'%';
+const sg=(x,d=1)=>(x>0?'+':'')+pc(x,d);
+const store={get(k,d){try{const v=localStorage.getItem('z70b_'+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('z70b_'+k,v)}catch(e){}}};
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+// ---------- 分頁 ----------
+['t1','t2','t3'].forEach((t,i)=>$(t).onclick=()=>{['t1','t2','t3'].forEach((u,j)=>{$(u).setAttribute('aria-selected',i===j);$('p'+(j+1)).hidden=i!==j});if(i===0)draw()});
+
+// ---------- 本月怎麼做 ----------
+const qIds=['qA','qC','qM','qW','qB'];
+qIds.forEach(id=>{$(id).value=store.get(id,$(id).value);$(id).addEventListener('input',()=>{store.set(id,$(id).value);calc()})});
+function calc(){
+  const A=+$('qA').value||0,C=+$('qC').value||0,M=+$('qM').value||0,w=Math.min(1,(+$('qW').value||70)/100),b=(+$('qB').value||10)/100;
+  let A1=A+M*w,C1=C+M*(1-w);const tot=A1+C1;
+  if(tot<=0){$('qAct').textContent='請先填金額';return}
+  const w0=A1/tot;let act,st;
+  if(w0<w-b&&C1>0){const d=Math.min(w*tot-A1,C1);A1+=d;C1-=d;act=`買正二 ${fm(M*w+d)} 元`;st=`<b>觸發加碼</b>：投入後正二只占 ${pc(w0)}，低於下限 ${pc(w-b,0)}。除了本月的 ${fm(M*w)} 元，再從現金拿 ${fm(d)} 元買正二，調回 ${pc(w,0)}。`}
+  else if(w0>w+b){const d=A1-w*tot;A1-=d;C1+=d;const net=M*w-d;act=net>=0?`買正二 ${fm(net)} 元，其餘存現金`:`賣正二 ${fm(-net)} 元`;st=`<b>觸發賣出</b>：投入後正二占 ${pc(w0)}，高於上限 ${pc(w+b,0)}。賣掉一部分轉成現金，調回 ${pc(w,0)}。本月新錢全部留在現金。`;if(net>=0)st=`<b>觸發調整</b>：投入後正二占 ${pc(w0)}，高於上限 ${pc(w+b,0)}，所以本月少買一點，調回 ${pc(w,0)}。`}
+  else{act=`買正二 ${fm(M*w)} 元，存現金 ${fm(M*(1-w))} 元`;st=`<b>沒觸發</b>：投入後正二占 ${pc(w0)}，還在 ${pc(w-b,0)}–${pc(Math.min(1,w+b),0)} 之間，照比例分配就好。`}
+  $('qAct').textContent=act;$('qStat').innerHTML=st;
+  const W=A1/(A1+C1);$('qBar').style.width=pc(W);$('qLo').style.left=pc(Math.max(0,w-b));$('qHi').style.left=pc(Math.min(1,w+b));
+  $('qLoT').textContent='加碼線 '+pc(Math.max(0,w-b),0);$('qHiT').textContent='賣出線 '+pc(Math.min(1,w+b),0);
+  $('qBarL').textContent=`藍條＝做完後正二占總資產 ${pc(W)}；藍條碰到紅線才需要額外買賣。`;
+  $('qA2').textContent=fm(A1)+' 元';$('qC2').textContent=fm(C1)+' 元';$('qW2').textContent=pc(W);
+  const lo=w-b,hi=w+b;
+  $('qDn').textContent=A1>0&&lo>0?'跌 '+pc(1-lo*C1/((1-lo)*A1),0):'—';
+  $('qUp').textContent=A1>0&&hi<1?'漲 '+pc(hi*C1/((1-hi)*A1)-1,0):'—';
+  $('qEx').textContent=(2*W).toFixed(2)+' 倍';
+}
+calc();
+
+// ---------- 回測 ----------
+let SRC=store.get('src','real'),S,RES=[],MODE='v',LOGK=null;
+const NAMES=()=>[SRC==='real'?'0050 定期定額':'原型（大盤含息）定期定額','正二 70% ＋ 現金 30%','正二 100%',`正二 ${$('cW').value}% ＋ 現金 ${100-$('cW').value}%`];
+const COL=['--c0','--c1','--c2','--c3'];
+const bIds=['bM','bL','bB','bR','bX','bY','cW','k0','k1','k2','k3'];
+bIds.forEach(id=>{const el=$(id),v=store.get(id,null);if(v!==null){if(el.type==='checkbox')el.checked=v==='1';else el.value=v}
+  el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(id==='bX')loadSrc(true);run()})});
+$('cW').addEventListener('click',e=>e.stopPropagation());
+
+function S0(){return series('real',0).lab.at(-1)}
+function idx(l){return S.lab.indexOf(l)}
+function presets(){const e=S.lab.length-1,m=e-1;
+  return SRC==='real'?[['近 3 年',m-36],['近 5 年',m-60],['近 10 年',m-120],['全部（2015-12 起）',0]]
+  :[['全部（1997 起）',0],['2000 泡沫高點前',idx('2000-02')],['2007 海嘯前高點',idx('2007-10')],['近 20 年',m-240],['2015-12 起（對照真實）',idx('2015-12')]]}
+function loadSrc(keep){
+  S=series(SRC,+$('bX').value||0);$('n0').textContent=NAMES()[0];
+  document.querySelectorAll('#src button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===SRC));
+  if(!keep){const o=S.lab.map((l,i)=>`<option value="${i}">${l}</option>`).join('');$('bS').innerHTML=o;$('bE').innerHTML=o;
+    $('bE').value=S.lab.length-1;const ps=presets();$('bS').value=ps[SRC==='real'?3:0][1];
+    $('pre').innerHTML=ps.map((p,i)=>`<button class="chip" data-s="${p[1]}">${p[0]}</button>`).join('');
+    $('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('bS').value=b.dataset.s;$('bE').value=S.lab.length-1;run()})}
+}
+document.querySelectorAll('#src button').forEach(b=>b.onclick=()=>{SRC=b.dataset.v;store.set('src',SRC);loadSrc(false);run()});
+$('bS').oninput=$('bE').oninput=()=>run();
+$('go').onclick=()=>{run();const y=$('res').getBoundingClientRect().top+scrollY-56;scrollTo({top:y,behavior:'smooth'})};
+
+function run(){
+  let s=+$('bS').value,e=+$('bE').value;if(e<=s+1){e=Math.min(S.lab.length-1,s+2);$('bE').value=e}
+  document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s&&e===S.lab.length-1));
+  const amt=Math.max(0,+$('bM').value||0),lump=Math.max(0,+$('bL').value||0);
+  if(amt+lump<=0){$('res').hidden=true;return}
+  const ym=$('bY').value,band=ym==='year'?0:(+$('bB').value||0)/100,cr=(+$('bR').value||0)/100/12;
+  const cw=Math.min(.95,Math.max(.05,(+$('cW').value||50)/100));
+  const cfg=[[S.r1,1],[S.r2,.7],[S.r2,1],[S.r2,cw]];
+  RES=[];const nm=NAMES();
+  cfg.forEach((c,k)=>{if(!$('k'+k).checked)return;
+    const r=runP({ra:c[0],s,e,w:c[1],band,cr,amt,lump,yearly:ym==='year',nosell:ym==='buy',lab:S.lab});
+    let pk=0,dd=0,pkV=0,trV=0,cur=0;for(const x of r.rows){if(x.v>pk){pk=x.v;cur=pk}const d=pk>0?x.v/pk-1:0;if(d<dd){dd=d;pkV=cur;trV=x.v}}
+    const L=r.rows.at(-1);
+    RES.push({k,name:nm[k],col:css(COL[k]),w:c[1],r,inv:L.inv,F:L.v,tr:L.v/L.inv-1,irr:xirr(r.rows,amt,lump),mdd:dd,pkV,trV,worst:worstLoss(r.rows),vol:vol(r.pr),n:r.ev.length})});
+  if(!RES.length){$('res').hidden=true;return}
+  $('res').hidden=false;table(s,e,amt,lump);draw();logs();
+}
+function table(s,e,amt,lump){
+  const cols=[['總投入','inv',v=>wan(v),null],['期末金額','F',v=>wan(v),1],['總報酬率','tr',v=>sg(v),1],['年化報酬率','irr',v=>sg(v),1],['最大回落','mdd',v=>pc(v),1],['最慘時帳面','worst',v=>v<0?pc(v):'沒虧過',1],['年化波動率','vol',v=>pc(v),-1],['再平衡次數','n',v=>v,null]];
+  let h='<tr><th>策略</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>';
+  for(const R of RES){h+=`<tr><td><i class="dot" style="background:${R.col};margin-right:6px"></i>${R.name}</td>`+cols.map(c=>{
+    const v=R[c[1]],vals=RES.map(x=>x[c[1]]);const best=RES.length>1&&c[3]!==null&&v===(c[3]>0?Math.max(...vals):Math.min(...vals));
+    const cl=(['tr','irr'].includes(c[1])?(v<0?'neg':'pos'):['mdd','worst'].includes(c[1])&&v<0?'neg':'')+(best?' best':'');
+    return `<td class="${cl}" data-l="${c[0]}">${c[2](v)}</td>`}).join('')+'</tr>'}
+  $('tbl').innerHTML=h;
+  const months=e-s,yrs=(months/12).toFixed(1);
+  let t=`<p>從 <b>${S.lab[s]}</b> 起每月投入 <b>${fm(amt)}</b> 元${lump?`（第一個月另外單筆 ${fm(lump)} 元）`:''}，共 ${months} 個月（約 ${yrs} 年），總共拿出 <b>${wan(RES[0].inv)}</b>。到 ${S.lab[e]}：</p>`;
+  for(const R of RES)t+=`<p><i class="dot" style="background:${R.col};margin-right:6px"></i><b>${R.name}</b>：變成 <b>${wan(R.F)}</b>，相當於每年 ${sg(R.irr)}。途中最慘從 ${wan(R.pkV)} 跌到 ${wan(R.trV)}（${pc(R.mdd,0)}）。</p>`;
+  const b=RES.find(x=>x.k===0),c=RES.find(x=>x.k===1);
+  if(b&&c){const d=c.F-b.F;t+=`<p>➜ 70/30 比${SRC==='real'?' 0050 ':'原型'}${d>=0?'多':'少'} <b>${wan(Math.abs(d))}</b>，代價是最大回落${c.mdd<b.mdd?'多':'少'} ${Math.abs((c.mdd-b.mdd)*100).toFixed(0)} 個百分點。${SRC==='real'?'<br><span class="hint">真實資料只涵蓋 2015 年後的多頭為主時期，切到「長期模擬」看 2000、2008 崩盤時會怎樣。</span>':''}</p>`}
+  $('say').innerHTML=t;
+}
+// ---------- 圖 ----------
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{MODE=b.dataset.v;document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const HOW={v:['線越高＝帳戶越多錢；灰色虛線是你累計拿出來的本金。','線在虛線上方＝賺錢，掉到虛線下方＝那時候是虧的。','圓點＝那個月做了再平衡（紅：賣正二換現金；綠：用現金買正二）。'],
+  r:['帳戶價值相對「當時已投入本金」賺或賠幾 %。0% 那條線以下就是帳面虧損。','前幾年本金少，百分比跳動大是正常的。'],
+  d:['每個時間點，帳戶比「之前最高點」少了幾 %。0% 代表正在創新高。','越深、越久的坑，就是越難熬的時候；這張圖最能看出你抱不抱得住。']};
+function val(x,pk){return MODE==='v'?x.v:MODE==='r'?x.v/x.inv-1:(pk>0?x.v/pk-1:0)}
+let G=null;
+function draw(){
+  if(!RES.length||$('p1').hidden)return;const sv=$('sv'),W=$('ch').clientWidth,H=$('ch').clientHeight;
+  const P={l:W<520?48:62,r:10,t:10,b:26};const n=RES[0].r.rows.length,rows0=RES[0].r.rows;
+  const ser=RES.map(R=>{let pk=0;return R.r.rows.map(x=>{pk=Math.max(pk,x.v);return val(x,pk)})});
+  if(MODE==='v')ser.push(rows0.map(x=>x.inv));
+  let lo=Math.min(...ser.flat()),hi=Math.max(...ser.flat());if(MODE!=='v'){lo=Math.min(lo,0);hi=Math.max(hi,0)}else lo=0;
+  if(hi===lo)hi=lo+1;const LG=MODE==='v'&&$('lgc').checked;if(LG){lo=Math.max(1000,Math.min(...ser.flat().filter(v=>v>0)));}
+  const X=i=>P.l+(W-P.l-P.r)*i/Math.max(1,n-1),Y=LG?v=>P.t+(H-P.t-P.b)*(1-Math.log(Math.max(v,lo)/lo)/Math.log(hi/lo)):v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
+  const mut=css('--mut'),line=css('--line');let g='';
+  const tk=LG?logt(lo,hi):nice(lo,hi,5);for(const v of tk){g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}" ${v===0&&MODE!=='v'?'stroke-width="1.5" stroke="'+mut+'"':''}/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${mut}">${MODE==='v'?wan(v).replace(' ',''):pc(v,0)}</text>`}
+  const step=Math.max(1,Math.ceil(n/12/(W<520?4:8)))*12;
+  rows0.forEach((x,i)=>{const y=+x.m.slice(0,4);if(i>0&&x.m.slice(5,7)==='01'&&y%(step/12)===0)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="${mut}">${y}</text>`});
+  if(MODE==='v')g+=`<path d="${pth(ser.at(-1),X,Y)}" fill="none" stroke="${mut}" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  RES.forEach((R,j)=>{g+=`<path d="${pth(ser[j],X,Y)}" fill="none" stroke="${R.col}" stroke-width="${R.k===1?2.4:1.8}"/>`});
+  if(MODE==='v')RES.forEach((R,j)=>R.r.ev.forEach(ev=>{const i=rows0.findIndex(x=>x.m===ev.m);if(i>=0)g+=`<circle cx="${X(i)}" cy="${Y(ser[j][i])}" r="3.5" fill="${ev.act==='賣正二'?css('--red'):css('--grn')}" stroke="${css('--card')}" stroke-width="1"/>`}));
+  g+=`<line id="hl" y1="${P.t}" y2="${H-P.b}" stroke="${mut}" stroke-width="1" visibility="hidden"/>`;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=g;G={P,W,H,n,X,ser};
+  $('lg').innerHTML=RES.map(R=>`<span><i class="dot" style="background:${R.col}"></i>${R.name}</span>`).join('')+(MODE==='v'?`<span><i style="width:16px;border-top:2px dashed ${mut}"></i>投入本金</span>`:'');
+  $('lgw').hidden=MODE!=='v';$('how').innerHTML=(LG?['對數刻度：同樣的高度差＝同樣的漲跌 %，早年的小金額也看得清楚。']:[]).concat(HOW[MODE]).map(s=>`<li>${s}</li>`).join('');
+}
+function logt(lo,hi){const o=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)for(const m of [1,3])if(m*10**e>=lo&&m*10**e<=hi)o.push(m*10**e);return o}
+function pth(a,X,Y){return a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join('')}
+function nice(lo,hi,k){const r=(hi-lo)/k,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,out=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)out.push(+v.toFixed(10));return out}
+function hover(ev){if(!G)return;const b=$('sv').getBoundingClientRect(),x=ev.clientX-b.left;
+  const i=Math.max(0,Math.min(G.n-1,Math.round((x-G.P.l)/(G.W-G.P.l-G.P.r)*(G.n-1))));const hl=$('hl');hl.setAttribute('x1',G.X(i));hl.setAttribute('x2',G.X(i));hl.setAttribute('visibility','visible');
+  const r0=RES[0].r.rows[i];let h=`<b>${r0.m}</b><div><span>已投入</span><span>${wan(r0.inv)}</span></div>`;
+  RES.forEach((R,j)=>{const v=G.ser[j][i];h+=`<div><span style="color:${R.col}">● ${R.name.replace(/ ?定期定額|（大盤含息）/g,'')}</span><span>${MODE==='v'?wan(v):pc(v)}</span></div>`});
+  const t=$('tip');t.innerHTML=h;t.style.display='block';const tw=t.offsetWidth;t.style.left=(G.X(i)+12+tw>G.W?G.X(i)-tw-12:G.X(i)+12)+'px';t.style.top='8px'}
+$('sv').addEventListener('pointermove',hover);$('sv').addEventListener('pointerdown',hover);
+$('sv').addEventListener('pointerleave',()=>{$('tip').style.display='none';const h=$('hl');if(h)h.setAttribute('visibility','hidden')});
+$('lgc').checked=store.get('lgc',SRC==='synth'?'1':'0')==='1';$('lgc').onchange=()=>{store.set('lgc',$('lgc').checked?'1':'0');draw()};
+let rz=0;addEventListener('resize',()=>{if(innerWidth!==rz){rz=innerWidth;draw()}});
+$('upd').textContent='資料至 '+S0()+'。';
+// ---------- 紀錄 ----------
+function logs(){const L=RES.filter(R=>R.w<1);$('logc').hidden=!L.length;if(!L.length)return;
+  if(!L.some(R=>R.k===LOGK))LOGK=L[0].k;
+  $('logsel').innerHTML=L.length>1?L.map(R=>`<button class="chip" data-k="${R.k}" aria-pressed="${R.k===LOGK}">${R.name}</button>`).join(''):'';
+  $('logsel').querySelectorAll('button').forEach(b=>b.onclick=()=>{LOGK=+b.dataset.k;logs()});
+  const R=L.find(x=>x.k===LOGK),ev=R.r.ev;
+  $('logt').innerHTML='<tr><th>月份</th><th>調整前比例</th><th>動作</th><th>金額</th><th>調整後 正二</th><th>調整後 現金</th><th>已投入本金</th></tr>'+
+    (ev.length?ev.map(x=>`<tr><td>${x.m}</td><td>${pc(x.wA)}</td><td class="${x.act==='賣正二'?'neg':'pos'}">${x.act==='賣正二'?'賣正二':'買正二'}</td><td>${fm(x.d)}</td><td>${fm(x.A)}</td><td>${fm(x.C)}</td><td>${fm(x.inv)}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center">這段期間沒有觸發</td></tr>');
+  $('logh').textContent=(innerWidth<640?'手機版只顯示前四欄，橫放手機可看調整後持股。':'')+`「${R.name}」共調整 ${ev.length} 次。正二比例跑出目標 ±門檻 才動作；正二大漲會賣（紅），大跌會用現金加碼（綠）。`}
+
+loadSrc(false);run();
+
+}</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
