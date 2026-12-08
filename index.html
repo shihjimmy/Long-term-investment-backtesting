@@ -171,11 +171,14 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 
 <section id="p4" hidden>
 <div class="card"><h2>未來可能長怎樣？蒙地卡羅模擬</h2>
-<p class="hint" style="margin:0 0 12px">把 1997 年以來的歷史，每 12 個月切成一塊，隨機抽來拼成幾千種「可能的未來」，看同一套做法在好運、普通、壞運時各會怎樣。策略和進階設定沿用「歷史回測」分頁的勾選。</p>
+<p class="hint" style="margin:0 0 12px">把 1997 年以來的歷史，每 12 個月切成一塊，隨機抽來拼成幾千種「可能的未來」，看同一套做法在好運、普通、壞運時各會怎樣。</p>
 <label class="f">投資幾年</label><div class="chips" id="mY"><button class="chip" data-v="10">10 年</button><button class="chip" data-v="20" aria-pressed="true">20 年</button><button class="chip" data-v="30">30 年</button></div>
 <div class="grid g3"><div><label class="f" for="mM">每月投入（元）</label><input id="mM" type="number" inputmode="numeric" min="0" step="1000" value="10000"></div>
 <div><label class="f" for="mL">一開始單筆（元）</label><input id="mL" type="number" inputmode="numeric" min="0" step="10000" value="0"></div>
 <div><label class="f" for="mN">模擬幾次</label><select id="mN"><option>1000</option><option selected>3000</option><option>10000</option></select></div></div>
+<div class="grid g3" style="margin-top:12px"><div><label class="f" for="mW1">正二比例 %（其餘現金）</label><input id="mW1" type="number" inputmode="numeric" min="5" max="95" step="5"></div><div><label class="f" for="mB">偏離門檻（百分點）</label><input id="mB" type="number" inputmode="numeric" min="0" max="40" step="1"></div><div><label class="f" for="mR">現金年利率 %</label><input id="mR" type="number" inputmode="decimal" step="0.05"></div></div>
+<div style="margin-top:10px;font-size:14px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mk2">也比較正二 100%</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mk3">也比較對照組：正二 <input class="inl" id="mcW" type="number" inputmode="numeric" min="5" max="95" step="5">%</label></div>
+<p class="hint" style="margin:8px 0 0">0050 一定會一起比。這些設定和「回測」分頁是同一組，改哪邊兩邊都會跟著變，也會記在這支手機上。</p>
 <button class="go" id="mGo">開始模擬</button>
 <p class="hint" id="mInfo"></p>
 </div>
@@ -251,7 +254,7 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 </section>
 <section id="p6" hidden>
 <div class="card"><h2>正二教學：從完全不懂開始</h2>
-<p class="hint" style="margin:0 0 6px">給完全沒碰過期貨、槓桿的人。照順序讀，每課大約 5 分鐘：先看「一句話」結論，再看比喻，最後跟著算一次帳。看不懂的字，第 0 課都有解釋。</p>
+<p class="hint" style="margin:0 0 6px">給完全沒碰過期貨、槓桿的人。只想知道網站怎麼操作，直接看最後的第 11 課。照順序讀，每課大約 5 分鐘：先看「一句話」結論，再看比喻，最後跟著算一次帳。看不懂的字，第 0 課都有解釋。</p>
 <p class="hint" style="margin:0 0 10px">每課最後有小測驗，按選項馬上看答案，不記分。範例數字都是為了好算而假設的（標「假設」），不是真實報價。</p>
 <div class="chips" id="eNav"></div></div>
 <details class="card les" id="L0" open><summary><span class="num">0</span>先搞懂幾個字</summary>
@@ -389,6 +392,19 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div class="box"><b>開始前，這些都打勾了嗎？</b>（會記在這支手機上）
 <div id="eChk"></div></div>
 <button class="chip" data-go="2">到「本月操作」開始算 →</button>
+</details>
+<details class="card les" id="L11"><summary><span class="num">11</span>這個網站怎麼用</summary>
+<div class="key"><b>一句話：</b>第一次：讀教學 → 在「回測」和「模擬」決定正二比例和門檻 → 之後每個月只要打開「本月」照著做。</div>
+<p><b>上面 7 個分頁各做什麼</b>（手機上顯示兩個字）：</p>
+<div class="tw"><table class="lt"><tr><th>分頁</th><th>用來做什麼</th><th>什麼時候用</th></tr><tr><td>回測</td><td>用過去的真實價格，看某個比例、每月投入多少，現在會變多少、途中最慘跌多少</td><td>決定比例的時候</td></tr><tr><td>模擬</td><td>把歷史打散重拼成幾千種未來，看好運、普通、壞運各會怎樣、贏 0050 的機率</td><td>決定比例的時候</td></tr><tr><td>試算</td><td>三個計算機：大跌後買進每年賺多少、正二被利息和波動吃掉多少、正二加定存跟 0050 誰划算</td><td>想搞懂原理的時候</td></tr><tr><td>本月</td><td>填正二市值、現金、這個月要投入的錢，告訴你買多少、要不要再平衡</td><td><b>每個月</b></td></tr><tr><td>市場</td><td>最新行情、美國總經數據、總經新聞，每天自動更新</td><td>想看看現在市場怎樣</td></tr><tr><td>教學</td><td>就是這裡</td><td>第一次、或忘記的時候</td></tr><tr><td>說明</td><td>名詞、計算規則、資料來源、模擬準不準</td><td>有疑問的時候</td></tr></table></div>
+<p><b>第一次使用，建議這樣走一遍</b>：</p>
+<ol class="foot" style="font-size:14.5px;color:var(--ink)"><li>讀教學第 0～8 課，至少看懂第 4 課（為什麼不是 2 倍）和第 7 課（再平衡）。</li><li>到「回測」：在「主策略」填你想要的正二比例（例如 60、70），看比較表和「換個起點還會贏嗎」。記得也切到「長期模擬」看 2000、2008 年的崩盤。</li><li>到「模擬」：選投資幾年，按「開始模擬」，看最差 5% 和一般情況。比例、門檻在這裡也能改，和回測是同一組設定。</li><li>做第 10 課的檢查清單，確定最壞情況撐得住。</li><li>決定好比例和門檻後，寫下來，以後不要因為新聞或漲跌臨時改。</li></ol>
+<p><b>之後每個月只要做這件事</b>：</p>
+<ol class="foot" style="font-size:14.5px;color:var(--ink)"><li>發薪後打開「本月」。</li><li>從券商 App 看正二現在的市值，填進第 1 格；現金填你準備給正二用的那筆錢。</li><li>填這個月要投入多少。</li><li>照大字寫的去做：通常是「買正二多少、存現金多少」，比例跑出門檻時會告訴你要多買或賣多少。</li></ol>
+<p><b>小提醒</b></p>
+<ul class="foot"><li>你填的所有設定都只記在這支手機的瀏覽器裡，不會上傳；換手機或清除瀏覽資料就要重填。</li><li>價格和新聞每天自動更新；手機瀏覽器選「加入主畫面」就能像 App 一樣打開，沒網路也能開。</li><li>長期模擬（1997～2015）的正二是推算的，每年可能差好幾個百分點，只能看方向。</li><li>正二的內扣費用每年會變，網站用的是 2025 年的數字，可以在「試算」分頁自己改。</li><li>這是自學用的工具，不是投資建議。</li></ul>
+<button class="chip" data-go="1">到「回測」開始 →</button>
+
 </details>
 </section>
 
@@ -563,7 +579,7 @@ const COL=['--c0','--c1','--c2','--c3'];
 const bIds=['bM','bL','bB','bR','bX','bY','bP','w1','cW','k0','k1','k2','k3'];
 bIds.forEach(id=>{const el=$(id),v=store.get(id,null);if(v!==null){if(el.type==='checkbox')el.checked=v==='1';else el.value=v}
   el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(id==='bX'||id==='bP')loadSrc(true);MC=null;run()})});
-$('cW').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('input',()=>{const v=W1P();if(+$('w1').value>=5&&+$('w1').value<=95){$('qW').value=v;store.set('qW',v);calc()}});
+$('cW').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('input',()=>{const v=W1P();if(+$('w1').value>=5&&+$('w1').value<=95){$('qW').value=v;store.set('qW',v);calc();$('cW2').value=v;store.set('cW2',v)}});
 
 function S0(){return series('real',0).lab.at(-1)}
 function idx(l){return S.lab.indexOf(l)}
@@ -665,6 +681,12 @@ function logs(){const L=RES.filter(R=>R.w<1);$('logc').hidden=!L.length;if(!L.le
   $('logh').textContent=(innerWidth<640?'手機版只顯示前四欄，橫放手機可看調整後持股。':'')+`「${R.name}」共調整 ${ev.length} 次。正二比例跑出目標 ±門檻 才動作；正二大漲會賣（紅），大跌會用現金加碼（綠）。`}
 
 loadSrc(false);run();
+
+// ---------- 分頁之間共用的設定：模擬分頁的欄位和回測分頁同步 ----------
+function link(a,b){const A=$(a),B=$(b),cb=A.type==='checkbox',get=e=>cb?e.checked:e.value,set=(e,v)=>{if(cb)e.checked=v;else e.value=v};
+  set(A,get(B));A.addEventListener(cb?'change':'input',()=>{set(B,get(A));B.dispatchEvent(new Event('input'));if(!$('p4').hidden&&cb)mcRun()});
+  B.addEventListener('input',()=>set(A,get(B)));B.addEventListener('change',()=>set(A,get(B)))}
+[['mW1','w1'],['mB','bB'],['mR','bR'],['mk2','k2'],['mk3','k3'],['mcW','cW']].forEach(x=>link(...x));
 
 // ---------- 通用折線圖 ----------
 function lineChart(svgId,tipId,o){
