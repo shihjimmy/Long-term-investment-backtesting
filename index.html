@@ -13,7 +13,7 @@
 html{-webkit-text-size-adjust:100%}button,label,select{-webkit-tap-highlight-color:transparent}
 h1{font-size:24px;margin:4px 0 4px;letter-spacing:.01em}.sub{color:var(--mut);margin:0 0 16px}
 .tabs{display:flex;gap:0;margin:0 -14px 14px;padding:0 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}
-.tab{flex:1;white-space:nowrap;padding:12px 4px}
+.tab{flex:1;white-space:nowrap;padding:12px 2px}@media(max-width:640px){.tab{font-size:14px}}
 .tab{border:0;background:none;color:var(--mut);font:600 15px/1 inherit;font-family:inherit;padding:12px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tab[aria-selected=true]{color:var(--pri);border-color:var(--pri)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
@@ -37,6 +37,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--pri);outli
 .sopt input{margin-top:5px;width:18px;height:18px;accent-color:var(--pri)}
 .sopt b{display:flex;align-items:center;gap:6px}.sopt span.d{display:block;font-size:13px;color:var(--mut)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.fin{width:74px!important;display:inline-block;padding:4px 6px!important;font-size:14px!important;text-align:right}
 .inl{width:64px!important;display:inline-block;padding:4px 6px!important;font-size:14px!important}
 details.adv{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}details.adv summary{cursor:pointer;color:var(--pri);font-weight:500}
 .go{display:block;width:100%;margin-top:14px;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:13px;font:700 16px "Noto Sans TC",sans-serif;cursor:pointer}
@@ -79,11 +80,12 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}@media(max-width:640px){.kv{grid-template-columns:1fr 1fr}}
 .kv div{background:var(--soft);border-radius:8px;padding:8px 10px}.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:16px}
 .foot{font-size:13px;color:var(--mut)}.yb{display:inline-block;background:var(--soft);border-radius:6px;padding:0 7px;margin:2px 3px 2px 0;font-size:12.5px;color:var(--ink)}.foot li{margin:3px 0}
+@media(min-width:641px){#cSw{display:none}}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
 <p class="sub">選期間 → 填金額 → 勾策略 → 看比較表。<span id="upd"></span></p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">歷史回測</button><button class="tab" role="tab" id="t4" aria-selected="false">未來模擬</button><button class="tab" role="tab" id="t2" aria-selected="false">本月操作</button><button class="tab" role="tab" id="t3" aria-selected="false">說明</button></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">歷史回測</button><button class="tab" role="tab" id="t4" aria-selected="false">未來模擬</button><button class="tab" role="tab" id="t5" aria-selected="false">成本</button><button class="tab" role="tab" id="t2" aria-selected="false">本月操作</button><button class="tab" role="tab" id="t3" aria-selected="false">說明</button></div>
 
 <section id="p1">
 <div class="card"><h2><span class="num">1</span>資料與期間</h2>
@@ -105,13 +107,14 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 <label class="sopt"><input type="checkbox" id="k3"><span><b><i class="dot" style="background:var(--c3)"></i>自訂：正二 <input class="inl" id="cW" type="number" inputmode="numeric" min="5" max="95" step="5" value="50">% ＋ 現金</b><span class="d">規則同 70/30，只是目標比例不同。</span></span></label>
 </div>
 <details class="adv"><summary>進階設定（不懂可以不動）</summary>
-<div class="grid g4" style="margin-top:10px">
+<div class="grid g3" style="margin-top:10px">
 <div><label class="f" for="bB">偏離門檻（百分點）</label><input id="bB" type="number" inputmode="numeric" min="0" max="40" step="1" value="10"></div>
-<div><label class="f" for="bR">現金年利率 %</label><input id="bR" type="number" inputmode="decimal" min="0" max="6" step="0.1" value="1"></div>
+<div><label class="f" for="bR">現金年利率 %（定存）</label><input id="bR" type="number" inputmode="decimal" min="0" max="6" step="0.05" value="1.7"></div>
 <div><label class="f" for="bX">模擬正二額外成本 %/年</label><input id="bX" type="number" inputmode="decimal" min="-5" max="5" step="0.5" value="0"></div>
+<div><label class="f" for="bP">正二用哪一檔</label><select id="bP"></select></div>
 <div><label class="f" for="bY">再平衡方式</label><select id="bY"><option value="band">偏離才調（建議）</option><option value="year">每 12 個月固定調</option><option value="buy">偏離時只用現金加碼、不賣</option></select></div>
 </div>
-<p class="hint">門檻 10 代表正二比例跑出 60%–80% 才調整。額外成本只影響「長期模擬」：填 +3 代表假設正二每年比模型多虧 3%（壓力測試）。</p>
+<p class="hint">「正二用哪一檔」：資料是 00631L 的實際價格，換成別檔時只調整每年費用差（費用率在「成本」分頁可改），不含追蹤指數不同（台灣50 vs 加權）的差異。現金預設 1.7% 約為台銀一年期定存。門檻 10 代表正二比例跑出 60%–80% 才調整。額外成本只影響「長期模擬」：填 +3 代表假設正二每年比模型多虧 3%（壓力測試）。</p>
 </details>
 <button class="go" id="go">開始回測</button>
 </div>
@@ -163,6 +166,24 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 <p class="hint" style="margin-top:12px"><b>這條未來是這樣拼起來的</b>（每年用的是哪段歷史，括號是那 12 個月大盤含息報酬）：</p>
 <div id="mBlk" class="foot" style="line-height:1.9"></div>
 </div>
+</div>
+</section>
+
+<section id="p5" hidden>
+<div class="card"><h2>台股正二內扣費用</h2>
+<div class="tw"><table id="fTbl"></table></div>
+<p class="hint">總費用率為 2025 全年實際內扣（經理費＋保管費＋其他），會隨規模與費率調整而變，可直接改格子裡的數字，回測與下面的試算都會跟著用。來源：股感 2026-07 整理（正二）、時報 2026-02（0050）；規模為 2026-06-30。</p></div>
+<div class="card"><h2>放了現金之後，誰比較划算？</h2>
+<p class="hint" style="margin:0 0 10px">一年下來的帳：正二的錢賺「2 倍大盤」，但要扣費用和期貨的資金成本；沒買正二的現金放定存賺利息；再扣掉槓桿的波動耗損。和全部買 0050 比。</p>
+<div class="grid g3">
+<div><label class="f" for="cW2">正二占比 %</label><input id="cW2" type="number" inputmode="numeric" min="5" max="100" step="5" value="50"></div>
+<div><label class="f" for="cD">定存利率 %</label><input id="cD" type="number" inputmode="decimal" step="0.05" value="1.7"></div>
+<div><label class="f" for="cR">期貨資金成本 %</label><input id="cR" type="number" inputmode="decimal" step="0.05" value="1.7"></div>
+<div><label class="f" for="cMu">大盤含息年報酬 %</label><input id="cMu" type="number" inputmode="decimal" step="0.5" value="10"></div>
+<div><label class="f" for="cSg">大盤年波動 %</label><input id="cSg" type="number" inputmode="decimal" step="1" value="22"></div></div>
+<p class="hint" id="cSw" style="margin:10px 0 0">← 表格可以左右滑，最右邊是 0050。</p><div class="tw" style="margin-top:6px"><table id="cTbl"></table></div>
+<div class="say" id="cSay" style="margin-top:12px"></div>
+<ul class="how"><li>期貨資金成本：正二用 1 倍的錢拿 2 倍的部位，等於借了 1 倍，借款利息藏在期貨價格裡（約等於短期利率）。</li><li>波動耗損：每天重設槓桿造成的長期拖累，約等於（曝險倍數²÷2）×波動²；0050 也有 1 倍的份（0.5×波動²）。</li><li>這是「平均而言」的估算，假設比例一直維持不變；實際會因再平衡時機、追蹤誤差和期貨價差而不同。</li></ul>
 </div>
 </section>
 <section id="p2" hidden>
@@ -279,7 +300,7 @@ const store={get(k,d){try{const v=localStorage.getItem('z70b_'+k);return v===nul
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 
 // ---------- 分頁 ----------
-const TABS=['1','4','2','3'];TABS.forEach(k=>$('t'+k).onclick=()=>{TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});scrollTo(0,0);if(k==='1')draw();if(k==='4'){if(!MC)mcRun();else mcDraw()}});
+const TABS=['1','4','5','2','3'];TABS.forEach(k=>$('t'+k).onclick=()=>{TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});scrollTo(0,0);if(k==='1')draw();if(k==='4'){if(!MC)mcRun();else mcDraw()}if(k==='5')cost()});
 
 // ---------- 本月怎麼做 ----------
 const qIds=['qA','qC','qM','qW','qB'];
@@ -307,11 +328,17 @@ calc();
 // ---------- 回測 ----------
 let MC=null;
 let SRC=store.get('src','real'),S,RES=[],MODE='v',LOGK=null;
+const ETFS=[{id:'0050',nm:'元大台灣50',ix:'台灣50（原型）',f:0.22,aum:'約 1.1 兆'},{id:'00631L',nm:'元大台灣50正2',ix:'台灣50 單日 2 倍',f:1.16,aum:'2,478.7 億'},{id:'00663L',nm:'國泰臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.93,aum:'163.0 億'},{id:'00675L',nm:'富邦臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.75,aum:'363.8 億'},{id:'00685L',nm:'群益臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.48,aum:'380.7 億'}];
+const fee=id=>{const e=ETFS.find(x=>x.id===id);const v=parseFloat(store.get('fee_'+id,e.f));return isFinite(v)?v:e.f};
+$('bP').innerHTML=ETFS.slice(1).map(e=>`<option value="${e.id}">${e.id} ${e.nm.replace('臺灣加權','').replace('台灣50','')}</option>`).join('');
+$('bP').value=store.get('bP','00631L');
+// 資料是 00631L 實價；換成別檔只調整年費差
+function getS(src){const S=series(src,+$('bX').value||0),a=(fee('00631L')-fee($('bP').value))/100/12;if(a)S.r2=S.r2.map(x=>(1+x)*(1+a)-1);return S}
 const NAMES=()=>[SRC==='real'?'0050 定期定額':'原型（大盤含息）定期定額','正二 70% ＋ 現金 30%','正二 100%',`正二 ${$('cW').value}% ＋ 現金 ${100-$('cW').value}%`];
 const COL=['--c0','--c1','--c2','--c3'];
-const bIds=['bM','bL','bB','bR','bX','bY','cW','k0','k1','k2','k3'];
+const bIds=['bM','bL','bB','bR','bX','bY','bP','cW','k0','k1','k2','k3'];
 bIds.forEach(id=>{const el=$(id),v=store.get(id,null);if(v!==null){if(el.type==='checkbox')el.checked=v==='1';else el.value=v}
-  el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(id==='bX')loadSrc(true);run()})});
+  el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(id==='bX'||id==='bP')loadSrc(true);MC=null;run()})});
 $('cW').addEventListener('click',e=>e.stopPropagation());
 
 function S0(){return series('real',0).lab.at(-1)}
@@ -320,7 +347,7 @@ function presets(){const e=S.lab.length-1,m=e-1;
   return SRC==='real'?[['近 3 年',m-36],['近 5 年',m-60],['近 10 年',m-120],['全部（2015-12 起）',0]]
   :[['全部（1997 起）',0],['2000 泡沫高點前',idx('2000-02')],['2007 海嘯前高點',idx('2007-10')],['近 20 年',m-240],['2015-12 起（對照真實）',idx('2015-12')]]}
 function loadSrc(keep){
-  S=series(SRC,+$('bX').value||0);$('n0').textContent=NAMES()[0];
+  S=getS(SRC);$('n0').textContent=NAMES()[0];
   document.querySelectorAll('#src button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===SRC));
   if(!keep){const o=S.lab.map((l,i)=>`<option value="${i}">${l}</option>`).join('');$('bS').innerHTML=o;$('bE').innerHTML=o;
     $('bE').value=S.lab.length-1;const ps=presets();$('bS').value=ps[SRC==='real'?3:0][1];
@@ -445,7 +472,7 @@ function mcRun(reseed){
   if(reseed)mSeed=Math.floor(Math.random()*1e9);
   $('mInfo').textContent='計算中…';$('mGo').disabled=true;
   setTimeout(()=>{const t0=performance.now();
-    const SY=series('synth',+$('bX').value||0),ym=$('bY').value,band=ym==='year'?0:(+$('bB').value||0)/100,cr=(+$('bR').value||0)/100/12;
+    const SY=getS('synth'),ym=$('bY').value,band=ym==='year'?0:(+$('bB').value||0)/100,cr=(+$('bR').value||0)/100/12;
     const cw=Math.min(.95,Math.max(.05,(+$('cW').value||50)/100)),nm=[ '0050 原型（大盤含息）',...NAMES().slice(1)];
     const all=[{k:0,src:'r1',w:1},{k:1,src:'r2',w:.7},{k:2,src:'r2',w:1},{k:3,src:'r2',w:cw}].filter(s=>s.k===0||$('k'+s.k).checked);
     if(MKEY===null||!all.some(s=>s.k===MKEY))MKEY=(all.find(s=>s.k===1)||all.find(s=>s.k!==0)||all[0]).k;
@@ -499,5 +526,23 @@ function mcPickDraw(){const {pv,R,o,nm}=MC,M=R.M,mut=css('--mut');if($('p4').hid
     tipRows:t=>[...pv.map(x=>[nm[x.s.k].replace(/（大盤含息）| ＋ 現金/g,'').replace('0050 原型','0050'),wan(x.r.rows[t].v),css(COL[x.s.k])]),['已投入',wan(invA[t])]]});
   $('mLg2').innerHTML=pv.map(x=>`<span><i class="dot" style="background:${css(COL[x.s.k])}"></i>${nm[x.s.k]}</span>`).join('')+`<span><i style="width:16px;border-top:2px dashed ${mut}"></i>投入本金</span><span>對數刻度</span>`}
 addEventListener('resize',()=>{if(MC&&!$('p4').hidden)mcDraw()});
+
+// ---------- 成本 ----------
+['cW2','cD','cR','cMu','cSg'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);cost()})});
+function cost(){
+  $('fTbl').innerHTML='<tr><th>ETF</th><th>追蹤</th><th>2025 總費用率</th><th>規模</th></tr>'+ETFS.map(e=>`<tr><td><b>${e.id}</b> ${e.nm}</td><td data-l="追蹤">${e.ix}</td><td data-l="總費用率"><input class="fin" type="number" inputmode="decimal" step="0.01" data-id="${e.id}" value="${fee(e.id)}">%</td><td data-l="規模">${e.aum}</td></tr>`).join('');
+  $('fTbl').className='cards';
+  $('fTbl').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{store.set('fee_'+i.dataset.id,i.value);loadSrc(true);MC=null;run();cost()}));
+  const w=Math.min(1,Math.max(.05,(+$('cW2').value||50)/100)),d=(+$('cD').value||0)/100,r=(+$('cR').value||0)/100,mu=(+$('cMu').value||0)/100,s=(+$('cSg').value||0)/100;
+  const f0=fee('0050')/100,G0=mu-f0-s*s/2;
+  const L=ETFS.slice(1).map(e=>{const f=fee(e.id)/100,c={mk:2*w*mu,fe:-w*f,fi:-w*r,ca:(1-w)*d,vd:-2*w*w*s*s};c.G=c.mk+c.fe+c.fi+c.ca+c.vd;c.e=e;return c});
+  const rowsDef=[['曝險倍數',()=>(2*w).toFixed(2)+' 倍','1.00 倍'],['大盤報酬 ×曝險',c=>sg(c.mk,2),sg(mu,2)],['− 內扣費用',c=>pc(c.fe,2),pc(-f0,2)],['− 期貨資金成本',c=>pc(c.fi,2),'—'],['＋ 現金定存利息',c=>sg(c.ca,2),'—'],['− 波動耗損',c=>pc(c.vd,2),pc(-s*s/2,2)],['＝ 預估年化',c=>`<b>${pc(c.G,2)}</b>`,`<b>${pc(G0,2)}</b>`],['比 0050 多／少',c=>`<b class="${c.G>=G0?'pos':'neg'}">${sg(c.G-G0,2)}</b>`,'—']];
+  $('cTbl').innerHTML=`<tr><th>每年</th>${L.map(c=>`<th>${c.e.id}<br>${Math.round(w*100)}%＋現金</th>`).join('')}<th>0050<br>100%</th></tr>`+rowsDef.map(rw=>`<tr><td>${rw[0]}</td>${L.map(c=>`<td>${rw[1](c)}</td>`).join('')}<td>${rw[2]}</td></tr>`).join('');
+  const best=L.reduce((a,b)=>b.G>a.G?b:a),be=L.map(c=>{/* 打平所需大盤報酬：解 G(mu)=G0(mu) */const k=2*w-1;return k===0?null:(G0-mu - (c.G-c.mk))/k});
+  let t=`<p>正二占 <b>${Math.round(w*100)}%</b>、其餘放定存，等於持有 <b>${(2*w).toFixed(2)} 倍</b>大盤。`;
+  if(Math.abs(2*w-1)<1e-9)t+=`和 0050 一樣是 1 倍曝險，所以只比成本：費用最低的 <b>${best.e.id}</b> 每年 ${sg(best.G-G0,2)}；${L[0].e.id} 每年 ${sg(L[0].G-G0,2)}。定存利率等於期貨資金成本時，差距幾乎只剩「正二費用的一半 − 0050 費用」。</p>`;
+  else t+=`在大盤每年 ${pc(mu,0)} 的假設下，最划算的是 <b>${best.e.id}</b>（比 0050 ${sg(best.G-G0,2)}）。</p><p>大盤含息報酬要高於約 ${be.map((v,i)=>`${L[i].e.id} ${v===null?'—':pc(v,1)}`).join('、')}，這個配置才會贏 0050${2*w<1?'（曝險低於 1 倍時相反：大盤報酬要「低於」這個數字才會贏）':''}。</p>`;
+  $('cSay').innerHTML=t+'<p class="hint">這只是平均估算，不是保證；歷史上的實際結果請看「歷史回測」和「未來模擬」。</p>';
+}
 
 }</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
