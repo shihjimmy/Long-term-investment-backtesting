@@ -188,6 +188,123 @@ def build_news():
     return out
 
 
+# ---------- 台灣景氣：國發會開放資料（政府資料開放授權條款） ----------
+LIGHTS = [(38, "紅燈"), (32, "黃紅燈"), (23, "綠燈"), (17, "黃藍燈"), (0, "藍燈")]  # 綜合分數區間（國發會現行標準）
+
+
+def light_of(score):
+    for lo, name in LIGHTS:
+        if score >= lo:
+            return name
+    return "藍燈"
+
+
+def _urls(obj):
+    out = []
+    if isinstance(obj, dict):
+        for v in obj.values():
+            out += _urls(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            out += _urls(v)
+    elif isinstance(obj, str) and obj.startswith("http"):
+        out.append(obj)
+    return out
+
+
+def _decode(b):
+    for enc in ("utf-8-sig", "cp950", "big5"):
+        try:
+            return b.decode(enc)
+        except UnicodeDecodeError:
+            pass
+    return b.decode("utf-8", "replace")
+
+
+def _csv_tables(raw):
+    """回傳 [(檔名, rows)]；raw 可以是 zip 或 csv。"""
+    import zipfile
+    if raw[:2] == b"PK":
+        z = zipfile.ZipFile(io.BytesIO(raw))
+        return [(n, list(csv.reader(io.StringIO(_decode(z.read(n)))))) for n in z.namelist() if n.lower().endswith(".csv")]
+    return [("data.csv", list(csv.reader(io.StringIO(_decode(raw)))))]
+
+
+def _ym(v):
+    v = str(v).strip().replace("/", "").replace("-", "")
+    if len(v) >= 6 and v[:6].isdigit():
+        return f"{v[:4]}-{v[4:6]}"
+    return None
+
+
+def _num(v):
+    try:
+        return float(str(v).replace(",", "").strip())
+    except ValueError:
+        return None
+
+
+def dataset_files(nid):
+    j = json.loads(get(f"https://data.gov.tw/api/v2/rest/dataset/{nid}"))
+    urls = [u for u in _urls(j) if any(k in u.lower() for k in ("download", ".zip", ".csv"))]
+    if not urls:
+        raise ValueError(f"dataset {nid}: 找不到下載網址")
+    tables = []
+    for u in urls:
+        try:
+            tables += _csv_tables(get(u))
+        except Exception as e:
+            print("tw dl fail", u[:80], e, file=sys.stderr)
+    return tables
+
+
+def build_tw():
+    out = {}
+    try:
+        for name, rows in dataset_files(6099):
+            if not rows:
+                continue
+            h = [c.strip() for c in rows[0]]
+            ci = next((i for i, c in enumerate(h) if "綜合分數" in c), None)
+            if ci is None:
+                continue
+            si = next((i for i, c in enumerate(h) if "對策信號" in c and "分數" not in c), None)
+            li = next((i for i, c in enumerate(h) if "領先指標不含趨勢" in c), None)
+            ti = next((i for i, c in enumerate(h) if "同時指標不含趨勢" in c), None)
+            sig = []
+            for r in rows[1:]:
+                if not r or len(r) <= ci:
+                    continue
+                ym, sc = _ym(r[0]), _num(r[ci])
+                if not ym or sc is None:
+                    continue
+                txt = r[si].strip() if si is not None and si < len(r) else ""
+                sig.append({"ym": ym, "score": sc, "light": txt if "燈" in txt else light_of(sc),
+                            "lead": _num(r[li]) if li is not None and li < len(r) else None,
+                            "coin": _num(r[ti]) if ti is not None and ti < len(r) else None})
+            sig.sort(key=lambda x: x["ym"])
+            if sig:
+                out["signal"] = sig[-36:]
+                break
+    except Exception as e:
+        print("tw signal fail", e, file=sys.stderr)
+    try:
+        for name, rows in dataset_files(6100):
+            h = [c.strip().upper() for c in rows[0]] if rows else []
+            if "PMI" not in h:
+                continue
+            pi, ni = h.index("PMI"), (h.index("NMI") if "NMI" in h else None)
+            pm = [{"ym": _ym(r[0]), "pmi": _num(r[pi]), "nmi": _num(r[ni]) if ni is not None and ni < len(r) else None}
+                  for r in rows[1:] if r and _ym(r[0]) and len(r) > pi and _num(r[pi]) is not None]
+            pm.sort(key=lambda x: x["ym"])
+            if pm:
+                out["pmi"] = pm[-24:]
+                break
+    except Exception as e:
+        print("tw pmi fail", e, file=sys.stderr)
+    return out
+
+
 def write(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -205,7 +322,9 @@ def main(site):
             print("FAIL", fn, e, file=sys.stderr)
     try:
         q = build_quotes()
-        write(site / "macro.json", {"generatedAt": now, "quotes": q, "fred": build_fred()}); ok += 1; print("ok macro.json")
+        tw = build_tw()
+        print("tw keys", list(tw), file=sys.stderr)
+        write(site / "macro.json", {"generatedAt": now, "quotes": q, "fred": build_fred(), "tw": tw}); ok += 1; print("ok macro.json")
     except Exception as e:
         print("FAIL macro.json", e, file=sys.stderr)
     return 0 if ok else 1
