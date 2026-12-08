@@ -8,6 +8,11 @@ on:
     - cron: "40 6 * * 1-5"         # 台北 14:40（台股收盤後）：價格＋新聞
     - cron: "17 0,4,10,14 * * *"   # 台北 08:17、12:17、18:17、22:17：新聞與美股
   workflow_dispatch:
+    inputs:
+      test_push:
+        description: "送一則測試推播（要先設定 PUSH_CONFIG）"
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
@@ -18,6 +23,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,11 +32,16 @@ jobs:
           python-version: "3.12"
       - name: Fetch latest data
         run: python scripts/update_data.py .
+      - name: Push notification (daily briefing)
+        if: ${{ env.PUSH_CONFIG != '' }}
+        run: |
+          pip install -q pywebpush
+          python scripts/notify.py ${{ github.event.inputs.test_push == 'true' && '--test' || '' }}
       - name: Commit data files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data.json macro.json news.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data.json macro.json news.json notified.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "Update market data [skip ci]" && git push)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

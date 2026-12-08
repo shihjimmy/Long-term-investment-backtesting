@@ -245,6 +245,15 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 </div>
 </section>
 <section id="p7" hidden>
+<details class="card qa" id="ntC" style="padding:14px 18px"><summary style="font-weight:700">🔔 每天早上收到精要通知（設定一次就好）</summary>
+<div id="ntBox" style="margin-top:10px">
+<ol class="foot" style="font-size:14.5px;color:var(--ink);padding-left:20px"><li>iPhone 要 iOS 16.4 以上，而且要先用 Safari「分享 → 加入主畫面」，<b>從主畫面的圖示打開這個網站</b>（在 Safari 裡面不能開通知）。</li><li>按下面的「開啟通知」，跳出詢問時按「允許」。</li><li>會出現一串「訂閱碼」，按「複製」。</li><li>按「到 GitHub 貼上」，Name 填 <b>PUSH_CONFIG</b>，Secret 貼上剛剛複製的訂閱碼，按 Add secret。</li><li>完成。每天早上精要寫好，手機就會跳通知；點通知會直接打開這一頁。</li></ol>
+<button class="go" id="ntGo" style="margin-top:6px">開啟通知</button>
+<p class="hint" id="ntMsg"></p>
+<div id="ntOut" hidden><textarea id="ntCode" readonly style="width:100%;height:110px;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)"></textarea>
+<div class="chips" style="margin-top:8px"><button class="chip" id="ntCopy">複製訂閱碼</button><a class="chip" id="ntGh" href="https://github.com/shihjimmy/Long-term-investment-backtesting/settings/secrets/actions/new" target="_blank" rel="noopener" style="text-decoration:none">到 GitHub 貼上 →</a></div>
+<p class="hint">訂閱碼裡有這支手機專用的通知金鑰，只在你的手機產生、只存在 GitHub 的 Secret 裡。不要貼到別的地方。換手機或重新開啟通知，要再貼一次（覆蓋舊的）。想先測試：GitHub → Actions → Update data and deploy → Run workflow，勾「送一則測試推播」。</p></div>
+</div></details>
 <div class="card" id="rpC" hidden><h2>今日總經精要</h2><p class="hint" id="rpT" style="margin:0 0 8px"></p><div id="rpB"></div></div>
 <div class="card"><h2>最新行情</h2><p class="hint" id="mkT" style="margin:0 0 8px"></p>
 <div class="tw"><table id="mkQ"></table></div>
@@ -1006,5 +1015,27 @@ async function rpRender(){if(RP===undefined)RP=await getJ('report.json');const r
     (r.forYou?`<p><b>跟你的正二規則有什麼關係</b></p><p>${esc(r.forYou)}</p>`:'')+
     (r.sources&&r.sources.length?`<details class="qa"><summary>參考來源</summary><ul>${r.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details>`:'')+
     '<p class="hint">這是 AI 摘要，可能有錯；不是投資建議。</p>'}
+
+// ---------- 推播通知：金鑰在手機產生，訂閱碼由使用者貼到 GitHub Secret ----------
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function ntState(){const ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(!ok)return sa?'這支手機的系統版本不支援網頁通知（iPhone 需要 iOS 16.4 以上）。':'請先「加入主畫面」，再從主畫面的圖示打開這個網站，才能開通知。';
+  if(Notification.permission==='granted')return '通知權限已開啟。如果還沒把訂閱碼貼到 GitHub，再按一次「開啟通知」重新產生。';return ''}
+$('ntMsg').textContent=ntState();
+$('ntGo').onclick=async()=>{try{
+  const st=ntState();if(st&&!st.startsWith('通知權限已開啟')){$('ntMsg').textContent=st;return}
+  const perm=await Notification.requestPermission();if(perm!=='granted'){$('ntMsg').textContent='沒有允許通知。可以到 iPhone「設定 → 通知」找到這個網站打開。';return}
+  $('ntMsg').textContent='產生中…';
+  const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const pub=await crypto.subtle.exportKey('raw',kp.publicKey),jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);
+  const reg=await navigator.serviceWorker.ready,old=await reg.pushManager.getSubscription();if(old)await old.unsubscribe();
+  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:new Uint8Array(pub)});
+  $('ntCode').value=JSON.stringify({sub:sub.toJSON(),vapid:jwk.d});$('ntOut').hidden=false;
+  $('ntMsg').textContent='完成第 2 步。接著按「複製訂閱碼」，再「到 GitHub 貼上」。';
+  reg.showNotification('通知已開啟',{body:'把訂閱碼貼到 GitHub 之後，每天早上會收到精要。',icon:'icon-192.png'});
+}catch(e){$('ntMsg').textContent='開啟失敗：'+(e&&e.message||e)}};
+$('ntCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('ntCode').value);$('ntCopy').textContent='已複製 ✓'}catch(e){$('ntCode').select();document.execCommand('copy');$('ntCopy').textContent='已複製 ✓'}};
+// 從通知點進來：直接開市場分頁的精要
+(()=>{const q=new URLSearchParams(location.search);if(q.get('tab')==='7'||location.hash==='#report'){goTab('7');setTimeout(()=>{const c=$('rpC');if(c&&!c.hidden)c.scrollIntoView({block:'start'})},900)}})();
 
 }</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
