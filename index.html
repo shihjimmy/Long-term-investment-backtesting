@@ -122,9 +122,9 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div class="card"><h2><span class="num">3</span>要比較的策略</h2>
 <div class="strat">
 <label class="sopt"><input type="checkbox" id="k0" checked><span><b><i class="dot" style="background:var(--c0)"></i><span id="n0">0050 定期定額</span></b><span class="d">每月全部買原型，不留現金。比較基準。</span></span></label>
-<label class="sopt"><input type="checkbox" id="k1" checked><span><b><i class="dot" style="background:var(--c1)"></i>正二 70% ＋ 現金 30%</b><span class="d">每月 70% 買正二、30% 存現金；比例偏離超過門檻才調回 70%。</span></span></label>
+<label class="sopt"><input type="checkbox" id="k1" checked><span><b><i class="dot" style="background:var(--c1)"></i>主策略：正二 <input class="inl" id="w1" type="number" inputmode="numeric" min="5" max="95" step="5" value="70">% ＋ 現金</b><span class="d">每月照這個比例買正二、其餘存現金；比例偏離超過門檻才調回。數字可以自己改（預設 70），「本月操作」的目標比例會跟著改。</span></span></label>
 <label class="sopt"><input type="checkbox" id="k2"><span><b><i class="dot" style="background:var(--c2)"></i>正二 100%</b><span class="d">每月全部買正二，不留現金。</span></span></label>
-<label class="sopt"><input type="checkbox" id="k3"><span><b><i class="dot" style="background:var(--c3)"></i>自訂：正二 <input class="inl" id="cW" type="number" inputmode="numeric" min="5" max="95" step="5" value="50">% ＋ 現金</b><span class="d">規則同 70/30，只是目標比例不同。</span></span></label>
+<label class="sopt"><input type="checkbox" id="k3"><span><b><i class="dot" style="background:var(--c3)"></i>對照組：正二 <input class="inl" id="cW" type="number" inputmode="numeric" min="5" max="95" step="5" value="50">% ＋ 現金</b><span class="d">規則同主策略，換另一個比例來比較。</span></span></label>
 </div>
 <details class="adv"><summary>進階設定（不懂可以不動）</summary>
 <div class="grid g3" style="margin-top:10px">
@@ -350,9 +350,9 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <p>書上常見的公式「預期年化 ＝（1 ＋ 要漲回的幅度）^（1 ÷ 幾年漲回）− 1」數學沒錯，但答案完全看你猜幾年；而且那是原型的算法。正二如果要很多年才慢慢漲回來，會被耗損吃掉大部分好處。可以到「試算 → 大跌之後買進」自己算。</p>
 <p><b>會不會一天歸零？</b>台股個股單日漲跌幅限制 10%，大盤一天很難跌超過 10%，所以正二一天大約最多跌 20%，不會一天歸零。但連續好幾年的空頭（像 2000～2002），可能跌掉 80～90%。</p>
 <p><b>會不會下市？</b>ETF 規模太小或淨值跌太多，可能被清算。清算是按當時淨值把錢還你，不是歸零，但虧損就確定了，也沒有機會再漲回來。</p>
-<p>下面是帳戶從最高點往下跌了多少（月底價格，月中實際會更深）：</p>
+<p>下面是帳戶從最高點往下跌了多少（月底價格，月中實際會更深）。正二加現金的比例，用「回測」分頁主策略設定的比例。</p>
 <div class="chips" id="eDdS"><button class="chip" data-v="real" aria-pressed="true">真實 2015 起</button><button class="chip" data-v="synth">1997 起模擬（含 2000、2008）</button></div>
-<div class="legend"><span><i class="dot" style="background:var(--c0)"></i>0050</span><span><i class="dot" style="background:var(--c2)"></i>正二 100%</span><span><i class="dot" style="background:var(--c1)"></i>正二 70%＋現金 30%</span></div>
+<div class="legend"><span><i class="dot" style="background:var(--c0)"></i>0050</span><span><i class="dot" style="background:var(--c2)"></i>正二 100%</span><span><i class="dot" style="background:var(--c1)"></i><span id="eDdW">正二 70%＋現金 30%</span></span></div>
 <div class="chart" style="height:230px"><svg id="eDdSv"></svg><div class="tip" id="eDdTip"></div></div>
 <div class="tw"><table id="eDdT"></table></div>
 <div class="quiz" data-q="[[&quot;大盤（一路）跌 30%，正二大約跌？&quot;, [&quot;30%&quot;, &quot;約 50% 以上&quot;, &quot;剛好 60%&quot;], 1, &quot;1 − 0.7² ≈ 51%，震盪越大跌越多。&quot;], [&quot;跌了 50%，要漲多少才回到原點？&quot;, [&quot;+50%&quot;, &quot;+100%&quot;, &quot;+75%&quot;], 1, &quot;剩一半，要翻倍才回得來。&quot;], [&quot;正二會不會一天就歸零？&quot;, [&quot;會&quot;, &quot;不會，大盤一天很難跌超過 10%，正二一天大約最多跌 20%&quot;, &quot;看券商&quot;], 1, &quot;單日不會歸零，但多年空頭可能跌掉八九成。&quot;]]"></div>
@@ -406,7 +406,7 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div class="hint" id="qBarL"></div>
 <div class="kv"><div><small>做完後 正二</small><b id="qA2"></b></div><div><small>做完後 現金</small><b id="qC2"></b></div><div><small>做完後 正二比例</small><b id="qW2"></b></div>
 <div><small>正二要再跌多少才加碼</small><b id="qDn"></b></div><div><small>正二要再漲多少才賣</small><b id="qUp"></b></div><div><small>相當於持有台股</small><b id="qEx"></b></div></div></div>
-<p class="hint">「相當於持有台股」：正二約 2 倍曝險，70% 正二 ≈ 1.4 倍的大盤。下個月把新的市值再填一次即可。</p>
+<p class="hint">「相當於持有台股」：正二約 2 倍曝險，所以正二比例 × 2 ＝ 相當於幾倍大盤（例如 70% ≈ 1.4 倍）。下個月把新的市值再填一次即可。</p>
 </div>
 </section>
 
@@ -557,12 +557,13 @@ $('bP').innerHTML=ETFS.slice(1).map(e=>`<option value="${e.id}">${e.id} ${e.nm.r
 $('bP').value=store.get('bP','00631L');
 // 資料是 00631L 實價；換成別檔只調整年費差
 function getS(src){const S=series(src,+$('bX').value||0),a=(fee('00631L')-fee($('bP').value))/100/12;if(a)S.r2=S.r2.map(x=>(1+x)*(1+a)-1);return S}
-const NAMES=()=>[SRC==='real'?'0050 定期定額':'原型（大盤含息）定期定額','正二 70% ＋ 現金 30%','正二 100%',`正二 ${$('cW').value}% ＋ 現金 ${100-$('cW').value}%`];
+const W1=()=>Math.min(.95,Math.max(.05,(+$('w1').value||70)/100)),W1P=()=>Math.round(W1()*100);
+const NAMES=()=>[SRC==='real'?'0050 定期定額':'原型（大盤含息）定期定額',`正二 ${W1P()}% ＋ 現金 ${100-W1P()}%`,'正二 100%',`正二 ${$('cW').value}% ＋ 現金 ${100-$('cW').value}%`];
 const COL=['--c0','--c1','--c2','--c3'];
-const bIds=['bM','bL','bB','bR','bX','bY','bP','cW','k0','k1','k2','k3'];
+const bIds=['bM','bL','bB','bR','bX','bY','bP','w1','cW','k0','k1','k2','k3'];
 bIds.forEach(id=>{const el=$(id),v=store.get(id,null);if(v!==null){if(el.type==='checkbox')el.checked=v==='1';else el.value=v}
   el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(id==='bX'||id==='bP')loadSrc(true);MC=null;run()})});
-$('cW').addEventListener('click',e=>e.stopPropagation());
+$('cW').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('input',()=>{const v=W1P();if(+$('w1').value>=5&&+$('w1').value<=95){$('qW').value=v;store.set('qW',v);calc()}});
 
 function S0(){return series('real',0).lab.at(-1)}
 function idx(l){return S.lab.indexOf(l)}
@@ -588,7 +589,7 @@ function run(){
   if(amt+lump<=0){$('res').hidden=true;return}
   const ym=$('bY').value,band=ym==='year'?0:(+$('bB').value||0)/100,cr=(+$('bR').value||0)/100/12;
   const cw=Math.min(.95,Math.max(.05,(+$('cW').value||50)/100));
-  const cfg=[[S.r1,1],[S.r2,.7],[S.r2,1],[S.r2,cw]];
+  const cfg=[[S.r1,1],[S.r2,W1()],[S.r2,1],[S.r2,cw]];
   RES=[];const nm=NAMES();
   cfg.forEach((c,k)=>{if(!$('k'+k).checked)return;
     const r=runP({ra:c[0],s,e,w:c[1],band,cr,amt,lump,yearly:ym==='year',nosell:ym==='buy',lab:S.lab});
@@ -610,7 +611,7 @@ function table(s,e,amt,lump){
   let t=`<p>從 <b>${S.lab[s]}</b> 起每月投入 <b>${fm(amt)}</b> 元${lump?`（第一個月另外單筆 ${fm(lump)} 元）`:''}，共 ${months} 個月（約 ${yrs} 年），總共拿出 <b>${wan(RES[0].inv)}</b>。到 ${S.lab[e]}：</p>`;
   for(const R of RES)t+=`<p><i class="dot" style="background:${R.col};margin-right:6px"></i><b>${R.name}</b>：變成 <b>${wan(R.F)}</b>，相當於每年 ${sg(R.irr)}。途中最慘從 ${wan(R.pkV)} 跌到 ${wan(R.trV)}（${pc(R.mdd,0)}）。</p>`;
   const b=RES.find(x=>x.k===0),c=RES.find(x=>x.k===1);
-  if(b&&c){const d=c.F-b.F;t+=`<p>➜ 70/30 比${SRC==='real'?' 0050 ':'原型'}${d>=0?'多':'少'} <b>${wan(Math.abs(d))}</b>，代價是最大回落${c.mdd<b.mdd?'多':'少'} ${Math.abs((c.mdd-b.mdd)*100).toFixed(0)} 個百分點。${SRC==='real'?'<br><span class="hint">真實資料只涵蓋 2015 年後的多頭為主時期，切到「長期模擬」看 2000、2008 崩盤時會怎樣。</span>':''}</p>`}
+  if(b&&c){const d=c.F-b.F;t+=`<p>➜ 正二 ${W1P()}/${100-W1P()} 比${SRC==='real'?' 0050 ':'原型'}${d>=0?'多':'少'} <b>${wan(Math.abs(d))}</b>，代價是最大回落${c.mdd<b.mdd?'多':'少'} ${Math.abs((c.mdd-b.mdd)*100).toFixed(0)} 個百分點。${SRC==='real'?'<br><span class="hint">真實資料只涵蓋 2015 年後的多頭為主時期，切到「長期模擬」看 2000、2008 崩盤時會怎樣。</span>':''}</p>`}
   $('say').innerHTML=t;
 }
 // ---------- 圖 ----------
@@ -697,7 +698,7 @@ function mcRun(reseed){
   setTimeout(()=>{const t0=performance.now();
     const SY=getS('synth'),ym=$('bY').value,band=ym==='year'?0:(+$('bB').value||0)/100,cr=(+$('bR').value||0)/100/12;
     const cw=Math.min(.95,Math.max(.05,(+$('cW').value||50)/100)),nm=[ '0050 原型（大盤含息）',...NAMES().slice(1)];
-    const all=[{k:0,src:'r1',w:1},{k:1,src:'r2',w:.7},{k:2,src:'r2',w:1},{k:3,src:'r2',w:cw}].filter(s=>s.k===0||$('k'+s.k).checked);
+    const all=[{k:0,src:'r1',w:1},{k:1,src:'r2',w:W1()},{k:2,src:'r2',w:1},{k:3,src:'r2',w:cw}].filter(s=>s.k===0||$('k'+s.k).checked);
     if(MKEY===null||!all.some(s=>s.k===MKEY))MKEY=(all.find(s=>s.k===1)||all.find(s=>s.k!==0)||all[0]).k;
     const amt=Math.max(0,+$('mM').value||0),lump=Math.max(0,+$('mL').value||0);if(amt+lump<=0){$('mInfo').textContent='請填投入金額';$('mGo').disabled=false;return}
     const o={r1:SY.r1,r2:SY.r2,years:MY,blk:12,N:+$('mN').value,seed:mSeed,strats:all,key:all.findIndex(s=>s.k===MKEY),amt,lump,band,cr,yearly:ym==='year',nosell:ym==='buy'};
@@ -817,7 +818,7 @@ function rollRun(){
   $('rlY').innerHTML=opts.map(y=>`<button class="chip" data-v="${y}" aria-pressed="${y===RLY}">投 ${y} 年</button>`).join('');
   $('rlY').querySelectorAll('button').forEach(b=>b.onclick=()=>{RLY=+b.dataset.v;store.set('rlY',RLY);rollRun()});
   const len=RLY*12,amt=Math.max(0,+$('bM').value||0),lump=Math.max(0,+$('bL').value||0),ym=$('bY').value,band=ym==='year'?0:(+$('bB').value||0)/100,cr=(+$('bR').value||0)/100/12;
-  const cw=Math.min(.95,Math.max(.05,(+$('cW').value||50)/100)),cfg={0:[S.r1,1],1:[S.r2,.7],2:[S.r2,1],3:[S.r2,cw]},nm=NAMES();
+  const cw=Math.min(.95,Math.max(.05,(+$('cW').value||50)/100)),cfg={0:[S.r1,1],1:[S.r2,W1()],2:[S.r2,1],3:[S.r2,cw]},nm=NAMES();
   const ks=[1,2,3].filter(k=>$('k'+k).checked);if(!ks.length||amt+lump<=0){$('rlc').hidden=true;return}$('rlc').hidden=false;
   const go=(k,s)=>{const r=runP({ra:cfg[k][0],s,e:s+len,w:cfg[k][1],band,cr,amt,lump,yearly:ym==='year',nosell:ym==='buy',lab:S.lab});let pk=0,dd=0;for(const x of r.rows){pk=Math.max(pk,x.v);dd=Math.min(dd,x.v/pk-1)}return{F:r.rows.at(-1).v,irr:xirr(r.rows,amt,lump),dd}};
   const starts=[];for(let s=0;s+len<=L;s++)starts.push(s);
@@ -939,8 +940,8 @@ function ePath(){if($('p6').hidden)return;const v=$('eSeq').value.split(/[,，\s
 function ddInfo(v,lab){let pk=0,pi=0,mdd=0,a=0,b=0;v.forEach((x,i)=>{if(x>pk){pk=x;pi=i}const d=x/pk-1;if(d<mdd){mdd=d;a=pi;b=i}});let rec=-1;for(let i=b;i<v.length;i++)if(v[i]>=v[a]){rec=i;break}
   return{mdd,from:lab[a],to:lab[b],rec:rec<0?'還沒漲回':`${Math.round((rec-a)/12*10)/10} 年（${lab[rec].slice(0,7)}）`}}
 function eDd(){if($('p6').hidden||!$('eDdS').closest('details').open)return;const src=$('eDdS').querySelector('[aria-pressed=true]').dataset.v,X=series(src,0),n=X.r1.length,lab=X.lab;
-  const bh=r=>{const o=[1];r.forEach(x=>o.push(o.at(-1)*(1+x)));return o},p0=bh(X.r1),p2=bh(X.r2),p7=runP({ra:X.r2,s:0,e:n,w:.7,band:.1,cr:.017/12,amt:0,lump:1,lab}).rows.map(r=>r.v);
-  const dd=v=>{let pk=0;return v.map(x=>{pk=Math.max(pk,x);return x/pk-1})},D=[[ '0050',p0,'--c0'],['正二 100%',p2,'--c2'],['正二 70%＋現金 30%',p7,'--c1']];
+  const bh=r=>{const o=[1];r.forEach(x=>o.push(o.at(-1)*(1+x)));return o},p0=bh(X.r1),p2=bh(X.r2),p7=runP({ra:X.r2,s:0,e:n,w:W1(),band:.1,cr:.017/12,amt:0,lump:1,lab}).rows.map(r=>r.v);
+  const dd=v=>{let pk=0;return v.map(x=>{pk=Math.max(pk,x);return x/pk-1})},D=[[ '0050',p0,'--c0'],['正二 100%',p2,'--c2'],[`正二 ${W1P()}%＋現金 ${100-W1P()}%`,p7,'--c1']];$('eDdW').textContent=`正二 ${W1P()}%＋現金 ${100-W1P()}%`;
   lineChart('eDdSv','eDdTip',{n:n+1,yf:v=>pc(v,0),xt:i=>{const l=lab[i];return l.endsWith('-01')&&(+l.slice(0,4))%(src==='real'?2:5)===0?l.slice(0,4):null},xl:i=>lab[i],
     series:D.map(d=>({v:dd(d[1]),col:css(d[2]),w:d[0]==='0050'?1.6:2})),tipRows:i=>D.map(d=>[d[0],pc(dd(d[1])[i],0),css(d[2])])});
   $('eDdT').innerHTML='<tr><th>單筆持有</th><th>最深回落</th><th>從哪到哪</th><th>多久漲回前高</th></tr>'+D.map(d=>{const z=ddInfo(d[1],lab);return `<tr><td>${d[0]}</td><td class="neg">${pc(z.mdd,0)}</td><td>${z.from.slice(0,7)} → ${z.to.slice(0,7)}</td><td>${z.rec}</td></tr>`}).join('')}
