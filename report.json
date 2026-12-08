@@ -1,49 +1,28 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09 00:25",
-  "title": "Fed 升息前夕，台股驚險收紅",
+  "generatedAt": "2026-12-09 08:05",
+  "title": "Fed 升息前夕，美股反彈費半續弱",
   "summary": [
-    "週一（12/7）美股科技股重挫：輝達因延遲申報財報、揭露內控缺失，盤中跌近 6%；特斯拉傳與 SpaceX 合併談判破局，跌逾 10%。S&P 500 收約 7,223 點（約 -1.0%），那斯達克收約 23,826 點（約 -1.5%）。",
-    "台股 12/8 一度隨美股急殺逾 640 點，尾盤由聯發科等撐盤，加權指數收 38,977 點、小漲 0.23%。台積電收 2,130 元（-0.47%），00631L 收 24.68 元（-0.08%），0050 收 91.3 元（-0.38%）。",
-    "美股 12/8 盤中（台北深夜）走勢分歧：S&P 500 約 7,216（-0.1%）、那斯達克持平，費城半導體再跌約 1.2% 至 8,882 點；VIX 約 23.3，仍高於平日。美債 10 年殖利率小降至約 4.98%，新台幣小升至 32.95 兌 1 美元。",
-    "聯準會本週議息，市場普遍預期再升息一碼，目標區間由 3.75–4.00% 升到 4.00–4.25%，主因美國通膨仍黏在 2% 目標之上。利率走高對高估值科技股壓力較大，這也是近期費半與台股權值股疲弱的背景之一。",
-    "台灣 11 月 CPI 年增 2.53%、核心 CPI 2.31%，連 7 個月高於 2% 警戒線，機票、油料與外食漲幅明顯；11 月製造業 PMI 從 62.5 降到 58.6，但仍在擴張區。央行 12 月中旬理監事會是否跟進升息，市場看法分歧。"
+    "美股 12/8 止跌回升：軟體與資安股大漲帶動，道瓊收 50,739 點（+0.63%），S&P 500 收 7,257 點（+0.48%），那斯達克收 24,026 點（+0.84%），道瓊結束三連跌。",
+    "半導體仍偏弱：費城半導體收 8,934 點（-0.65%），輝達再跌約 0.8%、連五天走低，前四天累計跌逾 16%；美方起訴一宗將輝達伺服器轉運中國的案件，財報延遲申報的陰影也還在。台積電 ADR 收 337.64 美元（-0.93%）。",
+    "台股 12/8 盤中一度急殺逾 640 點，尾盤翻紅，加權指數收 38,977 點（+0.23%）；台積電收 2,130 元（-0.47%），00631L 收 24.68 元（-0.08%），0050 收 91.3 元（-0.38%）。新台幣小升至約 32.95 兌 1 美元。",
+    "聯準會兩天會議於台北時間 12/10 凌晨揭曉，期貨市場幾乎完全押注升息一碼，目標區間由 3.75–4.00% 升至 4.00–4.25%；美債 10 年殖利率仍在 5% 附近，市場更關心新的點陣圖會不會暗示明年繼續升息。利率高檔對高估值科技股與台股權值股是持續壓力。",
+    "台灣通膨偏熱：11 月 CPI 年增 2.53%，連 7 個月高於 2%；11 月製造業 PMI 從 62.5 降到 58.6，仍在擴張區，10 月景氣燈號 40 分、續亮紅燈。台灣央行 12 月理監事會是否升息，各家看法分歧。"
   ],
   "watch": [
-    "12/10（四）凌晨 3:00 台北時間：聯準會利率決議、點陣圖與主席記者會",
-    "12/10（四）晚上 9:30 台北時間：美國 11 月 CPI（因 2025 年停擺缺資料，年增率可能無法公布，市場看月增率）",
-    "12 月中旬：台灣央行理監事會，關注是否升息與信用管制調整",
-    "輝達後續財報申報與監管調查進度，對費半及台積電的影響"
+    "12/10（四）凌晨約 3:00 台北時間：聯準會利率決議、點陣圖與主席華許（Warsh）記者會",
+    "12/10（四）晚上 9:30 台北時間：美國 11 月 CPI",
+    "12/10（四）美國時間：黃仁勳赴眾議院情報委員會作證，及輝達延遲財報的後續",
+    "12 月中旬：台灣央行理監事會，關注是否升息與房市信用管制"
   ],
-  "forYou": "00631L 收 24.68 元，比一年高點 41.94 元低約 41%；加權指數離一年高點約 -22%。正二與現金的比例若因這波下跌偏離你設定的門檻，依規則可能會觸發再平衡（把部分現金移入正二）；是否觸發取決於你帳上的實際比例。",
+  "forYou": "00631L 收 24.68 元，比一年高點 41.94 元低約 41%；加權指數離一年高點約 22%。若這段下跌讓正二占比低於你設定的偏離門檻，依規則會觸發再平衡（把部分現金移入正二）；是否觸發要看你帳上的實際比例。",
   "sources": [
-    {
-      "title": "Stock Market Today, Dec. 7: Nasdaq Slides as Nvidia's Troubles Deepen and Tesla Plunges（Motley Fool）",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-slides-as-nvidia-s-troubles-deepen-and-tesla-plunges-10-on-spacex-merger-fallout/"
-    },
-    {
-      "title": "US Interest Rate Prep (December 9th)（FinancialJuice）",
-      "url": "https://features.financialjuice.com/2026/12/08/us-interest-rate-prep-december-9th/"
-    },
-    {
-      "title": "Week Ahead Economic Indicators 7th–11th December US（FinancialJuice）",
-      "url": "https://features.financialjuice.com/2026/12/04/week-ahead-economic-indicators-7th-11th-december-us/"
-    },
-    {
-      "title": "11月CPI年增2.53%機票漲勢5年最大（中央社）",
-      "url": "https://www.cna.com.tw/news/afe/202612080251.aspx"
-    },
-    {
-      "title": "11月CPI年增2.53%連7個月破2% 央行12月理監事會受關注（蕃新聞）",
-      "url": "https://n.yam.com/Article/20261208946139"
-    },
-    {
-      "title": "11月 CPI 年增擴大至2.53%（經濟日報）",
-      "url": "https://money.udn.com/money/story/10869/9927772"
-    },
-    {
-      "title": "行情與總經資料 macro.json（本站）",
-      "url": "https://github.com/shihjimmy/Long-term-investment-backtesting/blob/main/macro.json"
-    }
+    {"title": "Wall Street indexes advance as tech rebounds, investors await Fed decision（Reuters／Investing.com）", "url": "https://au.investing.com/news/economy-news/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision-4821586"},
+    {"title": "Daily Market Summary for Tuesday, December 8, 2026（Vista Partners）", "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"},
+    {"title": "美股收盤》科技股領漲 台積電ADR跌0.93%（自由財經）", "url": "https://ec.ltn.com.tw/article/breakingnews/5667154"},
+    {"title": "升息也嚇不倒？大型科技股帶頭衝 美股多收紅（壹蘋新聞網）", "url": "https://news.nextapple.com/finance/20261209/42582CE7644C84FD33830852A234E156"},
+    {"title": "Bond traders are betting on more Fed rate hikes beyond December（MarketWatch／Morningstar）", "url": "https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december"},
+    {"title": "11月CPI年增2.53%機票漲勢5年最大（中央社）", "url": "https://www.cna.com.tw/news/afe/202612080251.aspx"},
+    {"title": "行情與總經資料 macro.json（本站）", "url": "https://github.com/shihjimmy/Long-term-investment-backtesting/blob/main/macro.json"}
   ]
 }
