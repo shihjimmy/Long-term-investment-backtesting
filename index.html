@@ -134,6 +134,13 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 <ul class="how" id="how"></ul>
 </div>
 
+<div class="card" id="rlc"><h2>換個起點，還會贏 0050 嗎？</h2>
+<p class="hint" style="margin:0 0 10px">把每一個月都當成起點，各投同樣年數，統計有幾次贏 0050。用上面勾的策略、金額和進階設定（單筆＋每月都算）。</p>
+<div class="chips" id="rlY"></div>
+<p class="hint" id="rlN" style="margin:0 0 8px"></p><div class="tw"><table id="rlT" class="cards"></table></div>
+<div class="legend" id="rlLg" style="margin-top:10px"></div>
+<div class="chart" id="rlCh" style="height:240px"><svg id="rlSv"></svg><div class="tip" id="rlTip"></div></div>
+<ul class="how"><li>橫軸是起點，縱軸是「這個起點投 N 年，策略年化 − 0050 年化」。在 0 以上就是贏。</li><li>相鄰起點的期間大部分重疊，不是獨立的樣本，「100% 贏」不代表未來一定贏。</li></ul></div>
 <div class="card" id="logc"><h2>再平衡紀錄</h2>
 <div class="chips" id="logsel"></div>
 <div class="tw"><table id="logt"></table></div>
@@ -232,6 +239,13 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 </section>
 
 <section id="p3" hidden>
+<div class="card"><h2>模擬的正二準不準？</h2>
+<p class="hint" style="margin:0 0 10px">「長期模擬」的正二是用加權指數＋3% 股息推算的。把同一個公式套到 00631L 已經上市的 2015-12 之後，和真實價格比：</p>
+<div class="say" id="vSay"></div>
+<div class="legend"><span><i class="dot" style="background:var(--c1)"></i>真實 00631L</span><span><i class="dot" style="background:var(--c2)"></i>模擬</span><span>對數刻度，起點 1</span></div>
+<div class="chart" id="vCh" style="height:240px"><svg id="vSv"></svg><div class="tip" id="vTip"></div></div>
+<div class="tw"><table id="vT"></table></div>
+<ul class="how"><li>誤差主要來自兩件事：模擬用加權指數，但 00631L 追蹤台灣50（例如 2024 年台積電大漲，兩者差很多）；而且只有約 11 年資料，校準出的參數不穩定。</li><li>「前後半互換」才是真正的樣本外測試：用一半資料校準、預測另一半。</li><li>所以 1997–2015 的模擬結果只能看方向，數字可能每年差好幾個百分點。</li></ul></div>
 <div class="card"><h2>表格欄位怎麼看</h2><ul class="foot">
 <li><b>總投入</b>：你從口袋拿出來的錢，每月金額 × 月數（加上單筆）。</li>
 <li><b>期末金額</b>：結束那天帳戶的總價值（股票＋現金）。</li>
@@ -334,7 +348,7 @@ const store={get(k,d){try{const v=localStorage.getItem('z70b_'+k);return v===nul
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 
 // ---------- 分頁 ----------
-const TABS=['1','4','5','2','3'];TABS.forEach(k=>$('t'+k).onclick=()=>{TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});scrollTo(0,0);if(k==='1')draw();if(k==='4'){if(!MC)mcRun();else mcDraw()}if(k==='5')cost()});
+const TABS=['1','4','5','2','3'];TABS.forEach(k=>$('t'+k).onclick=()=>{TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});scrollTo(0,0);if(k==='1')draw();if(k==='4'){if(!MC)mcRun();else mcDraw()}if(k==='5')cost();if(k==='3')valid();if(k==='1')rollDraw()});
 
 // ---------- 本月怎麼做 ----------
 const qIds=['qA','qC','qM','qW','qB'];
@@ -361,6 +375,7 @@ calc();
 
 // ---------- 回測 ----------
 let MC=null;
+let RLY=+store.get('rlY','10'),RL=null;
 let SRC=store.get('src','real'),S,RES=[],MODE='v',LOGK=null;
 const ETFS=[{id:'0050',nm:'元大台灣50',ix:'台灣50（原型）',f:0.22,aum:'約 1.1 兆'},{id:'00631L',nm:'元大台灣50正2',ix:'台灣50 單日 2 倍',f:1.16,aum:'2,478.7 億'},{id:'00663L',nm:'國泰臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.93,aum:'163.0 億'},{id:'00675L',nm:'富邦臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.75,aum:'363.8 億'},{id:'00685L',nm:'群益臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.48,aum:'380.7 億'}];
 const fee=id=>{const e=ETFS.find(x=>x.id===id);const v=parseFloat(store.get('fee_'+id,e.f));return isFinite(v)?v:e.f};
@@ -407,7 +422,7 @@ function run(){
     const L=r.rows.at(-1);
     RES.push({k,name:nm[k],col:css(COL[k]),w:c[1],r,inv:L.inv,F:L.v,tr:L.v/L.inv-1,irr:xirr(r.rows,amt,lump),mdd:dd,pkV,trV,worst:worstLoss(r.rows),vol:vol(r.pr),n:r.ev.length})});
   if(!RES.length){$('res').hidden=true;return}
-  $('res').hidden=false;table(s,e,amt,lump);draw();logs();
+  $('res').hidden=false;table(s,e,amt,lump);draw();logs();rollRun();
 }
 function table(s,e,amt,lump){
   const cols=[['總投入','inv',v=>wan(v),null],['期末金額','F',v=>wan(v),1],['總報酬率','tr',v=>sg(v),1],['年化報酬率','irr',v=>sg(v),1],['最大回落','mdd',v=>pc(v),1],['最慘時帳面','worst',v=>v<0?pc(v):'沒虧過',1],['年化波動率','vol',v=>pc(v),-1],['再平衡次數','n',v=>v,null]];
@@ -481,10 +496,10 @@ function lineChart(svgId,tipId,o){
   const sv=$(svgId),box=sv.parentElement,W=box.clientWidth,H=box.clientHeight;if(!W)return;
   const P={l:W<520?50:64,r:10,t:10,b:26},n=o.n,mut=css('--mut'),line=css('--line');
   let all=[];o.series.forEach(s=>all=all.concat(Array.from(s.v)));(o.bands||[]).forEach(b=>{all=all.concat(Array.from(b.lo),Array.from(b.hi))});
-  let lo=Math.max(o.log?1000:0,Math.min(...all.filter(v=>!o.log||v>0))),hi=Math.max(...all);if(!o.log)lo=Math.min(0,lo);if(hi<=lo)hi=lo+1;
+  const mn=Math.min(...all.filter(v=>!o.log||v>0));let lo=o.log?Math.max(o.logMin??1000,mn):Math.min(0,mn),hi=Math.max(...all);if(hi<=lo)hi=lo+1;
   const X=i=>P.l+(W-P.l-P.r)*i/Math.max(1,n-1),Y=o.log?v=>P.t+(H-P.t-P.b)*(1-Math.log(Math.max(v,lo)/lo)/Math.log(hi/lo)):v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
   let g='';const tk=o.log?logt(lo,hi):nice(lo,hi,5);
-  for(const v of tk)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${mut}">${wan(v).replace(' ','')}</text>`;
+  for(const v of tk)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${mut}">${(o.yf||(v=>wan(v).replace(' ','')))(v)}</text>`;
   for(let i=0;i<n;i++){const t=o.xt(i);if(t)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="${mut}">${t}</text>`}
   (o.bands||[]).forEach(b=>{let d='';for(let i=0;i<n;i++)d+=(i?'L':'M')+X(i).toFixed(1)+','+Y(b.hi[i]).toFixed(1);for(let i=n-1;i>=0;i--)d+='L'+X(i).toFixed(1)+','+Y(b.lo[i]).toFixed(1);g+=`<path d="${d}Z" fill="${b.col}" fill-opacity="${b.op}" stroke="none"/>`});
   o.series.forEach(s=>{g+=`<path d="${pth(Array.from(s.v),X,Y)}" fill="none" stroke="${s.col}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="5 4"':''}/>`});
@@ -621,5 +636,48 @@ function dec(){
   const rs=[0,r,0.04,0.06].filter((x,i,a)=>a.indexOf(x)===i).sort((a,b)=>a-b),vs=[0.75,1,1.25,1.5];
   $('dMx').innerHTML='<tr><th>借錢利率＼波動</th>'+vs.map(v=>`<th>×${v}</th>`).join('')+'</tr>'+rs.map(rr=>`<tr><td>${pc(rr,1)}${rr===r?'*':''}</td>`+vs.map(v=>{const q=scaleVol(SY.r1.slice(s),v),dd=decomp(q,rr,f),A=an(dd.reduce((a,d)=>a+d.l2,0)),B=an(dd.reduce((a,d)=>a+d.one,0));return `<td class="${A<B?'neg':''}">${sg(A)}<br><span class="hint">(${sg(B)})</span></td>`}).join('')+'</tr>').join('');
 }
+
+// ---------- 各起點勝率 ----------
+function rollRun(){
+  const L=S.lab.length-1,opts=[5,10,15,20].filter(y=>y*12<=L-12);if(!opts.includes(RLY))RLY=opts.at(-1)||5;
+  $('rlY').innerHTML=opts.map(y=>`<button class="chip" data-v="${y}" aria-pressed="${y===RLY}">投 ${y} 年</button>`).join('');
+  $('rlY').querySelectorAll('button').forEach(b=>b.onclick=()=>{RLY=+b.dataset.v;store.set('rlY',RLY);rollRun()});
+  const len=RLY*12,amt=Math.max(0,+$('bM').value||0),lump=Math.max(0,+$('bL').value||0),ym=$('bY').value,band=ym==='year'?0:(+$('bB').value||0)/100,cr=(+$('bR').value||0)/100/12;
+  const cw=Math.min(.95,Math.max(.05,(+$('cW').value||50)/100)),cfg={0:[S.r1,1],1:[S.r2,.7],2:[S.r2,1],3:[S.r2,cw]},nm=NAMES();
+  const ks=[1,2,3].filter(k=>$('k'+k).checked);if(!ks.length||amt+lump<=0){$('rlc').hidden=true;return}$('rlc').hidden=false;
+  const go=(k,s)=>{const r=runP({ra:cfg[k][0],s,e:s+len,w:cfg[k][1],band,cr,amt,lump,yearly:ym==='year',nosell:ym==='buy',lab:S.lab});let pk=0,dd=0;for(const x of r.rows){pk=Math.max(pk,x.v);dd=Math.min(dd,x.v/pk-1)}return{F:r.rows.at(-1).v,irr:xirr(r.rows,amt,lump),dd}};
+  const starts=[];for(let s=0;s+len<=L;s++)starts.push(s);
+  const base=starts.map(s=>go(0,s));
+  RL={len,starts,nm,ser:ks.map(k=>({k,res:starts.map(s=>go(k,s))})),base};
+  const md=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)]};
+  const rows=RL.ser.map(z=>{const d=z.res.map((r,i)=>r.irr-base[i].irr),wi=d.indexOf(Math.min(...d)),bi=d.indexOf(Math.max(...d));
+    return{k:z.k,win:d.filter(x=>x>0).length/d.length,im:md(z.res.map(r=>r.irr)),i0:md(base.map(r=>r.irr)),dm:md(d),dw:d[wi],sw:S.lab[starts[wi]],db:d[bi],sb:S.lab[starts[bi]],mw:Math.min(...z.res.map(r=>r.irr)),mm:md(z.res.map(r=>r.dd)),m0:md(base.map(r=>r.dd)),mx:Math.min(...z.res.map(r=>r.dd)),mx0:Math.min(...base.map(r=>r.dd))}});
+  const cols=[['贏的比例',r=>`<b>${pc(r.win,0)}</b>`],['年化中位',r=>`${sg(r.im)} vs ${sg(r.i0)}`],['多賺（中位）',r=>sg(r.dm)],['最差起點',r=>`${sg(r.dw)}（${r.sw}）`],['最好起點',r=>`${sg(r.db)}（${r.sb}）`],['最差年化',r=>sg(r.mw)],['回落一般',r=>`${pc(r.mm,0)} vs ${pc(r.m0,0)}`],['回落最深',r=>`${pc(r.mx,0)} vs ${pc(r.mx0,0)}`]];
+  $('rlT').innerHTML='<tr><th>策略（共 '+starts.length+' 個起點）</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>'+rows.map(r=>`<tr><td><i class="dot" style="background:${css(COL[r.k])};margin-right:6px"></i>${nm[r.k]}</td>`+cols.map(c=>`<td data-l="${c[0]}">${c[1](r)}</td>`).join('')+'</tr>').join('');
+  $('rlN').textContent=`共 ${starts.length} 個起點（${S.lab[starts[0]]}～${S.lab[starts.at(-1)]}），每個都投 ${RLY} 年；「vs」後面是 0050。`;$('rlLg').innerHTML=RL.ser.map(z=>`<span><i class="dot" style="background:${css(COL[z.k])}"></i>${nm[z.k]} − 0050</span>`).join('');
+  rollDraw()}
+function rollDraw(){if(!RL||$('p1').hidden||$('rlc').hidden)return;const {starts,ser,base,nm}=RL;
+  lineChart('rlSv','rlTip',{n:starts.length,yf:v=>pc(v,0),xt:i=>{const l=S.lab[starts[i]];return l.endsWith('-01')&&(+l.slice(0,4))%(starts.length>200?5:2)===0?l.slice(0,4):null},xl:i=>`起點 ${S.lab[starts[i]]}，投 ${RLY} 年`,
+    series:[{v:starts.map(()=>0),col:css('--mut'),w:1,dash:1},...ser.map(z=>({v:z.res.map((r,i)=>r.irr-base[i].irr),col:css(COL[z.k]),w:2}))],
+    tipRows:i=>[['0050 年化',sg(base[i].irr)],...ser.map(z=>[nm[z.k].replace(' ＋ 現金','+現金'),`${sg(z.res[i].irr)}（${sg(z.res[i].irr-base[i].irr)}）`,css(COL[z.k])])]})}
+addEventListener('resize',()=>rollDraw());
+// ---------- 模型驗證 ----------
+function valid(){
+  const SY=series('synth',0),s=SY.lab.indexOf('2015-12'),n=P50.length-1,x=SY.r1.slice(s,s+n),real=[],lab=[];
+  for(let i=1;i<=n;i++){real.push(PL[i]/PL[i-1]-1)}
+  const fit=idx=>{let a=0,b=0,c=0,d=0,m=0;for(const i of idx){const X=x[i]*x[i],Y=Math.log1p(real[i])-2*Math.log1p(x[i]);a+=X;b+=Y;c+=X*X;d+=X*Y;m++}const K=(m*d-a*b)/(m*c-a*a);return{K,C0:(b-K*a)/m}};
+  const lp=(i,q)=>2*Math.log1p(x[i])+q.K*x[i]*x[i]+q.C0,cal={K:KCAL,C0:C0CAL};
+  const gap=(idx,q)=>{let a=0,b=0;for(const i of idx){a+=lp(i,q);b+=Math.log1p(real[i])}return{m:Math.exp(a)-1,r:Math.exp(b)-1,y:Math.exp((a-b)*12/idx.length)-1}};
+  const all=[...real.keys()],h=Math.floor(n/2),A=all.slice(0,h),B=all.slice(h),g0=gap(all,cal),gB=gap(B,fit(A)),gA=gap(A,fit(B));
+  const Y={};all.forEach(i=>{const y=P50lab(i+1).slice(0,4);(Y[y]=Y[y]||{y,a:0,b:0,m:0});Y[y].a+=lp(i,cal);Y[y].b+=Math.log1p(real[i]);Y[y].m++});
+  const ys=Object.values(Y),ab=ys.map(o=>Math.abs(Math.exp(o.a)-Math.exp(o.b)));
+  $('vSay').innerHTML=`<p>${P50lab(0)} → ${P50lab(n)}：模擬累積 <b>${sg(g0.m,0)}</b>，真實 <b>${sg(g0.r,0)}</b>，模擬每年 <b>${g0.y<0?'少估':'多估'} ${pc(Math.abs(g0.y))}</b>。單一年度平均差 ${pc(ab.reduce((a,b)=>a+b,0)/ab.length,0)}。</p><p>樣本外（前後半互換）：前半校準→預測後半每年 ${g_(gB.y)}；後半校準→預測前半每年 ${g_(gA.y)}。</p>`;
+  $('vT').innerHTML='<tr><th>年</th><th>模擬</th><th>真實 00631L</th><th>差</th></tr>'+ys.map(o=>{const m=Math.exp(o.a)-1,r=Math.exp(o.b)-1;return `<tr><td>${o.y}${o.m<12?`（${o.m} 個月）`:''}</td><td>${sg(m,1)}</td><td>${sg(r,1)}</td><td class="${Math.abs(m-r)>0.1?'neg':''}">${sg(m-r,1)}</td></tr>`}).join('');
+  let a=0,b=0;const cm=[1],cr=[1];all.forEach(i=>{a+=lp(i,cal);b+=Math.log1p(real[i]);cm.push(Math.exp(a));cr.push(Math.exp(b))});
+  lineChart('vSv','vTip',{n:n+1,log:true,logMin:0.5,yf:v=>v>=10?Math.round(v)+'倍':v.toFixed(1)+'倍',xt:i=>{const l=P50lab(i);return l.endsWith('-12')&&(+l.slice(0,4))%2===1?String(+l.slice(0,4)+1):null},xl:i=>P50lab(i),
+    series:[{v:cr,col:css('--c1'),w:2.2},{v:cm,col:css('--c2'),w:1.8}],tipRows:i=>[['真實',cr[i].toFixed(2)+' 倍',css('--c1')],['模擬',cm[i].toFixed(2)+' 倍',css('--c2')]]});
+}
+function g_(v){return `<b>${v<0?'少估':'多估'} ${pc(Math.abs(v))}</b>`}
+function P50lab(i){return series('real',0).lab[i]}
 
 }</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
