@@ -104,13 +104,18 @@ def build_quotes():
         try:
             r = chart(sym, "1mo", "1d")
             m = r["meta"]
-            closes = [c for c in r["indicators"]["quote"][0]["close"] if c is not None]
-            px = m.get("regularMarketPrice") or closes[-1]
-            # 最後一根日線通常就是今天（＝最新價），前一天收盤是倒數第二根
-            if closes and abs(closes[-1] - px) < 1e-9:
-                prev = closes[-2] if len(closes) >= 2 else None
-            else:
-                prev = closes[-1] if closes else m.get("chartPreviousClose")
+            off = m.get("gmtoffset", 0)
+            byday = {}
+            for t0, c in zip(r.get("timestamp") or [], r["indicators"]["quote"][0]["close"]):
+                if c is not None:
+                    byday[datetime.fromtimestamp(t0 + off, tz=timezone.utc).strftime("%Y-%m-%d")] = c
+            days = sorted(byday)
+            px = m.get("regularMarketPrice") or byday[days[-1]]
+            # Yahoo 日線最後常重複一列「今天」：同一天只留一筆，前一個交易日的收盤當昨收
+            mt = m.get("regularMarketTime")
+            today = datetime.fromtimestamp(mt + off, tz=timezone.utc).strftime("%Y-%m-%d") if mt else days[-1]
+            older = [d for d in days if d < today]
+            prev = byday[older[-1]] if older else m.get("chartPreviousClose")
             t = m.get("regularMarketTime")
             out.append({"sym": sym, "name": name, "price": px, "prev": prev,
                         "chg": (px / prev - 1) if prev else None,
