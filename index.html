@@ -904,8 +904,8 @@ function learn(){
     document.querySelectorAll('#p6 [data-go]').forEach(b=>b.onclick=()=>goTab(b.dataset.go));
     document.querySelectorAll('#p6 .quiz').forEach(qz=>{let Q=[];try{Q=JSON.parse(qz.dataset.q)}catch(e){}
       qz.innerHTML='<b>小測驗</b>'+Q.map((q,i)=>`<div class="qz"><p>${i+1}. ${esc(q[0])}</p>${q[1].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join('')}<p class="ex" hidden></p></div>`).join('');
-      qz.querySelectorAll('.qz').forEach((el,i)=>el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=Q[i],j=+b.dataset.j;el.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));
-        el.querySelectorAll('button')[q[2]].classList.add('ok');if(j!==q[2])b.classList.add('no');const ex=el.querySelector('.ex');ex.hidden=false;ex.innerHTML=(j===q[2]?'<b>答對了。</b>':'<b>不是喔。</b>')+esc(q[3])}))});
+      qz.querySelectorAll('.qz').forEach((el,i)=>el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=Q[i],j=+b.dataset.j;el.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));if(el.dataset.ans===String(j)){delete el.dataset.ans;el.querySelector('.ex').hidden=true;return}el.dataset.ans=j;
+        el.querySelectorAll('button')[q[2]].classList.add('ok');if(j!==q[2])b.classList.add('no');const ex=el.querySelector('.ex');ex.hidden=false;ex.innerHTML=(j===q[2]?'<b>答對了。</b>':'<b>不是喔。</b>')+esc(q[3])+'<br><span class="hint">再按一次同一個選項可以收起答案。</span>'}))});
     ['eS','eRt','eD','eDv'].forEach(id=>$(id).addEventListener('input',eFv));
     document.querySelectorAll('#p6 [data-m]').forEach(b=>b.onclick=()=>eStep(+b.dataset.m));$('eRb').onchange=()=>eStep(0);
     $('ePre').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('eSeq').value=b.dataset.v;ePath()});$('eSeq').addEventListener('input',ePath);
