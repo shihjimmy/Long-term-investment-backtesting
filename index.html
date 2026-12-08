@@ -1007,7 +1007,7 @@ function twRender(m){const t=m&&m.tw;if(!t||!t.signal||!t.signal.length){$('twC'
   if(pm){const pp=t.pmi.at(-2);rows.push([`製造業 PMI（${pm.ym}）`,pm.pmi.toFixed(1),pp?(pm.pmi-pp.pmi).toFixed(1):'—']);if(pm.nmi!=null)rows.push([`非製造業 NMI（${pm.ym}）`,pm.nmi.toFixed(1),pp&&pp.nmi!=null?(pm.nmi-pp.nmi).toFixed(1):'—'])}
   $('twT').innerHTML='<tr><th>指標</th><th>最新</th><th>變化</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="${+r[2]>0?'pos':+r[2]<0?'neg':''}">${+r[2]>0?'+':''}${r[2]}</td></tr>`).join('')}
 let RP=undefined;
-async function rpRender(){if(RP===undefined)RP=await getJ('report.json');const r=RP;if(!r||!r.title){$('rpC').hidden=true;return}$('rpC').hidden=false;
+async function rpRender(){if(RP===undefined)RP=await getJ('report.json');const r=RP;$('rpC').hidden=false;if(!r||!r.title){$('rpT').textContent='';$('rpB').innerHTML='<p class="hint">今天的精要還沒產生。每天早上 7:53 由 Claude 整理好後會放在這裡，並通知你。</p>';return}
   $('rpT').textContent=`${r.date||''}　由 Claude 每天早上整理（${r.generatedAt||''}）`;
   const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   $('rpB').innerHTML=`<p><b>${esc(r.title)}</b></p>${(r.summary||[]).map(x=>`<p>${esc(x)}</p>`).join('')}`+
