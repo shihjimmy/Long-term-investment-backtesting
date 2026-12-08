@@ -81,7 +81,7 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 .kv div{background:var(--soft);border-radius:8px;padding:8px 10px}.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:16px}
 .foot{font-size:13px;color:var(--mut)}.yb{display:inline-block;background:var(--soft);border-radius:6px;padding:0 7px;margin:2px 3px 2px 0;font-size:12.5px;color:var(--ink)}.foot li{margin:3px 0}
 @media(min-width:641px){#cSw{display:none}}
-@media(max-width:640px){#rTbl{font-size:13px}#rTbl th,#rTbl td{padding:8px 4px}}
+@media(max-width:640px){#rTbl,#dMx{font-size:13px}#rTbl th,#rTbl td,#dMx th,#dMx td{padding:8px 4px}}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
@@ -184,6 +184,22 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 <div class="card"><h2>台股正二內扣費用</h2>
 <div class="tw"><table id="fTbl"></table></div>
 <p class="hint">總費用率為 2025 全年實際內扣（經理費＋保管費＋其他），會隨規模與費率調整而變，可直接改格子裡的數字，回測與下面的試算都會跟著用。來源：股感 2026-07 整理（正二）、時報 2026-02（0050）；規模為 2026-06-30。</p></div>
+<div class="card"><h2>借錢利率和波動，吃掉正二多少？</h2>
+<p class="hint" style="margin:0 0 10px">用 1997 年以來的大盤含息月報酬，一項一項算：理想的 2 倍 → 扣波動耗損 → 扣借錢利息 → 扣費用 ＝ 正二。可以改利率、把波動放大縮小，看結果怎麼變。</p>
+<label class="f">從哪裡開始</label><div class="chips" id="dSt"></div>
+<div class="grid g2"><div><label class="f" for="dR">借錢年利率 %</label><input id="dR" type="number" inputmode="decimal" step="0.5" value="1.7"></div>
+<div><label class="f" for="dV">波動倍數（1＝歷史實際）</label><select id="dV"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></div></div>
+<div class="tw" style="margin-top:12px"><table id="dTbl"></table></div>
+<div class="say" id="dSay" style="margin-top:12px"></div>
+<h2 style="margin:16px 0 6px;font-size:15px">每一年被吃掉多少</h2>
+<div class="legend"><span><i class="dot" style="background:var(--c2)"></i>波動耗損</span><span><i class="dot" style="background:var(--c0)"></i>借錢＋費用</span><span>點長條看當年細節</span></div>
+<div class="chart" id="dCh" style="height:240px"><svg id="dSv"></svg><div class="tip" id="dTip"></div></div>
+<p class="hint">波動越大的年份（2000、2001、2008）耗損越深；平穩上漲的年份幾乎沒有耗損，那時正二就接近大盤的兩倍。</p>
+<h2 style="margin:16px 0 6px;font-size:15px">利率 × 波動：正二 100% 單筆的年化報酬</h2>
+<div class="tw"><table id="dMx"></table></div>
+<p class="hint">＊＝你設的利率。括號是同一條波動下 0050（原型）的年化。紅字＝正二輸給 0050。</p>
+<ul class="how"><li><b>理想 2 倍</b>：如果正二長期真的等於「大盤成長的平方」（例如大盤翻 1 倍、正二翻 3 倍）。</li><li><b>波動耗損</b>：每天重設 2 倍造成的拖累，約每月 1.3×（當月大盤報酬）²，係數由 2015–2026 年 00631L 實際資料校準。</li><li><b>借錢利息</b>：正二用 1 倍的錢做 2 倍部位，等於借 1 倍，利息藏在期貨價格裡。歷史上真實利率會變（1990 年代末約 5%，近年約 1–2%），這裡用固定值方便比較。</li><li><b>波動倍數</b>：把每月漲跌圍繞平均值放大或縮小，平均報酬不變，只改起伏大小。</li><li>這是模型估算；模型對 00631L 實際報酬每年約有 6% 的誤差。</li></ul>
+</div>
 <div class="card"><h2>放了現金之後，誰比較划算？</h2>
 <p class="hint" style="margin:0 0 10px">一年下來的帳：正二的錢賺「2 倍大盤」，但要扣費用和期貨的資金成本；沒買正二的現金放定存賺利息；再扣掉槓桿的波動耗損。和全部買 0050 比。</p>
 <div class="grid g3">
@@ -300,7 +316,14 @@ function mc(o){
 function pctl(arr,q){const a=Float64Array.from(arr).sort();const i=(a.length-1)*q,lo=Math.floor(i);return a[lo]+(a[Math.min(a.length-1,lo+1)]-a[lo])*(i-lo)}
 function pathIx(R,p,blk){const ix=[];for(let b=0;b<R.nb;b++){const s=R.starts[p*R.nb+b];for(let k=0;k<blk&&ix.length<R.M;k++)ix.push(s+k)}return ix}
 
-if(typeof module!=='undefined')module.exports={series,runP,xirr,mdd,worstLoss,vol,labels,mc,irrF,simFast,pctl,pathIx,rng32};
+// ---------- 正二成本拆解：借錢利率與波動 ----------
+// r1：大盤含息月報酬；r 借錢年利率、f 年費用；K 波動耗損係數（2015–2026 校準）；vm 波動倍數（把月報酬圍繞平均值放大/縮小）
+const KCAL=-1.29747,C0CAL=-0.00137736;
+function scaleVol(r1,vm){if(vm===1)return r1.slice();const m=r1.reduce((a,b)=>a+b,0)/r1.length;return r1.map(x=>Math.max(-0.95,m+vm*(x-m)))}
+function decomp(r1,r,f,K=KCAL){ // 回傳每月對數報酬拆解
+  return r1.map(x=>{const two=2*Math.log1p(x),vd=K*x*x,fin=-r/12,fe=-f/12;return{one:Math.log1p(x),two,vd,fin,fe,l2:two+vd+fin+fe}})}
+
+if(typeof module!=='undefined')module.exports={scaleVol,decomp,KCAL,C0CAL,series,runP,xirr,mdd,worstLoss,vol,labels,mc,irrF,simFast,pctl,pathIx,rng32};
 
 const $=id=>document.getElementById(id);
 const fm=x=>Math.round(x).toLocaleString('zh-TW');
@@ -539,8 +562,8 @@ function mcPickDraw(){const {pv,R,o,nm}=MC,M=R.M,mut=css('--mut');if($('p4').hid
 addEventListener('resize',()=>{if(MC&&!$('p4').hidden)mcDraw()});
 
 // ---------- 成本 ----------
-['cW2','cD','cR','cMu','cSg','rH','rL','rDv'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);cost()})});
-function cost(){recov();
+['cW2','cD','cR','cMu','cSg','rH','rL','rDv','dR','dV'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);cost()})});
+function cost(){recov();dec();
   $('fTbl').innerHTML='<tr><th>ETF</th><th>追蹤</th><th>2025 總費用率</th><th>規模</th></tr>'+ETFS.map(e=>`<tr><td><b>${e.id}</b> ${e.nm}</td><td data-l="追蹤">${e.ix}</td><td data-l="總費用率"><input class="fin" type="number" inputmode="decimal" step="0.01" data-id="${e.id}" value="${fee(e.id)}">%</td><td data-l="規模">${e.aum}</td></tr>`).join('');
   $('fTbl').className='cards';
   $('fTbl').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{store.set('fee_'+i.dataset.id,i.value);loadSrc(true);MC=null;run();cost()}));
@@ -565,6 +588,38 @@ function recov(){
   $('rSay').innerHTML=`<p>從 ${fm(H)} 跌到 ${fm(Lw)}，跌了 <b>${pc(dd,1)}</b>；要漲 <b>${pc(R,2)}</b> 才回到原點。</p><p>同一段時間正二大約跌了 <b>${pc(1-Math.pow(1-dd,2),0)} 以上</b>（跌得越慢、越震盪，跌越多）。</p>`;
   $('rTbl').innerHTML='<tr><th>幾年<br>漲回</th><th>原型/年<br>書上公式</th><th>原型/年<br>含股息</th><th>正二/年<br>粗估</th><th>正二<br>總共漲</th></tr>'+
     rs.map(x=>`<tr><td>${x.n} 年</td><td>${sg(x.p,2)}</td><td>${sg(x.t,2)}</td><td class="${x.l2>=x.t?'pos':'neg'}">${sg(x.l2,1)}</td><td>${sg(x.tot2,0)}</td></tr>`).join('');
+}
+
+let DST=store.get('dSt','0');
+function dec(){
+  const SY=series('synth',0),f=fee($('bP').value)/100,r=(+$('dR').value||0)/100,vm=+$('dV').value||1,lab=SY.lab;
+  const sts=[['1997 起','0'],['2000 泡沫前',String(lab.indexOf('2000-02'))],['2007 海嘯前',String(lab.indexOf('2007-10'))],['2015-12 起',String(lab.indexOf('2015-12'))]];
+  if(!sts.some(x=>x[1]===DST))DST='0';
+  $('dSt').innerHTML=sts.map(x=>`<button class="chip" data-v="${x[1]}" aria-pressed="${x[1]===DST}">${x[0]}</button>`).join('');
+  $('dSt').querySelectorAll('button').forEach(b=>b.onclick=()=>{DST=b.dataset.v;store.set('dSt',DST);dec()});
+  const s=+DST,r1=scaleVol(SY.r1.slice(s),vm),D=decomp(r1,r,f),n=D.length,yrs=n/12,sum=k=>D.reduce((a,d)=>a+d[k],0);
+  const an=x=>Math.exp(x/yrs)-1,a1=an(sum('one')),a2=an(sum('two')),vd=sum('vd')/yrs,fi=sum('fin')/yrs,fe=sum('fe')/yrs,aL=an(sum('l2'));
+  const g1=Math.exp(sum('one')),g2=Math.exp(sum('two')),gL=Math.exp(sum('l2'));
+  const rows=[['0050（原型含息）',sg(a1),`${(g1).toFixed(1)} 倍`,''],['理想 2 倍',sg(a2),`${g2.toFixed(1)} 倍`,''],['− 波動耗損',pc(vd,1)+'／年','','neg'],['− 借錢利息',pc(fi,1)+'／年','','neg'],['− 費用（'+$('bP').value+'）',pc(fe,1)+'／年','','neg'],['＝ 正二',sg(aL),`${gL.toFixed(1)} 倍`,aL<a1?'neg':'pos']];
+  $('dTbl').innerHTML='<tr><th>'+lab[s]+' → 2026-12</th><th>年化</th><th>1 元變成</th></tr>'+rows.map(x=>`<tr><td>${x[0]}</td><td class="${x[3]}">${x[1]}</td><td class="${x[3]}">${x[2]}</td></tr>`).join('');
+  const tot=-(vd+fi+fe);
+  $('dSay').innerHTML=`<p>理想上正二每年 ${sg(a2)}，實際剩 <b>${sg(aL)}</b>：每年被吃掉約 <b>${pc(tot,1)}</b>，其中波動耗損 <b>${pc(-vd,1)}</b>（${pc(vd/(vd+fi+fe),0)}），借錢 ${pc(-fi,1)}，費用 ${pc(-fe,1)}。</p><p class="hint">耗損以對數報酬計，所以「理想 − 被吃掉」不會剛好等於實際年化。</p><p>${aL>a1?`結果還是比 0050 多 ${sg(aL-a1)}／年。`:`結果比 0050 <b>少 ${pc(a1-aL,1)}</b>／年。`}${vm!==1?` （波動 ×${vm}）`:''}</p>`;
+  // 每年
+  const Y={};D.forEach((d,i)=>{const y=lab[s+i+1].slice(0,4);(Y[y]=Y[y]||{y,vd:0,ff:0,one:0,l2:0,sq:[],m:0});const o=Y[y];o.vd+=d.vd;o.ff+=d.fin+d.fe;o.one+=d.one;o.l2+=d.l2;o.sq.push(r1[i]);o.m++});
+  const ys=Object.values(Y);ys.forEach(o=>{const mu=o.sq.reduce((a,b)=>a+b,0)/o.m;o.vol=o.m>1?Math.sqrt(o.sq.reduce((a,b)=>a+(b-mu)**2,0)/(o.m-1)*12):0});
+  const sv=$('dSv'),box=sv.parentElement,W=box.clientWidth,H=box.clientHeight;
+  if(W){const P={l:W<520?38:48,r:8,t:8,b:24},lo=Math.min(...ys.map(o=>o.vd+o.ff)),bw=(W-P.l-P.r)/ys.length,Yv=v=>P.t+(H-P.t-P.b)*(v/lo),mut=css('--mut'),line=css('--line');
+    let g='';for(const v of nice(lo,0,4))g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="${line}"/><text x="${P.l-4}" y="${Yv(v)+4}" text-anchor="end" font-size="11" fill="${mut}">${pc(v,0)}</text>`;
+    ys.forEach((o,i)=>{const x=P.l+i*bw+bw*0.12,w=bw*0.76;g+=`<rect x="${x}" y="${P.t}" width="${w}" height="${Yv(o.vd)-P.t}" fill="${css('--c2')}"/><rect x="${x}" y="${Yv(o.vd)}" width="${w}" height="${Yv(o.vd+o.ff)-Yv(o.vd)}" fill="${css('--c0')}"/>`;
+      if(+o.y%(W<520?5:3)===0)g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="${mut}">${o.y}</text>`});
+    sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=g;
+    const tip=$('dTip'),hv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(ys.length-1,Math.floor((ev.clientX-b.left-P.l)/bw))),o=ys[i];
+      tip.innerHTML=`<b>${o.y}${o.m<12?`（${o.m} 個月）`:''}</b><div><span>大盤含息</span><span>${sg(Math.exp(o.one)-1,0)}</span></div><div><span>理想 2 倍</span><span>${sg(Math.exp(2*o.one)-1,0)}</span></div><div><span style="color:${css('--c2')}">波動耗損</span><span>${pc(o.vd,1)}</span></div><div><span>借錢＋費用</span><span>${pc(o.ff,1)}</span></div><div><span>正二</span><span>${sg(Math.exp(o.l2)-1,0)}</span></div><div><span>當年波動</span><span>${pc(o.vol,0)}</span></div>`;
+      tip.style.display='block';const tw=tip.offsetWidth,cx=P.l+(i+.5)*bw;tip.style.left=(cx+12+tw>W?cx-tw-12:cx+12)+'px';tip.style.top='8px'};
+    sv.onpointermove=hv;sv.onpointerdown=hv;sv.onpointerleave=()=>tip.style.display='none'}
+  // 矩陣
+  const rs=[0,r,0.04,0.06].filter((x,i,a)=>a.indexOf(x)===i).sort((a,b)=>a-b),vs=[0.75,1,1.25,1.5];
+  $('dMx').innerHTML='<tr><th>借錢利率＼波動</th>'+vs.map(v=>`<th>×${v}</th>`).join('')+'</tr>'+rs.map(rr=>`<tr><td>${pc(rr,1)}${rr===r?'*':''}</td>`+vs.map(v=>{const q=scaleVol(SY.r1.slice(s),v),dd=decomp(q,rr,f),A=an(dd.reduce((a,d)=>a+d.l2,0)),B=an(dd.reduce((a,d)=>a+d.one,0));return `<td class="${A<B?'neg':''}">${sg(A)}<br><span class="hint">(${sg(B)})</span></td>`}).join('')+'</tr>').join('');
 }
 
 }</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
