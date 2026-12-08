@@ -42,7 +42,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in data.json macro.json news.json notified.json; do if [ -f "$f" ]; then git add "$f"; fi; done
-          git diff --cached --quiet || (git commit -m "Update market data [skip ci]" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Update market data [skip ci]"
+            for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
