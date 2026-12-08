@@ -82,8 +82,8 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 .foot{font-size:13px;color:var(--mut)}.yb{display:inline-block;background:var(--soft);border-radius:6px;padding:0 7px;margin:2px 3px 2px 0;font-size:12.5px;color:var(--ink)}.foot li{margin:3px 0}
 @media(min-width:641px){#cSw{display:none}}
 @media(max-width:640px){#rTbl,#dMx{font-size:13px}#rTbl th,#rTbl td,#dMx th,#dMx td{padding:8px 4px}}
-.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-@media(max-width:640px){.tab{flex:0 0 auto;padding:12px 11px}}
+.tabs{overflow:hidden;touch-action:manipulation;overscroll-behavior:none}.tab .ts{display:none}
+@media(max-width:640px){.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:0}.tab{padding:12px 0;font-size:15px}.tab .tl{display:none}.tab .ts{display:inline}}
 details.les{padding:0}details.les>summary{list-style:none;cursor:pointer;padding:16px 18px;font:700 17px "Noto Sans TC",sans-serif;display:flex;gap:8px;align-items:center}
 details.les>summary::-webkit-details-marker{display:none}details.les>summary::after{content:"＋";margin-left:auto;color:var(--mut);font-weight:400}details.les[open]>summary::after{content:"－"}
 details.les>:not(summary){margin-left:18px;margin-right:18px}details.les>:last-child{margin-bottom:18px}
@@ -105,7 +105,7 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
 <p class="sub">選期間 → 填金額 → 勾策略 → 看比較表。<span id="upd"></span></p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">歷史回測</button><button class="tab" role="tab" id="t4" aria-selected="false">未來模擬</button><button class="tab" role="tab" id="t5" aria-selected="false">試算</button><button class="tab" role="tab" id="t2" aria-selected="false">本月操作</button><button class="tab" role="tab" id="t7" aria-selected="false">市場</button><button class="tab" role="tab" id="t6" aria-selected="false">教學</button><button class="tab" role="tab" id="t3" aria-selected="false">說明</button></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true"><span class="tl">歷史回測</span><span class="ts">回測</span></button><button class="tab" role="tab" id="t4" aria-selected="false"><span class="tl">未來模擬</span><span class="ts">模擬</span></button><button class="tab" role="tab" id="t5" aria-selected="false"><span class="tl">試算</span><span class="ts">試算</span></button><button class="tab" role="tab" id="t2" aria-selected="false"><span class="tl">本月操作</span><span class="ts">本月</span></button><button class="tab" role="tab" id="t7" aria-selected="false"><span class="tl">市場</span><span class="ts">市場</span></button><button class="tab" role="tab" id="t6" aria-selected="false"><span class="tl">教學</span><span class="ts">教學</span></button><button class="tab" role="tab" id="t3" aria-selected="false"><span class="tl">說明</span><span class="ts">說明</span></button></div>
 
 <section id="p1">
 <div class="card"><h2><span class="num">1</span>資料與期間</h2>
@@ -521,7 +521,7 @@ const store={get(k,d){try{const v=localStorage.getItem('z70b_'+k);return v===nul
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 
 // ---------- 分頁 ----------
-const TABS=['1','4','5','2','7','6','3'];function goTab(k){TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});$('t'+k).scrollIntoView({block:'nearest',inline:'nearest'});scrollTo(0,0);if(k==='7')market();if(k==='6')learn();if(k==='4'){if(!MC)mcRun();else mcDraw()}if(k==='5')cost();if(k==='3')valid();if(k==='1'){draw();rollDraw()}}
+const TABS=['1','4','5','2','7','6','3'];function goTab(k){TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});scrollTo(0,0);if(k==='7')market();if(k==='6')learn();if(k==='4'){if(!MC)mcRun();else mcDraw()}if(k==='5')cost();if(k==='3')valid();if(k==='1'){draw();rollDraw()}}
 TABS.forEach(k=>$('t'+k).onclick=()=>goTab(k));
 
 // ---------- 本月怎麼做 ----------
