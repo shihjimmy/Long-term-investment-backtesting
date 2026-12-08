@@ -245,15 +245,6 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 </div>
 </section>
 <section id="p7" hidden>
-<details class="card qa" id="ntC" style="padding:14px 18px"><summary style="font-weight:700">🔔 每天早上收到精要通知（設定一次就好）</summary>
-<div id="ntBox" style="margin-top:10px">
-<ol class="foot" style="font-size:14.5px;color:var(--ink);padding-left:20px"><li>iPhone 要 iOS 16.4 以上，而且要先用 Safari「分享 → 加入主畫面」，<b>從主畫面的圖示打開這個網站</b>（在 Safari 裡面不能開通知）。</li><li>按下面的「開啟通知」，跳出詢問時按「允許」。</li><li>會出現一串「訂閱碼」，按「複製」。</li><li>按「到 GitHub 貼上」，Name 填 <b>PUSH_CONFIG</b>，Secret 貼上剛剛複製的訂閱碼，按 Add secret。</li><li>完成。每天早上精要寫好，手機就會跳通知；點通知會直接打開這一頁。</li></ol>
-<button class="go" id="ntGo" style="margin-top:6px">開啟通知</button>
-<p class="hint" id="ntMsg"></p>
-<div id="ntOut" hidden><textarea id="ntCode" readonly style="width:100%;height:110px;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)"></textarea>
-<div class="chips" style="margin-top:8px"><button class="chip" id="ntCopy">複製訂閱碼</button><a class="chip" id="ntGh" href="https://github.com/shihjimmy/Long-term-investment-backtesting/settings/secrets/actions/new" target="_blank" rel="noopener" style="text-decoration:none">到 GitHub 貼上 →</a></div>
-<p class="hint">訂閱碼裡有這支手機專用的通知金鑰，只在你的手機產生、只存在 GitHub 的 Secret 裡。不要貼到別的地方。換手機或重新開啟通知，要再貼一次（覆蓋舊的）。想先測試：GitHub → Actions → Update data and deploy → Run workflow，勾「送一則測試推播」。</p></div>
-</div></details>
 <div class="card" id="rpC" hidden><h2>今日總經精要</h2><p class="hint" id="rpT" style="margin:0 0 8px"></p><div id="rpB"></div></div>
 <div class="card"><h2>最新行情</h2><p class="hint" id="mkT" style="margin:0 0 8px"></p>
 <div class="tw"><table id="mkQ"></table></div>
@@ -468,6 +459,15 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <li>長期模擬：00631L 2014 年才上市，之前用加權指數加 3% 股息推算 0050，再用校準公式推算正二（考慮每日重設的耗損與費用）。校準在樣本外每年約有 6% 的誤差，結果只能當方向參考。高利率時期（1997–2008）期貨逆價差較小，這段模擬偏樂觀，可在進階設定加額外成本測試。</li>
 <li>只看月底價格，月中更深的跌幅看不到，真實最大回落通常更大。</li>
 <li>這是歷史回測，不代表未來，也不是投資建議。</li></ul></div>
+<details class="card qa" id="ntC" style="padding:14px 18px"><summary style="font-weight:700">🔔 通知設定（換手機或通知失效時才需要）</summary>
+<div id="ntBox" style="margin-top:10px">
+<ol class="foot" style="font-size:14.5px;color:var(--ink);padding-left:20px"><li>iPhone 要 iOS 16.4 以上，而且要先用 Safari「分享 → 加入主畫面」，<b>從主畫面的圖示打開這個網站</b>（在 Safari 裡面不能開通知）。</li><li>按下面的「開啟通知」，跳出詢問時按「允許」。</li><li>會出現一串「訂閱碼」，按「複製」。</li><li>按「到 GitHub 貼上」，Name 填 <b>PUSH_CONFIG</b>，Secret 貼上剛剛複製的訂閱碼，按 Add secret。</li><li>完成。每天早上精要寫好，手機就會跳通知；點通知會直接打開這一頁。</li></ol>
+<button class="go" id="ntGo" style="margin-top:6px">開啟通知</button>
+<p class="hint" id="ntMsg"></p>
+<div id="ntOut" hidden><textarea id="ntCode" readonly style="width:100%;height:110px;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)"></textarea>
+<div class="chips" style="margin-top:8px"><button class="chip" id="ntCopy">複製訂閱碼</button><a class="chip" id="ntGh" href="https://github.com/shihjimmy/Long-term-investment-backtesting/settings/secrets/actions/new" target="_blank" rel="noopener" style="text-decoration:none">到 GitHub 貼上 →</a></div>
+<p class="hint">訂閱碼裡有這支手機專用的通知金鑰，只在你的手機產生、只存在 GitHub 的 Secret 裡。不要貼到別的地方。換手機或重新開啟通知，要再貼一次（覆蓋舊的）。想先測試：GitHub → Actions → Update data and deploy → Run workflow，勾「送一則測試推播」。</p></div>
+</div></details>
 </section>
 </div>
 <script>{
