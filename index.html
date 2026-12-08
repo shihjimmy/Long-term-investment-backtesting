@@ -97,6 +97,10 @@ details.qa{border-top:1px solid var(--line);padding:10px 0}details.qa summary{cu
 #eChk label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}#eChk input{width:18px;height:18px;margin-top:3px;accent-color:var(--pri)}
 @media(max-width:640px){details.les>:not(summary){margin-left:14px;margin-right:14px}.box{margin:12px 14px}details.les>summary{padding:14px}}
 @media(max-width:640px){#eDay,#mkQ,#mkF,#eDdT,#eEtf{font-size:13px}#eDay th,#eDay td,#mkQ th,#mkQ td,#mkF th,#mkF td,#eDdT th,#eDdT td,#eEtf th,#eEtf td{padding:7px 4px}#mkQ td:first-child,#mkF td,#eEtf td,#eDdT td{white-space:normal}}
+.key{background:var(--soft);border-left:4px solid var(--pri);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:15.5px}
+.eg{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:14.5px;line-height:1.75}
+table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:normal;text-align:left;vertical-align:top}table.lt td:first-child{position:static}
+@media(max-width:640px){table.lt{font-size:13px}table.lt td,table.lt th{padding:7px 5px}}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
@@ -246,92 +250,142 @@ details.qa{border-top:1px solid var(--line);padding:10px 0}details.qa summary{cu
 <div class="card"><ul class="foot" style="margin:0;padding-left:18px"><li>資料每天由 GitHub Actions 自動抓取：行情與月資料來自 Yahoo Finance，美國總經數據來自 FRED（聖路易聯準銀行），新聞標題來自 Google 新聞 RSS。僅供個人學習使用。</li><li id="mkSt"></li></ul></div>
 </section>
 <section id="p6" hidden>
-<div class="card"><h2>正二教學</h2>
-<p class="hint" style="margin:0 0 10px">從零開始，8 課。每課先講概念，再給一個可以自己玩的小工具，最後 2～3 題小測驗（按選項馬上看答案，不記分）。</p>
+<div class="card"><h2>正二教學：從完全不懂開始</h2>
+<p class="hint" style="margin:0 0 6px">給完全沒碰過期貨、槓桿的人。照順序讀，每課大約 5 分鐘：先看「一句話」結論，再看比喻，最後跟著算一次帳。看不懂的字，第 0 課都有解釋。</p>
+<p class="hint" style="margin:0 0 10px">每課最後有小測驗，按選項馬上看答案，不記分。範例數字都是為了好算而假設的（標「假設」），不是真實報價。</p>
 <div class="chips" id="eNav"></div></div>
-
-<details class="card les" id="L1" open><summary><span class="num">1</span>期貨是什麼？</summary>
-<p><b>期貨（futures）</b>就是「先約好價格，未來某一天再買賣」的合約。台指期的標的是<b>台灣加權指數</b>，到期時不交股票，只用現金結算差額。</p>
-<p><b>一口有多大</b>：期交所規定每一點值多少錢。大台 1 點 200 元、小台 1 點 50 元、微台 1 點 10 元。指數 20,000 點時，1 口小台就代表 20,000 × 50 ＝ <b>100 萬</b>的部位。</p>
-<p><b>保證金（margin）</b>：買 1 口小台不用拿出 100 萬，只要先放一部分錢當押金（金額由期交所規定，會調整）。少量的錢控制大部位，這就是<b>槓桿</b>。剩下沒用到的錢可以放著賺利息。</p>
-<p><b>每日結算</b>：每天收盤後，按結算價把當天賺賠直接加減到帳戶。賠太多、帳戶低於「維持保證金」就要補錢（追繳），不補會被強制賣掉（俗稱斷頭）。</p>
-<p><b>到期與換月</b>：台指期每月第三個星期三結算。到期時期貨用現貨指數結算，所以期貨和現貨的價差最後一定歸零。想繼續持有，就要在到期前賣掉這個月、買下個月，叫做<b>換月（轉倉）</b>。</p>
-<p><b>期貨價格怎麼來</b>：期貨 ≈ 現貨 ＋ 到期前的利息 − 到期前會發的股息。</p>
-<ul class="foot"><li>為什麼加利息：買期貨不用付全額，省下的錢可以生利息，所以期貨價格要把這筆利息加回來才公平。</li><li>為什麼扣股息：持有期貨領不到股息，所以期貨價格會先扣掉。</li><li>期貨高於現貨叫<b>正價差</b>，低於現貨叫<b>逆價差</b>。台股股息多，除息旺季（7～8 月）常見逆價差。</li></ul>
-<div class="box"><b>小工具：期貨合理價</b>
-<div class="grid g4"><div><label class="f" for="eS">現貨指數</label><input id="eS" type="number" inputmode="decimal" value="20000"></div><div><label class="f" for="eRt">年利率 %</label><input id="eRt" type="number" inputmode="decimal" step="0.1" value="1.7"></div><div><label class="f" for="eD">離到期幾天</label><input id="eD" type="number" inputmode="numeric" value="30"></div><div><label class="f" for="eDv">到期前股息（點）</label><input id="eDv" type="number" inputmode="decimal" value="300"></div></div>
-<div id="eFv" class="say" style="margin-top:10px"></div></div>
+<details class="card les" id="L0" open><summary><span class="num">0</span>先搞懂幾個字</summary>
+<div class="key"><b>一句話：</b>看懂正二只需要 8 個字：ETF、指數、淨值、報酬率、年化、複利、回落、曝險。</div>
+<p><b>ETF（指數股票型基金）</b>：一籃子股票包成一張，可以像股票一樣在券商 App 買賣。0050 就是把台灣最大的 50 家公司包在一起。</p>
+<p><b>指數</b>：用一個數字代表「整個市場現在多貴」。台灣有三種常被混在一起的指數：</p>
+<div class="tw"><table class="lt"><tr><th>名稱</th><th>怎麼算</th><th>白話</th></tr><tr><td>價格指數（加權指數）</td><td>只看股價</td><td>公司發股息那天，股價會掉，指數也跟著掉。新聞說「台股 2 萬點」指的是這個。</td></tr><tr><td>報酬指數</td><td>股價＋股息拿去再買</td><td>假裝你領到股息馬上再買回去。0050 長期的真實報酬比較接近這個。</td></tr><tr><td>期貨指數</td><td>一直持有期貨、到期就換下個月</td><td>大約等於「報酬指數 − 利率」，原因第 2 課會算給你看。</td></tr></table></div>
+<p><b>淨值</b>：ETF 裡面的東西全部賣掉，每一單位值多少錢。<b>市價</b>則是大家在市場上買賣成交的價格，兩者通常只差一點點（第 3 課解釋為什麼）。</p>
+<p><b>報酬率</b>：賺了幾 %。100 萬變 120 萬，報酬率 20%。</p>
+<p><b>複利</b>：賺到的錢下一年也會一起賺錢。每年 10%，第一年 100→110，第二年是 110 的 10%，變 121，不是 120。</p>
+<p><b>年化報酬率</b>：把好幾年的總報酬，換算成「平均每年幾 %（含複利）」。10 年翻 1 倍，總報酬 100%，但年化只有約 7.2%（因為 1.072 連乘 10 次 ≈ 2）。</p>
+<p><b>回落（最大回落、drawdown）</b>：帳戶從最高點往下跌了幾 %。最高 100 萬、後來剩 60 萬，就是回落 40%。這是你「要撐住的痛」。</p>
+<p><b>曝險</b>：你的錢跟著大盤漲跌的程度。全部買 0050 是 1 倍：大盤跌 10%，你也跌約 10%。曝險 2 倍就是大盤跌 10%，你跌約 20%。</p>
+<p><b>槓桿</b>：用較少的錢，做較大的部位，讓曝險超過 1 倍。正二就是一種槓桿。</p>
+<div class="quiz" data-q="[[&quot;0050 長期的報酬，比較接近哪一種指數？&quot;, [&quot;價格指數（加權指數）&quot;, &quot;報酬指數（含股息再投入）&quot;, &quot;期貨指數&quot;], 1, &quot;0050 會配息，把股息算回來就是報酬指數。只看加權指數會漏掉每年約 3% 的股息。&quot;], [&quot;帳戶最高 200 萬，後來最低剩 120 萬，最大回落是多少？&quot;, [&quot;−80%&quot;, &quot;−40%&quot;, &quot;−60%&quot;], 1, &quot;(120 − 200) ÷ 200 ＝ −40%。&quot;], [&quot;10 年總共賺 100%（翻一倍），年化報酬大約是？&quot;, [&quot;10%&quot;, &quot;約 7.2%&quot;, &quot;5%&quot;], 1, &quot;年化要算複利：1.072 的 10 次方約等於 2，所以是約 7.2%，不是 100% ÷ 10。&quot;]]"></div>
+</details>
+<details class="card les" id="L1"><summary><span class="num">1</span>期貨是什麼？</summary>
+<div class="key"><b>一句話：</b>期貨是「先講好價格、約定以後再結算」的合約；你只要先付一小筆押金，就能吃到很大部位的漲跌。</div><div class="eg"><b>生活比喻：</b>你跟朋友打賭一台 100 萬的車，一個月後車價比現在高，他付你差額；比現在低，你付他差額。你們不用真的買車，只要先各押一點錢在第三方（交易所）當保證，每天按車價結算一次輸贏。這就是期貨。</div>
+<p><b>台指期</b>：賭的東西是「台股加權指數」。到期時不交股票，只用現金結算差額。</p>
+<p><b>一口有多大</b>：期交所規定每一點值多少錢。大台每點 200 元、小台每點 50 元、微台每點 10 元。</p>
+<div class="tw"><table class="lt"><tr><th>（假設）指數 20,000 點</th><th>每點</th><th>1 口代表的部位</th></tr><tr><td>大台</td><td>200 元</td><td>20,000 × 200 ＝ 400 萬</td></tr><tr><td>小台</td><td>50 元</td><td>20,000 × 50 ＝ <b>100 萬</b></td></tr><tr><td>微台</td><td>10 元</td><td>20,000 × 10 ＝ 20 萬</td></tr></table></div>
+<p><b>保證金</b>：買 1 口小台不用付 100 萬，只要先在期貨帳戶放一筆押金（金額由期交所規定，會調整，通常是部位的一成多）。沒用到的錢可以放著。用少少的押金控制 100 萬的部位，這就是槓桿。</p>
+<p><b>每日結算</b>：每天收盤，交易所按收盤價把當天的輸贏直接加減到你的帳戶。押金被扣到低於「維持保證金」，要補錢（追繳）；不補，交易所會幫你強制平倉（俗稱斷頭）。</p>
+<div class="eg"><b>跟著算一次（假設）</b>：帳戶 100 萬，買 2 口小台，指數 20,000（部位 200 萬，等於 2 倍）。<br>
+・第 1 天大盤 +1%，漲 200 點：賺 2 口 × 50 元 × 200 點 ＝ <b>+2 萬</b>，帳戶 102 萬（+2%）。<br>
+・第 2 天大盤 −5%：跌約 1,010 點，賠 2 × 50 × 1,010 ≈ <b>−10.1 萬</b>，帳戶剩約 91.9 萬（當天 −9.9%）。<br>
+大盤動多少，你的帳戶就動約 2 倍，這就是 2 倍槓桿。</div>
 <div class="box"><b>小工具：每日結算</b>
-<p class="hint" style="margin:2px 0 8px">帳戶 100 萬，買 2 口小台（指數 20,000 點，部位 200 萬，等於 2 倍槓桿）。按按鈕讓大盤漲跌，看帳戶怎麼變。打勾「每天調回 2 倍」就是正二的做法。</p>
+<p class="hint" style="margin:2px 0 8px">帳戶 100 萬、2 口小台、指數 20,000（假設）。按按鈕讓大盤漲跌。打勾「每天調回 2 倍」就是正二每天在做的事（第 3 課會講）。</p>
 <div class="chips"><button class="chip" data-m="0.01">大盤 +1%</button><button class="chip" data-m="-0.01">大盤 −1%</button><button class="chip" data-m="0.05">+5%</button><button class="chip" data-m="-0.05">−5%</button><button class="chip" data-m="0">重來</button></div>
 <label style="font-size:14px;display:flex;gap:6px;align-items:center;margin:0 0 8px"><input type="checkbox" id="eRb" checked>每天收盤後調回 2 倍（正二）</label>
 <div class="tw"><table id="eDay"></table></div><p class="hint" id="eDayS" style="margin:6px 0 0"></p></div>
-<div class="quiz" data-q='[["指數 20,000 點時，1 口小台代表多少部位？",["20 萬","100 萬","400 萬"],1,"小台 1 點 50 元：20,000 × 50 ＝ 100 萬。大台 1 點 200 元才是 400 萬。"],["期貨到期那天，期貨價格和現貨指數會怎樣？",["期貨一定比較高","兩者相等，價差歸零","看當天心情"],1,"到期用現貨指數結算，所以價差一定收斂到 0。"],["台指期在 7～8 月常出現逆價差，主要原因是？",["大家都看壞","期貨價格先扣掉了到期前要發的股息","期交所規定"],1,"除息旺季到期前要發的股息多，期貨價格先扣掉，所以低於現貨。"]]'></div>
+<p><b>到期和換月</b>：台指期每個月第三個星期三結算。到期那天，期貨價格一定等於當時的指數。想一直持有，就要在到期前把這個月的賣掉、買下個月的，叫<b>換月（轉倉）</b>。正二每個月都在做這件事。</p>
+<div class="quiz" data-q="[[&quot;指數 20,000 點時，1 口小台代表多少部位？&quot;, [&quot;20 萬&quot;, &quot;100 萬&quot;, &quot;400 萬&quot;], 1, &quot;小台每點 50 元：20,000 × 50 ＝ 100 萬。大台每點 200 元才是 400 萬。&quot;], [&quot;帳戶 100 萬買 2 口小台（部位 200 萬），大盤跌 1%，帳戶大約？&quot;, [&quot;跌 1%&quot;, &quot;跌 2%&quot;, &quot;不變&quot;], 1, &quot;部位是帳戶的 2 倍，所以大盤跌 1%，帳戶跌約 2 萬，也就是 2%。&quot;], [&quot;期貨帳戶被扣到低於維持保證金，又不補錢，會怎樣？&quot;, [&quot;什麼事都沒有&quot;, &quot;被強制平倉（斷頭）&quot;, &quot;交易所借你錢&quot;], 1, &quot;這是期貨最大的危險：在最低點被迫認賠。正二基金的槓桿只有 2 倍、而且大部分是現金，所以不會被斷頭。&quot;]]"></div>
 </details>
-
-<details class="card les" id="L2"><summary><span class="num">2</span>正二是什麼？</summary>
-<p><b>正二</b>是一種槓桿型 ETF，目標是<b>每一天</b>的報酬等於標的指數的 2 倍。大盤今天漲 1%，正二目標漲 2%；跌 1% 就跌 2%。</p>
-<p><b>裡面裝什麼</b>：假設你投入 100 元，基金把大部分錢放在現金、定存或附買回這類安全資產，再拿一部分當保證金買期貨，讓期貨部位約等於 200 元。每天收盤後，依當天漲跌加減期貨口數，讓部位重新回到淨值的 2 倍。上一課的「每日結算」工具打勾後，就是這個過程。</p>
-<ul class="foot"><li><b>賺的錢在哪裡</b>：期貨每天結算的賺賠、現金的利息，都會反映在<b>淨值</b>上。以 00631L 為例，它沒有配息，想拿現金就是賣掉一部分。</li><li><b>市價為什麼貼著淨值</b>：市價比淨值高時，券商可以向投信用淨值「申購」新單位，再拿到市場賣；市價比淨值低時就反過來，在市場買進後向投信「買回」。加上造市商在淨值附近掛買賣單，價差很快被拉回。市價和淨值的小差距叫<b>溢價／折價</b>。</li><li><b>追蹤的指數不同</b>：00631L 追蹤台灣50 的 2 倍，另外三檔追蹤加權指數的 2 倍。00631L 的持股主要是台指期貨，另外也有台積電等股票。兩個指數走勢差很多的年份（例如 2024 年台積電大漲），表現就會不一樣。</li></ul>
+<details class="card les" id="L2"><summary><span class="num">2</span>期貨價格為什麼跟指數不一樣？（利息、股息、逆價差）</summary>
+<div class="key"><b>一句話：</b>期貨價格 ≈ 指數 ＋ 到期前的利息 − 到期前會發的股息。所以台股期貨常常比指數便宜（逆價差），這筆差價不是白賺，是把股息「補」給你。</div>
+<p>這一課回答你當初問的三個問題：期貨價格怎麼來、為什麼要扣利息、逆價差到底賺了什麼。</p>
+<p><b>想像兩個人都有 100 萬、都想吃到「100 萬的台股漲跌」一個月</b>（以下全是假設數字）：</p>
+<div class="tw"><table class="lt"><tr><th></th><th>小明：直接買股票</th><th>小華：買期貨＋錢放銀行</th></tr><tr><td>一開始</td><td>花 100 萬買股票（指數 20,000）</td><td>買 1 口小台（部位 100 萬），100 萬放銀行</td></tr><tr><td>這個月拿到</td><td>股息 1.5 萬（假設 1.5%，等於 300 點）</td><td>銀行利息約 0.14 萬（年利率 1.7%，30 天）</td></tr><tr><td>沒拿到的</td><td>沒有利息（錢都買了股票）</td><td>沒有股息（期貨沒有股息）</td></tr></table></div>
+<p>兩個人吃到的漲跌一模一樣，但小明多了股息、小華多了利息。如果期貨價格跟指數一樣，大家都會去當小明（股息比利息多）。所以市場會把期貨價格調到「兩個人最後拿到一樣多」：</p>
+<div class="eg">期貨價格 ＝ 20,000 ＋ 利息 28 點 − 股息 300 點 ＝ <b>19,728 點</b>（比指數便宜 272 點，叫<b>逆價差</b>）</div>
+<p><b>驗算</b>：假設一個月後指數還是 20,000：</p>
+<div class="tw"><table class="lt"><tr><th></th><th>小明</th><th>小華</th></tr><tr><td>本金</td><td>100 萬（股票沒漲沒跌）</td><td>100 萬（在銀行）</td></tr><tr><td>額外拿到</td><td>股息 1.5 萬</td><td>利息 0.14 萬</td></tr><tr><td>期貨賺賠</td><td>—</td><td>到期收斂到 20,000：賺 (20,000 − 19,728) × 50 ＝ 1.36 萬</td></tr><tr><td>合計</td><td><b>101.5 萬</b></td><td><b>101.5 萬</b></td></tr></table></div>
+<p>看到了嗎？小華「賺到逆價差 1.36 萬」，其實就是<b>股息 1.5 萬 − 利息 0.14 萬</b>。這就是大家說的「逆價差補血」：不是多賺，是把你沒領到的股息補回來，再扣掉你放銀行本來就有的利息。</p>
+<ul class="foot"><li><b>為什麼要加利息</b>：買期貨不用付全額，省下的 100 萬可以生利息；為了公平，期貨價格要把這筆利息加回去。</li><li><b>為什麼要扣股息</b>：期貨領不到股息，所以價格先扣掉。</li><li><b>為什麼 7～8 月逆價差特別大</b>：台股除息集中在夏天，那段期間到期前要發的股息最多。</li><li><b>期貨指數 ≈ 報酬指數 − 利率</b>：期貨的漲跌＝股價漲跌＋補回的股息−利息，所以一直持有期貨的報酬，就是含息報酬少一個利率。</li></ul>
+<div class="box"><b>小工具：期貨合理價</b>
+<div class="grid g4"><div><label class="f" for="eS">指數</label><input id="eS" type="number" inputmode="decimal" value="20000"></div><div><label class="f" for="eRt">年利率 %</label><input id="eRt" type="number" inputmode="decimal" step="0.1" value="1.7"></div><div><label class="f" for="eD">離到期幾天</label><input id="eD" type="number" inputmode="numeric" value="30"></div><div><label class="f" for="eDv">到期前股息（點）</label><input id="eDv" type="number" inputmode="decimal" value="300"></div></div>
+<div id="eFv" class="say" style="margin-top:10px"></div><p class="hint">把股息改成 0（例如冬天），就會變成正價差：期貨比指數貴。</p></div>
+<div class="quiz" data-q="[[&quot;期貨價格大約等於？&quot;, [&quot;指數＋股息−利息&quot;, &quot;指數＋利息−股息&quot;, &quot;永遠等於指數&quot;], 1, &quot;省下的錢可以生利息所以加利息；期貨領不到股息所以扣股息。&quot;], [&quot;持有逆價差的期貨到期，「多賺」的那段價差本質上是什麼？&quot;, [&quot;白白多賺的錢&quot;, &quot;沒領到的股息被補回來（再扣掉利息）&quot;, &quot;交易所的獎勵&quot;], 1, &quot;小華多賺的 1.36 萬＝股息 1.5 萬 − 利息 0.14 萬，最後兩人一樣多。&quot;], [&quot;期貨到期那天，期貨價格和指數會？&quot;, [&quot;期貨一定比較高&quot;, &quot;兩者相等&quot;, &quot;看當天心情&quot;], 1, &quot;到期用指數結算，所以價差一定收斂到 0。&quot;]]"></div>
+</details>
+<details class="card les" id="L3"><summary><span class="num">3</span>正二是什麼？裡面裝什麼？錢怎麼給你？</summary>
+<div class="key"><b>一句話：</b>正二是一檔幫你「每天」做 2 倍台指期的基金：大部分錢放現金生利息，再用期貨把部位撐到 2 倍；它不配息，賺的錢都在股價裡，想拿現金就賣掉一部分。</div><div class="eg"><b>生活比喻：</b>正二就像一個代操：你把 100 萬交給它，它照第 1 課的方法買 2 口小台，剩下的錢放銀行。每天收盤後，它會把部位重新調回「帳戶的 2 倍」。</div>
+<p><b>跟著算一天（假設，基金有 100 萬、指數 20,000）</b>：</p>
+<div class="tw"><table class="lt"><tr><th>步驟</th><th>現金（放定存、附買回）</th><th>期貨部位</th><th>淨值</th></tr><tr><td>一開始</td><td>約 100 萬（其中一部分當保證金）</td><td>2 口小台＝200 萬</td><td>100 萬</td></tr><tr><td>大盤 +1%</td><td>期貨賺 2 萬進帳：102 萬</td><td>還是 2 口，部位 202 萬</td><td><b>102 萬（+2%）</b></td></tr><tr><td>收盤後調回 2 倍</td><td>102 萬</td><td>加到 204 萬（多買一點）</td><td>102 萬</td></tr><tr><td>隔天大盤 −1%</td><td>期貨賠 2.04 萬：99.96 萬</td><td>部位 201.96 萬</td><td><b>99.96 萬（−2%）</b></td></tr></table></div>
+<p>每一天都剛好是大盤的 2 倍。但兩天下來，大盤是 +1%−1% ≈ −0.01%，正二是 −0.04%：已經開始有一點點「不是 2 倍」了，第 4 課講原因。</p>
+<p><b>錢怎麼給你？</b>期貨賺的錢、現金的利息，全部進到基金帳上，讓<b>淨值</b>變高。00631L <b>不配息</b>，所以不會有錢自己匯給你；你想要現金，就是在券商 App 賣掉一部分，賣價大約就是淨值。</p>
+<p><b>可是股價是大家交易出來的，怎麼會剛好等於淨值？</b>靠兩個機制：</p>
+<ul class="foot"><li><b>申購和買回（套利）</b>：市價比淨值貴時，券商可以拿錢去投信用「淨值」換新的單位，再拿到市場用比較貴的市價賣，賺差價；市價比淨值便宜時就反過來，在市場便宜買、再用淨值賣回給投信。這樣一來一往，差價很快消失。</li><li><b>造市商（流動量提供者）</b>：交易所要求有人在淨值附近一直掛買單和賣單。</li><li>所以市價和淨值通常只差零點幾 %，這點差距叫<b>溢價</b>（市價比較貴）或<b>折價</b>（市價比較便宜）。</li></ul>
+<p><b>台股的四檔正二</b>（費用是 2025 年實際內扣，在「試算」分頁可以改）：</p>
 <div class="tw"><table id="eEtf"></table></div>
-<p class="hint">總費用率是 2025 年實際內扣，在「試算」分頁可以修改。</p>
-<div class="quiz" data-q='[["正二的「2 倍」是指什麼？",["持有 10 年後報酬是大盤的 2 倍","每一天的報酬是大盤的 2 倍","股價是大盤的 2 倍"],1,"只有「每天」是 2 倍。長期因為每天重設，不會剛好 2 倍（下一課）。"],["持有 00631L 賺的錢怎麼拿到？",["每年配息","淨值上升、股價跟著漲，要現金就賣掉一部分","到期時一次發放"],1,"00631L 不配息，報酬留在淨值裡。"],["正二市價比淨值貴很多時，通常會發生什麼？",["會一直貴下去","券商申購新單位拿到市場賣，把價差拉回","停止交易"],1,"申購、買回的套利和造市商的掛單，會讓市價貼著淨值。"]]'></div>
+<p class="hint">00631L 追蹤台灣50 的 2 倍，其他三檔追蹤加權指數的 2 倍。00631L 的持股主要是台指期貨，所以台灣50 和加權指數表現差很多的年份（例如 2024 年台積電大漲），它跟「台灣50 的 2 倍」也會有落差。</p>
+<div class="quiz" data-q="[[&quot;正二的「2 倍」是指什麼？&quot;, [&quot;持有 10 年後報酬是大盤的 2 倍&quot;, &quot;每一天的報酬是大盤的 2 倍&quot;, &quot;股價是 0050 的 2 倍&quot;], 1, &quot;只有「每一天」是 2 倍。放久了不會剛好 2 倍，第 4 課解釋。&quot;], [&quot;00631L 賺的錢怎麼到你手上？&quot;, [&quot;每季配息匯到戶頭&quot;, &quot;留在淨值裡，要錢就賣掉一部分&quot;, &quot;要去投信申請&quot;], 1, &quot;不配息，賺的都反映在淨值和股價上。&quot;], [&quot;市價比淨值高很多時，會發生什麼事？&quot;, [&quot;一直維持&quot;, &quot;券商用淨值申購新單位、到市場賣，把市價壓回淨值&quot;, &quot;基金下市&quot;], 1, &quot;這種套利讓市價一直貼著淨值。&quot;]]"></div>
 </details>
-
-<details class="card les" id="L3"><summary><span class="num">3</span>為什麼長期不是 2 倍？</summary>
-<p>正二每天都重新調回 2 倍，所以<b>今天的漲跌會改變明天的本金</b>。結果是：來回震盪會吃虧，一路同方向反而會超過 2 倍。</p>
-<div class="box"><b>小工具：自己排漲跌</b>
+<details class="card les" id="L4"><summary><span class="num">4</span>為什麼放久了不是 2 倍？</summary>
+<div class="key"><b>一句話：</b>正二每天都調回 2 倍，所以「今天的漲跌會改變明天的本金」：來回震盪會越磨越少，一路同方向反而會超過 2 倍。</div>
+<p><b>例 1：大盤先漲 10% 再跌 10%</b></p>
+<div class="tw"><table class="lt"><tr><th></th><th>第 0 天</th><th>第 1 天 +10%</th><th>第 2 天 −10%</th><th>結果</th></tr><tr><td>大盤</td><td>100</td><td>110</td><td>99</td><td>−1%</td></tr><tr><td>「大盤結果 × 2」</td><td></td><td></td><td></td><td>−2%</td></tr><tr><td>正二（每天 2 倍）</td><td>100</td><td>120（+20%）</td><td>96（−20%）</td><td><b>−4%</b></td></tr></table></div>
+<p>為什麼？第 2 天正二跌 20%，是跌在「120」上面，跌掉 24；第 1 天只賺了 20。漲的時候本金小、跌的時候本金大，所以一來一回就虧。</p>
+<p><b>例 2：大盤連漲兩天 10%</b></p>
+<div class="tw"><table class="lt"><tr><th></th><th>第 0 天</th><th>第 1 天</th><th>第 2 天</th><th>結果</th></tr><tr><td>大盤</td><td>100</td><td>110</td><td>121</td><td>+21%</td></tr><tr><td>「大盤結果 × 2」</td><td></td><td></td><td></td><td>+42%</td></tr><tr><td>正二</td><td>100</td><td>120</td><td>144</td><td><b>+44%</b></td></tr></table></div>
+<p>一路上漲時，賺到的錢隔天也用 2 倍去賺，所以反而超過 2 倍。一路下跌時則相反：跌掉的部分隔天不用再跌，所以跌得比 2 倍少一點。</p>
+<div class="box"><b>小工具：自己排每天的漲跌</b>
 <div class="chips" id="ePre"><button class="chip" data-v="10,-10,10,-10,10,-10,10,-10,10,-10">盤整大震盪</button><button class="chip" data-v="3,-3,3,-3,3,-3,3,-3,3,-3,3,-3,3,-3,3,-3,3,-3,3,-3">盤整小震盪</button><button class="chip" data-v="2,2,2,2,2,2,2,2,2,2">一路漲</button><button class="chip" data-v="-2,-2,-2,-2,-2,-2,-2,-2,-2,-2">一路跌</button><button class="chip" data-v="-5,-5,-5,-5,-5,5,5,5,5,5">先跌後漲</button></div>
-<label class="f" for="eSeq">每天大盤漲跌 %（用逗號分開）</label><input id="eSeq" type="text" style="width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" value="10,-10,10,-10,10,-10,10,-10,10,-10">
+<label class="f" for="eSeq">每天大盤漲跌 %（用逗號分開，可以自己改）</label><input id="eSeq" type="text" style="width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" value="10,-10,10,-10,10,-10,10,-10,10,-10">
 <div class="say" id="ePath" style="margin-top:10px"></div>
 <div class="legend"><span><i class="dot" style="background:var(--c0)"></i>大盤</span><span><i class="dot" style="background:var(--c2)"></i>大盤累積漲跌 × 2</span><span><i class="dot" style="background:var(--c1)"></i>正二</span></div>
 <div class="chart" style="height:220px"><svg id="ePSv"></svg><div class="tip" id="ePTip"></div></div></div>
-<p>這種耗損叫<b>波動耗損（volatility decay）</b>，大約跟「波動的平方」成正比：波動大一倍，耗損變四倍。所以長期來說，正二最怕的不是下跌，而是<b>大幅來回震盪、遲遲不漲</b>。</p>
-<div class="quiz" data-q='[["大盤連兩天 +10%、−10%（累積 −1%），正二累積大約多少？",["−2%","−4%","0%"],1,"100 → 120 → 96，正二跌 4%，比「−1% × 2」多跌一倍。"],["大盤連兩天各 +10%（累積 +21%），正二累積是？",["剛好 +42%","+44%，超過 2 倍","+40%"],1,"100 → 120 → 144。一路同方向時，每天重設反而讓正二超過 2 倍。"],["哪種行情對正二最不利？",["穩定上漲","大幅震盪、最後沒怎麼漲","穩定下跌後馬上 V 型反彈"],1,"盤整震盪時耗損最大，大盤原地踏步，正二卻會越磨越少。"]]'></div>
+<p>這種拖累叫<b>波動耗損</b>。它跟「每天漲跌幅度的平方」成正比：每天的起伏大一倍，耗損變四倍。所以對正二來說，最可怕的不是下跌，而是<b>上下大震盪、很多年原地踏步</b>。</p>
+<div class="quiz" data-q="[[&quot;大盤連兩天 +10%、−10%（累積 −1%），正二累積大約？&quot;, [&quot;−2%&quot;, &quot;−4%&quot;, &quot;0%&quot;], 1, &quot;100 → 120 → 96。跌的那天是跌在比較大的本金上。&quot;], [&quot;大盤連兩天各 +10%（累積 +21%），正二累積？&quot;, [&quot;剛好 +42%&quot;, &quot;+44%，超過 2 倍&quot;, &quot;+40%&quot;], 1, &quot;100 → 120 → 144。一路同方向時，每天重設反而有利。&quot;], [&quot;哪種行情對正二最不利？&quot;, [&quot;穩定上漲&quot;, &quot;大幅震盪、最後沒怎麼漲&quot;, &quot;一路下跌後馬上 V 型反彈&quot;], 1, &quot;震盪越大、越久，耗損越多。&quot;]]"></div>
 </details>
-
-<details class="card les" id="L4"><summary><span class="num">4</span>錢從哪裡來、被誰扣走？</summary>
-<p>把正二一年的帳攤開來，大約是：</p>
-<p class="say">正二 ≈ 2 × 大盤含息報酬 − 借錢利率 − 內扣費用 − 波動耗損</p>
-<ul class="foot"><li><b>2 × 大盤含息報酬</b>：期貨價格已經扣掉股息，但到期時會收斂回現貨，所以持有期貨會把股息「補」回來（逆價差補血），等於拿到含息報酬。</li><li><b>借錢利率</b>：用 1 倍的錢拿 2 倍部位，等於借了 1 倍，利息藏在期貨價格裡。</li><li><b>內扣費用</b>：經理費、保管費等，四檔正二一年大約 0.5～1.2%。</li><li><b>波動耗損</b>：第 3 課的每日重設效果。</li></ul>
-<p>用 1997 年以來的資料估算（借錢利率假設 1.7%、費用用 00631L）：理想 2 倍每年 +16.4%，扣掉波動耗損 6.6%、借錢 1.7%、費用 1.2% 後，正二每年約 +5.9%，同期 0050 約 +7.9%。<b>被吃掉的錢大約七成來自波動。</b></p>
+<details class="card les" id="L5"><summary><span class="num">5</span>正二每年被扣掉什麼？</summary>
+<div class="key"><b>一句話：</b>正二一年 ≈ 2 × 大盤含息報酬 − 借錢利息 − 內扣費用 − 波動耗損。1997 年以來，被扣掉最多的是波動耗損。</div>
+<p>把第 2～4 課接起來，就是正二一整年的帳：</p>
+<div class="tw"><table class="lt"><tr><th>項目</th><th>白話</th><th>大約多少</th></tr><tr><td>＋ 2 × 大盤含息報酬</td><td>期貨價格先扣了股息，到期收斂回指數，等於把股息補回來（第 2 課），所以吃到的是含息報酬的 2 倍</td><td>看當年行情</td></tr><tr><td>− 借錢利息</td><td>用 1 倍的錢做 2 倍部位，等於借了 1 倍。這筆利息藏在期貨價格裡（第 2 課小華少賺的那段），只扣 1 倍的份</td><td>約等於短期利率，近年 1～2%</td></tr><tr><td>− 內扣費用</td><td>經理費、保管費等，從淨值裡每天扣</td><td>四檔約 0.5～1.2%</td></tr><tr><td>− 波動耗損</td><td>每天重設造成的拖累（第 4 課）</td><td>平穩的年份接近 0，崩盤震盪的年份 10～30%</td></tr></table></div>
+<p><b>為什麼利息只扣「1 倍」？</b>正二手上 100 萬現金會生利息（＋1 倍利率），但 2 口期貨的價格各含 1 倍利率（−2 倍利率），加起來淨扣 1 倍。</p>
+<p>用 1997 年以來的資料估算（借錢利率假設 1.7%、費用用 00631L）：理想 2 倍每年 +16.4%，扣掉波動耗損 6.6%、利息 1.7%、費用 1.2% 後，正二每年約 +5.9%，同期 0050 約 +7.9%。<b>被扣掉的錢大約七成是波動耗損</b>，而且集中在 2000、2001、2008 這幾個大震盪的年份。</p>
 <button class="chip" data-go="5">到「試算」自己改利率和波動 →</button>
-<div class="quiz" data-q='[["為什麼正二要扣「借錢利率」？",["因為基金有貸款","用 1 倍的錢做 2 倍部位，等於借了 1 倍，利息藏在期貨價格裡","政府規定"],1,"期貨不用付全額，省下的錢能生利息，所以期貨價格包含了利息；持有期貨就等於付這筆利息。"],["依 1997 年以來的估算，正二被吃掉最多的是？",["內扣費用","借錢利率","波動耗損"],2,"波動耗損每年約 6.6%，比利率和費用加起來還多。"]]'></div>
+<div class="quiz" data-q="[[&quot;為什麼正二要扣「借錢利息」？&quot;, [&quot;因為基金有向銀行貸款&quot;, &quot;用 1 倍的錢做 2 倍部位，等於借了 1 倍，利息藏在期貨價格裡&quot;, &quot;政府規定&quot;], 1, &quot;期貨價格已經加了利息（第 2 課），持有期貨就等於在付這筆利息。&quot;], [&quot;1997 年以來，正二被吃掉最多的是？&quot;, [&quot;內扣費用&quot;, &quot;借錢利息&quot;, &quot;波動耗損&quot;], 2, &quot;約每年 6.6%，比利息和費用加起來還多。&quot;]]"></div>
 </details>
-
-<details class="card les" id="L5"><summary><span class="num">5</span>風險有多大？</summary>
-<p>下面是帳戶從最高點往下跌了多少（月底價格，實際月中會更深）。切到「1997 起模擬」可以看到 2000 和 2008 年崩盤時，模型推算的正二。</p>
-<div class="chips" id="eDdS"><button class="chip" data-v="real" aria-pressed="true">真實 2015 起</button><button class="chip" data-v="synth">1997 起模擬</button></div>
+<details class="card les" id="L6"><summary><span class="num">6</span>風險有多大？跌下去要多久才回來？</summary>
+<div class="key"><b>一句話：</b>大盤跌 30%，正二大約跌 50% 以上；跌越深，要漲回來需要的漲幅越大，正二又會在慢慢回升的過程中被耗損。</div>
+<p><b>大盤跌 30%，為什麼正二不是跌 60%？</b>一路跌的時候，每天調回 2 倍會讓部位越跌越小（第 4 課），所以大約是 1 −（1 − 30%）² ＝ <b>51%</b>。遇到上下震盪的跌法，會跌得比 51% 更多。</p>
+<p><b>跌越多，要漲回來越難</b>：</p>
+<div class="tw"><table class="lt"><tr><th>跌了</th><th>要漲多少才回到原點</th></tr><tr><td>−10%</td><td>+11%</td></tr><tr><td>−30%</td><td>+43%</td></tr><tr><td>−50%</td><td>+100%</td></tr><tr><td>−75%</td><td>+300%</td></tr></table></div>
+<p>書上常見的公式「預期年化 ＝（1 ＋ 要漲回的幅度）^（1 ÷ 幾年漲回）− 1」數學沒錯，但答案完全看你猜幾年；而且那是原型的算法。正二如果要很多年才慢慢漲回來，會被耗損吃掉大部分好處。可以到「試算 → 大跌之後買進」自己算。</p>
+<p><b>會不會一天歸零？</b>台股個股單日漲跌幅限制 10%，大盤一天很難跌超過 10%，所以正二一天大約最多跌 20%，不會一天歸零。但連續好幾年的空頭（像 2000～2002），可能跌掉 80～90%。</p>
+<p><b>會不會下市？</b>ETF 規模太小或淨值跌太多，可能被清算。清算是按當時淨值把錢還你，不是歸零，但虧損就確定了，也沒有機會再漲回來。</p>
+<p>下面是帳戶從最高點往下跌了多少（月底價格，月中實際會更深）：</p>
+<div class="chips" id="eDdS"><button class="chip" data-v="real" aria-pressed="true">真實 2015 起</button><button class="chip" data-v="synth">1997 起模擬（含 2000、2008）</button></div>
 <div class="legend"><span><i class="dot" style="background:var(--c0)"></i>0050</span><span><i class="dot" style="background:var(--c2)"></i>正二 100%</span><span><i class="dot" style="background:var(--c1)"></i>正二 70%＋現金 30%</span></div>
 <div class="chart" style="height:230px"><svg id="eDdSv"></svg><div class="tip" id="eDdTip"></div></div>
 <div class="tw"><table id="eDdT"></table></div>
-<ul class="foot"><li><b>大盤跌 30%，正二大約跌 50% 以上</b>：只看 2 倍會以為是 60%，但每天重設讓跌勢中的部位越來越小，所以約 1 − 0.7² ＝ 51%；震盪越大跌越多。</li><li><b>會不會一天歸零</b>：台股單日漲跌幅限制 10%，所以正二一天最多大約跌 20%，不會一天歸零。但連續好幾年的空頭，可能跌掉 80～90% 以上。</li><li><b>下市</b>：ETF 規模太小或淨值跌太多，可能被清算下市。清算是按當時淨值把錢還給投資人，不是歸零，但虧損已經實現，之後也沒有機會漲回來。</li></ul>
-<div class="quiz" data-q='[["大盤（一路）跌 30%，正二大約跌多少？",["30%","約 50% 以上","剛好 60%"],1,"每天重設讓部位越跌越小，大約 1 − 0.7² ≈ 51%，震盪越大跌越多。"],["正二會不會一天就歸零？",["會","不會，台股單日漲跌限制 10%，正二一天最多約跌 20%","看券商"],1,"單日不會歸零，但長期空頭可能跌掉八九成。"]]'></div>
+<div class="quiz" data-q="[[&quot;大盤（一路）跌 30%，正二大約跌？&quot;, [&quot;30%&quot;, &quot;約 50% 以上&quot;, &quot;剛好 60%&quot;], 1, &quot;1 − 0.7² ≈ 51%，震盪越大跌越多。&quot;], [&quot;跌了 50%，要漲多少才回到原點？&quot;, [&quot;+50%&quot;, &quot;+100%&quot;, &quot;+75%&quot;], 1, &quot;剩一半，要翻倍才回得來。&quot;], [&quot;正二會不會一天就歸零？&quot;, [&quot;會&quot;, &quot;不會，大盤一天很難跌超過 10%，正二一天大約最多跌 20%&quot;, &quot;看券商&quot;], 1, &quot;單日不會歸零，但多年空頭可能跌掉八九成。&quot;]]"></div>
 </details>
-
-<details class="card les" id="L6"><summary><span class="num">6</span>正二加現金怎麼配？</summary>
-<p>關鍵公式：<b>曝險倍數 ≈ 正二比例 × 2</b>。正二 50% 加現金 50%，就跟全部買 0050 一樣是 1 倍。</p>
+<details class="card les" id="L7"><summary><span class="num">7</span>正二加現金怎麼配？再平衡規則怎麼定？</summary>
+<div class="key"><b>一句話：</b>曝險倍數 ≈ 正二比例 × 2。再平衡就是：正二比例跑出「目標 ± 門檻」，才買賣調回目標；平常只要照比例投入新錢。</div>
+<p><b>為什麼正二 50%＋現金 50% 沒有好處？</b>50% × 2 ＝ 1 倍，跟全部買 0050 一樣。同樣的曝險，正二那一半還要多付費用、承受耗損，所以長期頂多打平。要讓正二加現金有意義，正二比例要超過 50%。</p>
 <div class="box"><label class="f" for="eW">正二比例：<b id="eWv">70%</b></label><input id="eW" type="range" min="0" max="100" step="5" value="70" style="width:100%;accent-color:var(--pri)">
-<div class="kv" id="eWk"></div><p class="hint">大盤漲跌對帳戶的影響是粗估（一路漲或一路跌、不含耗損與再平衡）。</p></div>
-<ul class="foot"><li><b>50/50 沒有好處</b>：曝險跟 0050 一樣，卻多了費用和波動耗損，長期大約打平或小輸。</li><li><b>70/30 的取捨</b>：曝險 1.4 倍。蒙地卡羅模擬 20 年，約 69% 的機率贏 0050，一般情況多 1～2%／年，但一般會遇到約 −61% 的回落（0050 約 −46%）。</li><li><b>再平衡</b>：比例跑出目標 ±10 個百分點才調，正二大跌時用現金加碼、大漲時賣一點存現金。現金放定存。</li></ul>
-<button class="chip" data-go="1">到「歷史回測」試不同比例 →</button>
-<div class="quiz" data-q='[["正二 60%＋現金 40%，曝險大約幾倍？",["0.6 倍","1.2 倍","2 倍"],1,"60% × 2 ＝ 1.2 倍。"],["為什麼正二 50%＋現金 50% 長期大多略輸 0050？",["因為現金會虧錢","曝險一樣是 1 倍，但多了正二的費用和波動耗損","因為 0050 有特殊優惠"],1,"同樣的曝險，正二那半要多付費用、承受耗損，所以頂多打平。"]]'></div>
+<div class="kv" id="eWk"></div><p class="hint">粗估：假設大盤一路漲或一路跌、不含耗損和再平衡。</p></div>
+<p><b>再平衡規則一步一步來（以 70/30、門檻 ±10 為例，假設）</b>：</p>
+<div class="tw"><table class="lt"><tr><th>狀況</th><th>正二</th><th>現金</th><th>正二占比</th><th>要做什麼</th></tr><tr><td>一開始</td><td>70 萬</td><td>30 萬</td><td>70%</td><td>—</td></tr><tr><td>正二跌 20%</td><td>56 萬</td><td>30 萬</td><td>65%</td><td>還在 60～80% 之間，不動，照常每月投入</td></tr><tr><td>正二再跌（共跌 36%）</td><td>45 萬</td><td>30 萬</td><td>60%</td><td><b>碰到下限 60%：用現金買正二</b></td></tr><tr><td>買回 70%</td><td>52.5 萬</td><td>22.5 萬</td><td>70%</td><td>從現金拿 7.5 萬買正二</td></tr><tr><td>另一種情況：正二從 70 萬漲到 120 萬（+71%）</td><td>120 萬</td><td>30 萬</td><td>80%</td><td><b>碰到上限 80%：賣一點正二存現金</b></td></tr><tr><td>賣回 70%</td><td>105 萬</td><td>45 萬</td><td>70%</td><td>賣 15 萬正二</td></tr></table></div>
+<ul class="foot"><li><b>門檻怎麼定</b>：門檻越小，調越頻繁、手續費越多；門檻越大，比例會漂得越遠、風險變化越大。±10 個百分點是折衷：70/30 大約在正二跌 36% 或漲 71% 時才觸發，一年通常不到一次。</li><li><b>每個月新投入的錢</b>：先照 70/30 分配，再檢查有沒有跑出門檻。「本月操作」分頁會幫你算。</li><li><b>現金放哪</b>：放定存或貨幣型工具，不要拿去買別的股票，它是大跌時的子彈。</li></ul>
+<button class="chip" data-go="2">到「本月操作」算這個月怎麼做 →</button>
+<div class="quiz" data-q="[[&quot;正二 60%＋現金 40%，曝險大約幾倍？&quot;, [&quot;0.6 倍&quot;, &quot;1.2 倍&quot;, &quot;2 倍&quot;], 1, &quot;60% × 2 ＝ 1.2 倍。&quot;], [&quot;70/30、門檻 ±10，正二占比掉到 58%，要做什麼？&quot;, [&quot;不動&quot;, &quot;用現金買正二，調回 70%&quot;, &quot;全部賣掉&quot;], 1, &quot;低於下限 60%，用現金加碼正二，回到 70%。&quot;], [&quot;為什麼正二 50%＋現金 50% 長期大多略輸 0050？&quot;, [&quot;因為現金會虧錢&quot;, &quot;曝險一樣是 1 倍，但正二那半多了費用和耗損&quot;, &quot;因為 0050 有優惠&quot;], 1, &quot;同樣的曝險，多了成本，所以頂多打平。&quot;]]"></div>
 </details>
-
-<details class="card les" id="L7"><summary><span class="num">7</span>常見迷思 Q&amp;A</summary>
-<details class="qa"><summary>跌深就加碼，一定會賺嗎？</summary><p>不一定。前提是大盤會漲回來；而且如果要很多年才慢慢漲回來，正二會被耗損吃掉大部分好處。可以用「試算 → 大跌之後買進」看不同恢復年數的結果。</p></details>
-<details class="qa"><summary>正二可以放一輩子嗎？</summary><p>可以，但要接受途中可能跌 60～90%，而且要有規則：留現金、再平衡、不借錢。全部押正二、沒有現金的人，遇到 2000 或 2008 那種空頭很難撐住。</p></details>
-<details class="qa"><summary>正二適合短線嗎？</summary><p>短期內它最接近大盤的 2 倍，所以有人拿來短線操作。但短線要判斷進出場時機，加上交易成本，多數人長期反而做不好。這個網站是以長期持有為前提。</p></details>
-<details class="qa"><summary>融資或質押買正二可以嗎？</summary><p>那是在 2 倍槓桿上再加槓桿。正二跌 50% 時，借來的錢不會變少，很容易被追繳、斷頭，賣在最低點。不建議。</p></details>
-<details class="qa"><summary>網格交易（刷網）有用嗎？</summary><p>網格只在上下震盪時賺錢。一路上漲時股票會越賣越少、輸給持有；一路下跌時會越買越多。用 3～5% 的小資金練習可以，不要當主力。</p></details>
-<details class="qa"><summary>12223 金字塔加碼法怎麼樣？</summary><p>精神跟再平衡一樣：跌越多、加碼越多。要先定義清楚「跌 10%」是指大盤還是正二股價。如果用正二股價，大盤跌 25～30% 時正二就跌 50%，子彈會很快用完。這個方法目前還沒在網站上回測。</p></details>
-<details class="qa"><summary>哪一檔正二最好？</summary><p>長期來說費用越低越有利（00685L 約 0.48%，00631L 約 1.16%，2025 年）。但 00631L 追蹤台灣50、其他三檔追蹤加權指數，報酬也會不同；規模和成交量也要考慮。</p></details>
+<details class="card les" id="L8"><summary><span class="num">8</span>回測、蒙地卡羅、期望值怎麼看？</summary>
+<div class="key"><b>一句話：</b>回測是「如果過去照這個規則做會怎樣」；蒙地卡羅是把過去的行情打散重拼，看「未來可能有哪些情況」。兩個都只能看方向，不是預測。</div>
+<p><b>回測</b>：拿過去每個月的價格，假裝你從某個月開始照規則投入，一路算到今天。結果只代表「過去那一段」，換一個起點可能差很多，所以網站有「換個起點，還會贏嗎」幫你一次看所有起點。</p>
+<p><b>年化報酬率（定期定額）</b>：錢是每個月陸續投入的，最早的錢放了 10 年、最後一筆只放 1 個月，不能直接用總報酬除以年數。網站用的是「內部報酬率」：找一個固定的年利率，讓每月投入的錢用這個利率滾到最後，剛好等於期末金額。</p>
+<p><b>蒙地卡羅模擬</b>：</p>
+<div class="eg"><b>生活比喻：</b>把 1997 年到現在的行情，每 12 個月剪成一張卡片（大約 340 張，例如「2008 年 7 月～2009 年 6 月」）。要模擬 20 年，就隨機抽 20 張排成一排，當成一種「可能的未來」。同一張卡可以重複抽，所以光是 20 年就有大約 10 的 50 次方種排法，多到算不完。電腦抽個幾千次，就能看出好運、普通、壞運各大概長怎樣。</div>
+<ul class="foot"><li>為什麼一次抽 12 個月：保留一年內漲跌的連續性，例如崩盤之後通常有反彈。</li><li>缺點：只會重複過去出現過的行情，不會出現「從來沒發生過的災難」；年和年之間是隨機接的，也打散了好幾年的景氣循環。</li></ul>
+<p><b>期望值（平均）和中位數差在哪？</b>正二的結果很不對稱：少數「運氣超好」的未來會賺非常多，把平均拉得很高。例如 30 年的模擬裡，70/30 的平均是中位數的將近 3 倍。<b>一般情況請看中位數</b>，壞情況看「最差 5%」。</p>
+<p><b>模擬的正二準不準？</b>00631L 2014 年才上市，之前的正二是用公式推算的。拿同一個公式去算 2015 年之後、再跟真實價格比，每年大約差 4～11 個百分點（「說明」分頁有完整比對）。所以 1997～2015 的結果只能看方向，不要當精確數字。</p>
+<div class="quiz" data-q="[[&quot;蒙地卡羅模擬在做什麼？&quot;, [&quot;預測明年會漲多少&quot;, &quot;把過去的行情切塊、隨機重拼，看各種可能的未來&quot;, &quot;查詢基金公司的預測&quot;], 1, &quot;它不是預測，是把歷史打散重組，看好運、普通、壞運大概的範圍。&quot;], [&quot;正二結果的「平均」遠高於「中位數」，代表？&quot;, [&quot;大部分人都能拿到平均&quot;, &quot;少數超好運的情況把平均拉高，一般情況要看中位數&quot;, &quot;計算錯誤&quot;], 1, &quot;結果很不對稱時，中位數比平均更能代表一般情況。&quot;], [&quot;1997～2015 的正二回測結果可以怎麼用？&quot;, [&quot;當作精確答案&quot;, &quot;只能看方向，模型每年可能差好幾個百分點&quot;, &quot;完全沒用&quot;], 1, &quot;有真實資料的期間驗證過，誤差每年約 4～11 個百分點。&quot;]]"></div>
 </details>
-
-<details class="card les" id="L8"><summary><span class="num">8</span>開始之前的檢查清單</summary>
+<details class="card les" id="L9"><summary><span class="num">9</span>常見迷思 Q&amp;A</summary>
+<details class="qa"><summary>跌深就加碼，一定會賺嗎？</summary><p>不一定。前提是大盤真的會漲回來；而且如果要很多年才慢慢漲回來，正二會被耗損吃掉大部分好處。可以用「試算 → 大跌之後買進」看不同恢復年數的結果。</p></details><details class="qa"><summary>正二可以放一輩子嗎？</summary><p>可以，但要接受途中可能跌 60～90%，而且要有規則：留現金、再平衡、不借錢。全部押正二、沒有現金的人，遇到 2000 或 2008 那種空頭很難撐住。</p></details><details class="qa"><summary>正二適合短線嗎？</summary><p>短期內它最接近大盤的 2 倍，所以有人拿來短線操作。但短線要判斷進出場時機，加上交易成本，多數人長期反而做不好。這個網站是以長期持有為前提。</p></details><details class="qa"><summary>融資、質押、信貸買正二可以嗎？</summary><p>那是在 2 倍槓桿上再加槓桿。正二跌 50% 時，借來的錢不會變少，很容易被追繳、斷頭，賣在最低點。不建議。</p></details><details class="qa"><summary>網格交易（刷網）有用嗎？</summary><p>網格只在上下震盪時賺錢。一路上漲時股票會越賣越少、輸給持有；一路下跌時會越買越多。用 3～5% 的小資金練習可以，不要當主力。</p></details><details class="qa"><summary>12223 金字塔加碼法怎麼樣？</summary><p>精神跟再平衡一樣：跌越多、加碼越多。要先定義清楚「跌 10%」是指大盤還是正二股價。如果用正二股價，大盤跌 25～30% 時正二就跌 50%，子彈會很快用完。</p></details><details class="qa"><summary>書上說正二 50%＋現金 50% 會贏 0050？</summary><p>要看規則和期間。用 1997 年以來的資料每月投入，門檻 ±10 的話 20 年幾乎都輸；門檻放寬到 ±25 大約一半一半。放寬門檻會贏，是因為牛市時正二比例漂到 75%，等於多拿了風險。</p></details><details class="qa"><summary>正二要跟「期貨指數」比嗎？</summary><p>不用。你真正的選擇是「買 0050」還是「買正二＋現金」，兩邊都已經包含股息和利息，所以要跟 0050（報酬指數）比。期貨指數是用來檢查正二有沒有忠實做到每天 2 倍。</p></details><details class="qa"><summary>哪一檔正二最好？</summary><p>長期來說費用越低越有利（2025 年 00685L 約 0.48%、00631L 約 1.16%）。但 00631L 追蹤台灣50、另外三檔追蹤加權指數，報酬本來就會不同；規模和成交量也要考慮。</p></details>
+</details>
+<details class="card les" id="L10"><summary><span class="num">10</span>開始之前的檢查清單</summary>
 <div class="box"><b>算算看：你撐得住嗎？</b>
 <div class="grid g2"><div><label class="f" for="eTot">打算投入的總金額（元）</label><input id="eTot" type="number" inputmode="numeric" step="10000" value="1000000"></div><div><label class="f" for="eW8">正二比例 %</label><input id="eW8" type="number" inputmode="numeric" min="0" max="100" step="5" value="70"></div></div>
-<div class="tw" style="margin-top:10px"><table id="eLoss"></table></div><p class="hint">粗估：正二跌幅用 1 −（1 − 大盤跌幅）²，實際遇到震盪通常更慘；現金不變。</p></div>
+<div class="tw" style="margin-top:10px"><table id="eLoss"></table></div><p class="hint">粗估：正二跌幅用 1 −（1 − 大盤跌幅）²，遇到震盪通常更慘；現金不變。想像一下：看到「少了」那欄的金額時，你會不會想賣？</p></div>
 <div class="box"><b>開始前，這些都打勾了嗎？</b>（會記在這支手機上）
 <div id="eChk"></div></div>
 <button class="chip" data-go="2">到「本月操作」開始算 →</button>
@@ -853,7 +907,7 @@ function learn(){
       qz.querySelectorAll('.qz').forEach((el,i)=>el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=Q[i],j=+b.dataset.j;el.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));
         el.querySelectorAll('button')[q[2]].classList.add('ok');if(j!==q[2])b.classList.add('no');const ex=el.querySelector('.ex');ex.hidden=false;ex.innerHTML=(j===q[2]?'<b>答對了。</b>':'<b>不是喔。</b>')+esc(q[3])}))});
     ['eS','eRt','eD','eDv'].forEach(id=>$(id).addEventListener('input',eFv));
-    document.querySelectorAll('#L1 [data-m]').forEach(b=>b.onclick=()=>eStep(+b.dataset.m));$('eRb').onchange=()=>eStep(0);
+    document.querySelectorAll('#p6 [data-m]').forEach(b=>b.onclick=()=>eStep(+b.dataset.m));$('eRb').onchange=()=>eStep(0);
     $('ePre').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('eSeq').value=b.dataset.v;ePath()});$('eSeq').addEventListener('input',ePath);
     $('eDdS').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('eDdS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));eDd()});
     $('eW').addEventListener('input',eW);['eTot','eW8'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);eLoss()})});
@@ -884,7 +938,7 @@ function ePath(){if($('p6').hidden)return;const v=$('eSeq').value.split(/[,，\s
     series:[{v:a,col:css('--c0'),w:2},{v:b,col:css('--c2'),w:1.6,dash:1},{v:c,col:css('--c1'),w:2.4}],tipRows:i=>[['大盤',a[i].toFixed(1),css('--c0')],['大盤×2',b[i].toFixed(1),css('--c2')],['正二',c[i].toFixed(1),css('--c1')]]})}
 function ddInfo(v,lab){let pk=0,pi=0,mdd=0,a=0,b=0;v.forEach((x,i)=>{if(x>pk){pk=x;pi=i}const d=x/pk-1;if(d<mdd){mdd=d;a=pi;b=i}});let rec=-1;for(let i=b;i<v.length;i++)if(v[i]>=v[a]){rec=i;break}
   return{mdd,from:lab[a],to:lab[b],rec:rec<0?'還沒漲回':`${Math.round((rec-a)/12*10)/10} 年（${lab[rec].slice(0,7)}）`}}
-function eDd(){if($('p6').hidden||!$('L5').open)return;const src=$('eDdS').querySelector('[aria-pressed=true]').dataset.v,X=series(src,0),n=X.r1.length,lab=X.lab;
+function eDd(){if($('p6').hidden||!$('eDdS').closest('details').open)return;const src=$('eDdS').querySelector('[aria-pressed=true]').dataset.v,X=series(src,0),n=X.r1.length,lab=X.lab;
   const bh=r=>{const o=[1];r.forEach(x=>o.push(o.at(-1)*(1+x)));return o},p0=bh(X.r1),p2=bh(X.r2),p7=runP({ra:X.r2,s:0,e:n,w:.7,band:.1,cr:.017/12,amt:0,lump:1,lab}).rows.map(r=>r.v);
   const dd=v=>{let pk=0;return v.map(x=>{pk=Math.max(pk,x);return x/pk-1})},D=[[ '0050',p0,'--c0'],['正二 100%',p2,'--c2'],['正二 70%＋現金 30%',p7,'--c1']];
   lineChart('eDdSv','eDdTip',{n:n+1,yf:v=>pc(v,0),xt:i=>{const l=lab[i];return l.endsWith('-01')&&(+l.slice(0,4))%(src==='real'?2:5)===0?l.slice(0,4):null},xl:i=>lab[i],
