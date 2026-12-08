@@ -81,11 +81,12 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 .kv div{background:var(--soft);border-radius:8px;padding:8px 10px}.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:16px}
 .foot{font-size:13px;color:var(--mut)}.yb{display:inline-block;background:var(--soft);border-radius:6px;padding:0 7px;margin:2px 3px 2px 0;font-size:12.5px;color:var(--ink)}.foot li{margin:3px 0}
 @media(min-width:641px){#cSw{display:none}}
+@media(max-width:640px){#rTbl{font-size:13px}#rTbl th,#rTbl td{padding:8px 4px}}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
 <p class="sub">選期間 → 填金額 → 勾策略 → 看比較表。<span id="upd"></span></p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">歷史回測</button><button class="tab" role="tab" id="t4" aria-selected="false">未來模擬</button><button class="tab" role="tab" id="t5" aria-selected="false">成本</button><button class="tab" role="tab" id="t2" aria-selected="false">本月操作</button><button class="tab" role="tab" id="t3" aria-selected="false">說明</button></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">歷史回測</button><button class="tab" role="tab" id="t4" aria-selected="false">未來模擬</button><button class="tab" role="tab" id="t5" aria-selected="false">試算</button><button class="tab" role="tab" id="t2" aria-selected="false">本月操作</button><button class="tab" role="tab" id="t3" aria-selected="false">說明</button></div>
 
 <section id="p1">
 <div class="card"><h2><span class="num">1</span>資料與期間</h2>
@@ -170,6 +171,16 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 </section>
 
 <section id="p5" hidden>
+<div class="card"><h2>大跌之後買進，預期每年賺多少？</h2>
+<p class="hint" style="margin:0 0 10px">書上的公式：預期年化報酬 ＝（1 ＋ 漲回原點需要的漲幅）^（1 ÷ 幾年漲回）− 1。這裡另外加上股息，以及正二的估算。</p>
+<div class="grid g3">
+<div><label class="f" for="rH">之前高點</label><input id="rH" type="number" inputmode="decimal" value="12197"></div>
+<div><label class="f" for="rL">現在／最低點</label><input id="rL" type="number" inputmode="decimal" value="8523"></div>
+<div><label class="f" for="rDv">每年股息 %</label><input id="rDv" type="number" inputmode="decimal" step="0.5" value="3"></div></div>
+<div class="say" id="rSay" style="margin-top:12px"></div>
+<div class="tw" style="margin-top:6px"><table id="rTbl"></table></div>
+<ul class="how"><li><b>只看價格</b>：書上的公式，假設剛好買在最低點、剛好在第 n 年回到原點。</li><li><b>含股息</b>：原型 ETF 還會領股息，實際報酬再高一點。</li><li><b>正二</b>：粗估＝2×含息報酬 − 波動耗損（年波動²）− 期貨資金成本 − 正二費用，波動、資金成本用下面「放了現金之後」那張卡片的數字，費用用「歷史回測 → 進階設定」選的那檔。回升越慢，耗損吃掉越多。</li><li>重點是「幾年漲回」只是你的猜測：台股 1990 年高點等了約 30 年才站回去。這張表不是預測。</li></ul>
+</div>
 <div class="card"><h2>台股正二內扣費用</h2>
 <div class="tw"><table id="fTbl"></table></div>
 <p class="hint">總費用率為 2025 全年實際內扣（經理費＋保管費＋其他），會隨規模與費率調整而變，可直接改格子裡的數字，回測與下面的試算都會跟著用。來源：股感 2026-07 整理（正二）、時報 2026-02（0050）；規模為 2026-06-30。</p></div>
@@ -528,8 +539,8 @@ function mcPickDraw(){const {pv,R,o,nm}=MC,M=R.M,mut=css('--mut');if($('p4').hid
 addEventListener('resize',()=>{if(MC&&!$('p4').hidden)mcDraw()});
 
 // ---------- 成本 ----------
-['cW2','cD','cR','cMu','cSg'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);cost()})});
-function cost(){
+['cW2','cD','cR','cMu','cSg','rH','rL','rDv'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);cost()})});
+function cost(){recov();
   $('fTbl').innerHTML='<tr><th>ETF</th><th>追蹤</th><th>2025 總費用率</th><th>規模</th></tr>'+ETFS.map(e=>`<tr><td><b>${e.id}</b> ${e.nm}</td><td data-l="追蹤">${e.ix}</td><td data-l="總費用率"><input class="fin" type="number" inputmode="decimal" step="0.01" data-id="${e.id}" value="${fee(e.id)}">%</td><td data-l="規模">${e.aum}</td></tr>`).join('');
   $('fTbl').className='cards';
   $('fTbl').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{store.set('fee_'+i.dataset.id,i.value);loadSrc(true);MC=null;run();cost()}));
@@ -543,6 +554,17 @@ function cost(){
   if(Math.abs(2*w-1)<1e-9)t+=`和 0050 一樣是 1 倍曝險，所以只比成本：費用最低的 <b>${best.e.id}</b> 每年 ${sg(best.G-G0,2)}；${L[0].e.id} 每年 ${sg(L[0].G-G0,2)}。定存利率等於期貨資金成本時，差距幾乎只剩「正二費用的一半 − 0050 費用」。</p>`;
   else t+=`在大盤每年 ${pc(mu,0)} 的假設下，最划算的是 <b>${best.e.id}</b>（比 0050 ${sg(best.G-G0,2)}）。</p><p>大盤含息報酬要高於約 ${be.map((v,i)=>`${L[i].e.id} ${v===null?'—':pc(v,1)}`).join('、')}，這個配置才會贏 0050${2*w<1?'（曝險低於 1 倍時相反：大盤報酬要「低於」這個數字才會贏）':''}。</p>`;
   $('cSay').innerHTML=t+'<p class="hint">這只是平均估算，不是保證；歷史上的實際結果請看「歷史回測」和「未來模擬」。</p>';
+}
+
+function recov(){
+  const H=+$('rH').value||0,Lw=+$('rL').value||0,dv=(+$('rDv').value||0)/100,s=(+$('cSg').value||0)/100,r=(+$('cR').value||0)/100,id=$('bP').value,f=fee(id)/100;
+  if(!(H>0&&Lw>0&&Lw<H)){$('rSay').innerHTML='請填高點與低點（低點要比高點小）。';$('rTbl').innerHTML='';return}
+  const dd=1-Lw/H,R=H/Lw-1,yrs=[1,2,3,4,5,7,10];
+  const row=n=>{const p=Math.pow(1+R,1/n)-1,t=(1+p)*(1+dv)-1,g=Math.log(1+t),l2=Math.exp(2*g-s*s-r-f)-1,tot2=Math.pow(1+l2,n)-1;return{n,p,t,l2,tot2}};
+  const rs=yrs.map(row);
+  $('rSay').innerHTML=`<p>從 ${fm(H)} 跌到 ${fm(Lw)}，跌了 <b>${pc(dd,1)}</b>；要漲 <b>${pc(R,2)}</b> 才回到原點。</p><p>同一段時間正二大約跌了 <b>${pc(1-Math.pow(1-dd,2),0)} 以上</b>（跌得越慢、越震盪，跌越多）。</p>`;
+  $('rTbl').innerHTML='<tr><th>幾年<br>漲回</th><th>原型/年<br>書上公式</th><th>原型/年<br>含股息</th><th>正二/年<br>粗估</th><th>正二<br>總共漲</th></tr>'+
+    rs.map(x=>`<tr><td>${x.n} 年</td><td>${sg(x.p,2)}</td><td>${sg(x.t,2)}</td><td class="${x.l2>=x.t?'pos':'neg'}">${sg(x.l2,1)}</td><td>${sg(x.tot2,0)}</td></tr>`).join('');
 }
 
 }</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
