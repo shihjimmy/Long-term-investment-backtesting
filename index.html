@@ -96,11 +96,13 @@ details.qa{border-top:1px solid var(--line);padding:10px 0}details.qa summary{cu
 .qz .ex{font-size:14px;color:var(--mut);margin:4px 0 0}
 #eChk label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}#eChk input{width:18px;height:18px;margin-top:3px;accent-color:var(--pri)}
 @media(max-width:640px){details.les>:not(summary){margin-left:14px;margin-right:14px}.box{margin:12px 14px}details.les>summary{padding:14px}}
-@media(max-width:640px){#eDay,#mkQ,#mkF,#eDdT,#eEtf{font-size:13px}#eDay th,#eDay td,#mkQ th,#mkQ td,#mkF th,#mkF td,#eDdT th,#eDdT td,#eEtf th,#eEtf td{padding:7px 4px}#mkQ td:first-child,#mkF td,#eEtf td,#eDdT td{white-space:normal}}
+@media(max-width:640px){#eDay,#mkQ,#mkF,#twT,#eDdT,#eEtf{font-size:13px}#twT th,#twT td,#eDay th,#eDay td,#mkQ th,#mkQ td,#mkF th,#mkF td,#eDdT th,#eDdT td,#eEtf th,#eEtf td{padding:7px 4px}#mkQ td:first-child,#mkF td,#eEtf td,#eDdT td{white-space:normal}}
 .key{background:var(--soft);border-left:4px solid var(--pri);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:15.5px}
 .eg{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:14.5px;line-height:1.75}
 table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:normal;text-align:left;vertical-align:top}table.lt td:first-child{position:static}
 @media(max-width:640px){table.lt{font-size:13px}table.lt td,table.lt th{padding:7px 5px}}
+.lt-dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+#rpB p{margin:0 0 8px}#rpB ul{margin:0 0 8px;padding-left:20px}#rpB li{margin:3px 0}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
@@ -243,14 +245,18 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 </div>
 </section>
 <section id="p7" hidden>
+<div class="card" id="rpC" hidden><h2>今日總經精要</h2><p class="hint" id="rpT" style="margin:0 0 8px"></p><div id="rpB"></div></div>
 <div class="card"><h2>最新行情</h2><p class="hint" id="mkT" style="margin:0 0 8px"></p>
 <div class="tw"><table id="mkQ"></table></div>
 <div class="say" id="mkMe" style="margin-top:12px"></div></div>
+<div class="card" id="twC" hidden><h2>台灣景氣燈號</h2><div id="twS"></div>
+<div class="tw" style="margin-top:8px"><table id="twT"></table></div>
+<ul class="how"><li><b>景氣對策信號</b>：國發會每月用 9 項指標打分數（9～45 分），換成燈號：紅燈（38 分以上）過熱、黃紅燈（32～37）偏熱、綠燈（23～31）穩定、黃藍燈（17～22）偏冷、藍燈（16 以下）衰退。約每月 27 日公布上個月。</li><li><b>領先指標</b>（不含趨勢）：通常比景氣早幾個月轉向，100 以上且上升代表擴張。<b>PMI</b>（採購經理人指數）：50 以上代表製造業擴張。</li><li>燈號是描述「現在景氣」，不是買賣訊號：紅燈時股市常已漲很多，藍燈時常是長期投資的好時機。照規則定期投入就好。</li></ul></div>
 <div class="card"><h2>美國總經數據</h2><div class="tw"><table id="mkF"></table></div>
 <p class="hint">美國的利率、通膨和就業會影響全球資金流向和台股評價。月資料通常落後一個月公布。</p></div>
 <div class="card"><h2>總經新聞</h2><div class="chips" id="mkNt"></div><div id="mkN"></div>
 <p class="hint">只顯示標題和連結，點標題到原網站看全文。新聞多半在講短期的漲跌原因，長期投資照規則做就好，不用每則都反應。</p></div>
-<div class="card"><ul class="foot" style="margin:0;padding-left:18px"><li>資料每天由 GitHub Actions 自動抓取：行情與月資料來自 Yahoo Finance，美國總經數據來自 FRED（聖路易聯準銀行），新聞標題來自 Google 新聞 RSS。僅供個人學習使用。</li><li id="mkSt"></li></ul></div>
+<div class="card"><ul class="foot" style="margin:0;padding-left:18px"><li>資料每天由 GitHub Actions 自動抓取：行情與月資料來自 Yahoo Finance，美國總經數據來自 FRED（聖路易聯準銀行），台灣景氣燈號與 PMI 來自國發會（政府資料開放平臺），新聞標題來自 Google 新聞 RSS。僅供個人學習使用。</li><li id="mkSt"></li></ul></div>
 </section>
 <section id="p6" hidden>
 <div class="card"><h2>正二教學：從完全不懂開始</h2>
@@ -908,7 +914,7 @@ function ago(t){if(!t)return'';const m=(Date.now()-new Date(t))/6e4;return m<60?
 const fpx=v=>v==null?'—':v>=1000?v.toLocaleString('zh-TW',{maximumFractionDigits:0}):v.toLocaleString('zh-TW',{maximumFractionDigits:2});
 async function market(){
   if(!MK){$('mkT').textContent='載入中…';const [m,n]=await Promise.all([getJ('macro.json'),getJ('news.json')]);MK={m,n,topic:'全部'}}
-  const {m,n}=MK;
+  const {m,n}=MK;twRender(m);rpRender();
   if(!m&&!n){$('mkT').textContent='還沒有自動更新的資料。網站放在 GitHub Pages、而且 GitHub Actions 跑過一次之後，這裡就會出現最新行情、總經數據和新聞。';$('mkQ').innerHTML='';$('mkF').innerHTML='';$('mkN').innerHTML='';$('mkMe').hidden=true;return}
   $('mkT').textContent=m?`更新時間：${m.generatedAt}（台北）`:'';$('mkSt').textContent=`行情 ${m?m.generatedAt:'—'}、新聞 ${n?n.generatedAt:'—'}。`;
   if(m){const Q=m.quotes||[];
@@ -981,5 +987,24 @@ function eW(){const w=+$('eW').value/100;$('eWv').textContent=Math.round(w*100)+
 function eLoss(){const T=Math.max(0,+$('eTot').value||0),w=Math.min(1,Math.max(0,(+$('eW8').value||0)/100));
   $('eLoss').innerHTML='<tr><th>大盤跌</th><th>正二約跌</th><th>帳戶剩</th><th>少了</th></tr>'+[.2,.3,.5,.6].map(x=>{const l=1-(1-x)**2,v=T*(1-w)+T*w*(1-l);return `<tr><td>${pc(x,0)}</td><td class="neg">${pc(l,0)}</td><td>${wan(v)}</td><td class="neg">${wan(T-v)}</td></tr>`}).join('')}
 addEventListener('resize',()=>{if(LRN&&!$('p6').hidden)eDraw()});
+
+const LC={'紅燈':'#d6342b','黃紅燈':'#f08a24','綠燈':'#1e9e4a','黃藍燈':'#7fb8e0','藍燈':'#1f5fbf'};
+function twRender(m){const t=m&&m.tw;if(!t||!t.signal||!t.signal.length){$('twC').hidden=true;return}$('twC').hidden=false;
+  const s=t.signal,L=s.at(-1),P=s.at(-2),pm=t.pmi&&t.pmi.length?t.pmi.at(-1):null;
+  const dot=l=>`<i class="lt-dot" style="background:${LC[l]||'#999'}"></i>`;
+  $('twS').innerHTML=`<p style="font-size:17px;margin:0 0 6px">${dot(L.light)}<b>${L.ym.replace('-',' 年 ')} 月：${L.light}</b>（${L.score} 分${P?`，上月 ${P.score} 分`:''}）</p>`+
+    `<p class="hint" style="margin:0 0 6px">最近 12 個月：${s.slice(-12).map(x=>`<span title="${x.ym} ${x.light} ${x.score}">${dot(x.light)}</span>`).join('')}</p>`;
+  const rows=[];if(L.lead!=null)rows.push(['領先指標（不含趨勢）',L.lead.toFixed(2),P&&P.lead!=null?(L.lead-P.lead).toFixed(2):'—']);if(L.coin!=null)rows.push(['同時指標（不含趨勢）',L.coin.toFixed(2),P&&P.coin!=null?(L.coin-P.coin).toFixed(2):'—']);
+  if(pm){const pp=t.pmi.at(-2);rows.push([`製造業 PMI（${pm.ym}）`,pm.pmi.toFixed(1),pp?(pm.pmi-pp.pmi).toFixed(1):'—']);if(pm.nmi!=null)rows.push([`非製造業 NMI（${pm.ym}）`,pm.nmi.toFixed(1),pp&&pp.nmi!=null?(pm.nmi-pp.nmi).toFixed(1):'—'])}
+  $('twT').innerHTML='<tr><th>指標</th><th>最新</th><th>變化</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="${+r[2]>0?'pos':+r[2]<0?'neg':''}">${+r[2]>0?'+':''}${r[2]}</td></tr>`).join('')}
+let RP=undefined;
+async function rpRender(){if(RP===undefined)RP=await getJ('report.json');const r=RP;if(!r||!r.title){$('rpC').hidden=true;return}$('rpC').hidden=false;
+  $('rpT').textContent=`${r.date||''}　由 Claude 每天早上整理（${r.generatedAt||''}）`;
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('rpB').innerHTML=`<p><b>${esc(r.title)}</b></p>${(r.summary||[]).map(x=>`<p>${esc(x)}</p>`).join('')}`+
+    (r.watch&&r.watch.length?`<p><b>接下來要注意</b></p><ul>${li(r.watch)}</ul>`:'')+
+    (r.forYou?`<p><b>跟你的正二規則有什麼關係</b></p><p>${esc(r.forYou)}</p>`:'')+
+    (r.sources&&r.sources.length?`<details class="qa"><summary>參考來源</summary><ul>${r.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details>`:'')+
+    '<p class="hint">這是 AI 摘要，可能有錯；不是投資建議。</p>'}
 
 }</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
