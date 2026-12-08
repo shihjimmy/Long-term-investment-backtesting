@@ -1,0 +1,208 @@
+"""抓最新資料給 dca70 網站（只用 Python 標準函式庫，給 GitHub Actions 每天跑）。
+
+用法：python update_data.py <網站目錄>
+輸出（各自獨立，抓失敗就保留舊檔）：
+  data.json   回測用月資料：0050 還原價、00631L 收盤、加權指數（Yahoo Finance 月線）
+  macro.json  最新行情（Yahoo）＋美國總經數據（FRED）
+  news.json   總經新聞標題與連結（Google 新聞 RSS，只存標題、來源、時間、連結）
+"""
+import csv, io, json, sys, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
+
+UA = {"User-Agent": "Mozilla/5.0 (dca70 personal backtest site; github actions)"}
+TPE = timezone(timedelta(hours=8))
+P50_START, TW_START = "2015-12", "1997-07"
+
+
+def get(url, tries=3):
+    last = None
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                return r.read()
+        except Exception as e:  # 網路偶發錯誤就重試
+            last = e
+            time.sleep(2 + 3 * k)
+    raise last
+
+
+def chart(sym, rng, itv):
+    q = urllib.parse.quote(sym)
+    j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?range={rng}&interval={itv}&events=div"))
+    res = (j.get("chart") or {}).get("result") or []
+    if not res:
+        raise ValueError(f"{sym}: no result {j.get('chart', {}).get('error')}")
+    return res[0]
+
+
+def months_between(a, b):
+    ya, ma = map(int, a.split("-")); yb, mb = map(int, b.split("-"))
+    return (yb - ya) * 12 + (mb - ma)
+
+
+def monthly(sym, start, field):
+    """回傳 (月份→值, 最新日期)。Yahoo 月線最後常多一列「當月最新價」，同月份取最後一列。"""
+    r = chart(sym, "max", "1mo")
+    off = r["meta"].get("gmtoffset", 28800)
+    ts = r.get("timestamp") or []
+    ind = r["indicators"]
+    vals = ind["adjclose"][0]["adjclose"] if field == "adjclose" else ind["quote"][0]["close"]
+    out, last_date = {}, None
+    for t, v in zip(ts, vals):
+        if v is None:
+            continue
+        d = datetime.fromtimestamp(t + off, tz=timezone.utc)
+        ym = d.strftime("%Y-%m")
+        if ym >= start:
+            out[ym] = float(v)
+            last_date = d.strftime("%Y-%m-%d")
+    mt = r["meta"].get("regularMarketTime")
+    if mt:
+        last_date = datetime.fromtimestamp(mt + off, tz=timezone.utc).strftime("%Y-%m-%d")
+    return out, last_date
+
+
+def series_ok(name, arr, maxjump):
+    for i in range(1, len(arr)):
+        ch = arr[i] / arr[i - 1] - 1
+        if not (-0.85 < ch < maxjump):
+            raise ValueError(f"{name}: 第 {i} 筆月變動 {ch:.1%} 不合理")
+
+
+def build_prices():
+    p50, d1 = monthly("0050.TW", P50_START, "adjclose")
+    pl, d2 = monthly("00631L.TW", P50_START, "close")
+    tw, d3 = monthly("^TWII", TW_START, "close")
+    end = min(max(p50), max(pl), max(tw))
+    def arr(m, start):
+        keys = [k for k in sorted(m) if k <= end]
+        if keys[0] != start or len(keys) != months_between(start, end) + 1:
+            raise ValueError(f"月份不連續：{start}～{end}，實得 {len(keys)} 筆")
+        return [round(m[k], 4) for k in keys]
+    P50, PL, TW = arr(p50, P50_START), arr(pl, P50_START), arr(tw, TW_START)
+    series_ok("0050", P50, 0.6); series_ok("00631L", PL, 1.5); series_ok("加權", TW, 0.6)
+    as_of = min(d for d in (d1, d2, d3) if d and d[:7] == end) if all((d1, d2, d3)) else end + "-28"
+    if len(TW) - len(P50) != months_between(TW_START, P50_START):
+        raise ValueError("加權與 0050 長度對不上")
+    return {"asOf": as_of, "p50Start": P50_START, "twStart": TW_START, "P50": P50, "PL": PL, "TW": TW,
+            "source": "Yahoo Finance 月線（0050 還原價、00631L 收盤、^TWII 收盤）"}
+
+
+QUOTES = [("^TWII", "台股加權指數"), ("0050.TW", "0050 元大台灣50"), ("00631L.TW", "00631L 台灣50正2"),
+          ("00685L.TW", "00685L 群益加權正2"), ("00675L.TW", "00675L 富邦加權正2"), ("00663L.TW", "00663L 國泰加權正2"),
+          ("2330.TW", "台積電"), ("^GSPC", "美股 S&P 500"), ("^IXIC", "美股 那斯達克"), ("^SOX", "費城半導體"),
+          ("^VIX", "VIX 恐慌指數"), ("^TNX", "美國 10 年公債殖利率 %"), ("TWD=X", "美元兌台幣")]
+
+
+def build_quotes():
+    out = []
+    for sym, name in QUOTES:
+        try:
+            r = chart(sym, "1mo", "1d")
+            m = r["meta"]
+            closes = [c for c in r["indicators"]["quote"][0]["close"] if c is not None]
+            px = m.get("regularMarketPrice") or closes[-1]
+            # 最後一根日線通常就是今天（＝最新價），前一天收盤是倒數第二根
+            if closes and abs(closes[-1] - px) < 1e-9:
+                prev = closes[-2] if len(closes) >= 2 else None
+            else:
+                prev = closes[-1] if closes else m.get("chartPreviousClose")
+            t = m.get("regularMarketTime")
+            out.append({"sym": sym, "name": name, "price": px, "prev": prev,
+                        "chg": (px / prev - 1) if prev else None,
+                        "hi52": m.get("fiftyTwoWeekHigh"), "lo52": m.get("fiftyTwoWeekLow"),
+                        "time": datetime.fromtimestamp(t + m.get("gmtoffset", 0), tz=timezone.utc).strftime("%Y-%m-%d %H:%M") if t else None})
+        except Exception as e:
+            print("quote fail", sym, e, file=sys.stderr)
+    if not out:
+        raise ValueError("所有行情都抓不到")
+    return out
+
+
+FRED = [("FEDFUNDS", "美國聯邦基金利率 %", "level"), ("CPIAUCSL", "美國 CPI 年增率 %", "yoy"),
+        ("CPILFESL", "美國核心 CPI 年增率 %", "yoy"), ("UNRATE", "美國失業率 %", "level"),
+        ("DGS10", "美國 10 年公債殖利率 %", "level"), ("T10Y2Y", "美債 10 年 − 2 年利差 %", "level")]
+
+
+def build_fred():
+    out = []
+    for sid, name, kind in FRED:
+        try:
+            raw = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}").decode()
+            rows = [(r[0], float(r[1])) for r in csv.reader(io.StringIO(raw)) if len(r) == 2 and r[1] not in ("", ".") and r[0][:1].isdigit()]
+            if kind == "yoy":
+                ys = [(rows[i][0], (rows[i][1] / rows[i - 12][1] - 1) * 100) for i in range(12, len(rows))]
+            else:
+                ys = rows
+            last, prev = ys[-1], ys[-2]
+            if kind == "level" and len(ys) > 40 and sid in ("DGS10", "T10Y2Y"):  # 日資料：和約一個月前比
+                prev = ys[-22]
+            out.append({"id": sid, "name": name, "date": last[0], "value": round(last[1], 2),
+                        "prevDate": prev[0], "prev": round(prev[1], 2)})
+        except Exception as e:
+            print("fred fail", sid, e, file=sys.stderr)
+    return out
+
+
+TOPICS = [("台股", "台股 大盤"), ("聯準會與利率", "聯準會 OR Fed 利率"), ("通膨", "通膨 OR CPI"),
+          ("台灣央行", "台灣 央行 利率 OR 新台幣"), ("美股與科技", "美股 OR 輝達 OR 台積電 ADR"), ("景氣", "景氣 OR 經濟成長 OR GDP")]
+
+
+def build_news():
+    out, seen = [], set()
+    for topic, q in TOPICS:
+        url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+            {"q": f"{q} when:3d", "hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"})
+        try:
+            root = ET.fromstring(get(url))
+        except Exception as e:
+            print("news fail", topic, e, file=sys.stderr); continue
+        items = []
+        for it in root.iter("item"):
+            title = (it.findtext("title") or "").strip()
+            src = (it.findtext("source") or "").strip()
+            if src and title.endswith(" - " + src):
+                title = title[: -len(src) - 3]
+            key = title[:40]
+            if not title or key in seen:
+                continue
+            try:
+                ts = parsedate_to_datetime(it.findtext("pubDate")).astimezone(timezone.utc).isoformat()
+            except Exception:
+                ts = None
+            items.append({"title": title, "source": src, "link": it.findtext("link"), "time": ts})
+            seen.add(key)
+        items.sort(key=lambda x: x["time"] or "", reverse=True)
+        out.append({"topic": topic, "items": items[:8]})
+    if not any(t["items"] for t in out):
+        raise ValueError("新聞全部抓不到")
+    return out
+
+
+def write(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def main(site):
+    from pathlib import Path
+    site = Path(site)
+    now = datetime.now(TPE).strftime("%Y-%m-%d %H:%M")
+    ok = 0
+    jobs = [("data.json", build_prices), ("news.json", lambda: {"topics": build_news()})]
+    for fn, f in jobs:
+        try:
+            obj = f(); obj["generatedAt"] = now; write(site / fn, obj); ok += 1; print("ok", fn)
+        except Exception as e:
+            print("FAIL", fn, e, file=sys.stderr)
+    try:
+        q = build_quotes()
+        write(site / "macro.json", {"generatedAt": now, "quotes": q, "fred": build_fred()}); ok += 1; print("ok macro.json")
+    except Exception as e:
+        print("FAIL macro.json", e, file=sys.stderr)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "."))

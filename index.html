@@ -82,11 +82,26 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 .foot{font-size:13px;color:var(--mut)}.yb{display:inline-block;background:var(--soft);border-radius:6px;padding:0 7px;margin:2px 3px 2px 0;font-size:12.5px;color:var(--ink)}.foot li{margin:3px 0}
 @media(min-width:641px){#cSw{display:none}}
 @media(max-width:640px){#rTbl,#dMx{font-size:13px}#rTbl th,#rTbl td,#dMx th,#dMx td{padding:8px 4px}}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media(max-width:640px){.tab{flex:0 0 auto;padding:12px 11px}}
+details.les{padding:0}details.les>summary{list-style:none;cursor:pointer;padding:16px 18px;font:700 17px "Noto Sans TC",sans-serif;display:flex;gap:8px;align-items:center}
+details.les>summary::-webkit-details-marker{display:none}details.les>summary::after{content:"＋";margin-left:auto;color:var(--mut);font-weight:400}details.les[open]>summary::after{content:"－"}
+details.les>:not(summary){margin-left:18px;margin-right:18px}details.les>:last-child{margin-bottom:18px}
+details.les p{margin:0 0 10px}.les .say{font-weight:600}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 18px}
+details.qa{border-top:1px solid var(--line);padding:10px 0}details.qa summary{cursor:pointer;font-weight:600}details.qa p{margin:8px 0 0}
+.quiz{margin-top:14px}.qz{border-top:1px dashed var(--line);padding:12px 0 4px}.qz p{font-weight:600;margin:0 0 8px}
+.qz button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 12px;margin:0 0 6px;font:15px "Noto Sans TC",sans-serif;cursor:pointer}
+.qz button.ok{border-color:var(--grn);background:light-dark(#e7f6ee,#12301f)}.qz button.no{border-color:var(--red);background:light-dark(#fdecea,#3a1716)}
+.qz .ex{font-size:14px;color:var(--mut);margin:4px 0 0}
+#eChk label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}#eChk input{width:18px;height:18px;margin-top:3px;accent-color:var(--pri)}
+@media(max-width:640px){details.les>:not(summary){margin-left:14px;margin-right:14px}.box{margin:12px 14px}details.les>summary{padding:14px}}
+@media(max-width:640px){#eDay,#mkQ,#mkF,#eDdT,#eEtf{font-size:13px}#eDay th,#eDay td,#mkQ th,#mkQ td,#mkF th,#mkF td,#eDdT th,#eDdT td,#eEtf th,#eEtf td{padding:7px 4px}#mkQ td:first-child,#mkF td,#eEtf td,#eDdT td{white-space:normal}}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
 <p class="sub">選期間 → 填金額 → 勾策略 → 看比較表。<span id="upd"></span></p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">歷史回測</button><button class="tab" role="tab" id="t4" aria-selected="false">未來模擬</button><button class="tab" role="tab" id="t5" aria-selected="false">試算</button><button class="tab" role="tab" id="t2" aria-selected="false">本月操作</button><button class="tab" role="tab" id="t3" aria-selected="false">說明</button></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">歷史回測</button><button class="tab" role="tab" id="t4" aria-selected="false">未來模擬</button><button class="tab" role="tab" id="t5" aria-selected="false">試算</button><button class="tab" role="tab" id="t2" aria-selected="false">本月操作</button><button class="tab" role="tab" id="t7" aria-selected="false">市場</button><button class="tab" role="tab" id="t6" aria-selected="false">教學</button><button class="tab" role="tab" id="t3" aria-selected="false">說明</button></div>
 
 <section id="p1">
 <div class="card"><h2><span class="num">1</span>資料與期間</h2>
@@ -220,6 +235,109 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 <ul class="how"><li>期貨資金成本：正二用 1 倍的錢拿 2 倍的部位，等於借了 1 倍，借款利息藏在期貨價格裡（約等於短期利率）。</li><li>波動耗損：每天重設槓桿造成的長期拖累，約等於（曝險倍數²÷2）×波動²；0050 也有 1 倍的份（0.5×波動²）。</li><li>這是「平均而言」的估算，假設比例一直維持不變；實際會因再平衡時機、追蹤誤差和期貨價差而不同。</li></ul>
 </div>
 </section>
+<section id="p7" hidden>
+<div class="card"><h2>最新行情</h2><p class="hint" id="mkT" style="margin:0 0 8px"></p>
+<div class="tw"><table id="mkQ"></table></div>
+<div class="say" id="mkMe" style="margin-top:12px"></div></div>
+<div class="card"><h2>美國總經數據</h2><div class="tw"><table id="mkF"></table></div>
+<p class="hint">美國的利率、通膨和就業會影響全球資金流向和台股評價。月資料通常落後一個月公布。</p></div>
+<div class="card"><h2>總經新聞</h2><div class="chips" id="mkNt"></div><div id="mkN"></div>
+<p class="hint">只顯示標題和連結，點標題到原網站看全文。新聞多半在講短期的漲跌原因，長期投資照規則做就好，不用每則都反應。</p></div>
+<div class="card"><ul class="foot" style="margin:0;padding-left:18px"><li>資料每天由 GitHub Actions 自動抓取：行情與月資料來自 Yahoo Finance，美國總經數據來自 FRED（聖路易聯準銀行），新聞標題來自 Google 新聞 RSS。僅供個人學習使用。</li><li id="mkSt"></li></ul></div>
+</section>
+<section id="p6" hidden>
+<div class="card"><h2>正二教學</h2>
+<p class="hint" style="margin:0 0 10px">從零開始，8 課。每課先講概念，再給一個可以自己玩的小工具，最後 2～3 題小測驗（按選項馬上看答案，不記分）。</p>
+<div class="chips" id="eNav"></div></div>
+
+<details class="card les" id="L1" open><summary><span class="num">1</span>期貨是什麼？</summary>
+<p><b>期貨（futures）</b>就是「先約好價格，未來某一天再買賣」的合約。台指期的標的是<b>台灣加權指數</b>，到期時不交股票，只用現金結算差額。</p>
+<p><b>一口有多大</b>：期交所規定每一點值多少錢。大台 1 點 200 元、小台 1 點 50 元、微台 1 點 10 元。指數 20,000 點時，1 口小台就代表 20,000 × 50 ＝ <b>100 萬</b>的部位。</p>
+<p><b>保證金（margin）</b>：買 1 口小台不用拿出 100 萬，只要先放一部分錢當押金（金額由期交所規定，會調整）。少量的錢控制大部位，這就是<b>槓桿</b>。剩下沒用到的錢可以放著賺利息。</p>
+<p><b>每日結算</b>：每天收盤後，按結算價把當天賺賠直接加減到帳戶。賠太多、帳戶低於「維持保證金」就要補錢（追繳），不補會被強制賣掉（俗稱斷頭）。</p>
+<p><b>到期與換月</b>：台指期每月第三個星期三結算。到期時期貨用現貨指數結算，所以期貨和現貨的價差最後一定歸零。想繼續持有，就要在到期前賣掉這個月、買下個月，叫做<b>換月（轉倉）</b>。</p>
+<p><b>期貨價格怎麼來</b>：期貨 ≈ 現貨 ＋ 到期前的利息 − 到期前會發的股息。</p>
+<ul class="foot"><li>為什麼加利息：買期貨不用付全額，省下的錢可以生利息，所以期貨價格要把這筆利息加回來才公平。</li><li>為什麼扣股息：持有期貨領不到股息，所以期貨價格會先扣掉。</li><li>期貨高於現貨叫<b>正價差</b>，低於現貨叫<b>逆價差</b>。台股股息多，除息旺季（7～8 月）常見逆價差。</li></ul>
+<div class="box"><b>小工具：期貨合理價</b>
+<div class="grid g4"><div><label class="f" for="eS">現貨指數</label><input id="eS" type="number" inputmode="decimal" value="20000"></div><div><label class="f" for="eRt">年利率 %</label><input id="eRt" type="number" inputmode="decimal" step="0.1" value="1.7"></div><div><label class="f" for="eD">離到期幾天</label><input id="eD" type="number" inputmode="numeric" value="30"></div><div><label class="f" for="eDv">到期前股息（點）</label><input id="eDv" type="number" inputmode="decimal" value="300"></div></div>
+<div id="eFv" class="say" style="margin-top:10px"></div></div>
+<div class="box"><b>小工具：每日結算</b>
+<p class="hint" style="margin:2px 0 8px">帳戶 100 萬，買 2 口小台（指數 20,000 點，部位 200 萬，等於 2 倍槓桿）。按按鈕讓大盤漲跌，看帳戶怎麼變。打勾「每天調回 2 倍」就是正二的做法。</p>
+<div class="chips"><button class="chip" data-m="0.01">大盤 +1%</button><button class="chip" data-m="-0.01">大盤 −1%</button><button class="chip" data-m="0.05">+5%</button><button class="chip" data-m="-0.05">−5%</button><button class="chip" data-m="0">重來</button></div>
+<label style="font-size:14px;display:flex;gap:6px;align-items:center;margin:0 0 8px"><input type="checkbox" id="eRb" checked>每天收盤後調回 2 倍（正二）</label>
+<div class="tw"><table id="eDay"></table></div><p class="hint" id="eDayS" style="margin:6px 0 0"></p></div>
+<div class="quiz" data-q='[["指數 20,000 點時，1 口小台代表多少部位？",["20 萬","100 萬","400 萬"],1,"小台 1 點 50 元：20,000 × 50 ＝ 100 萬。大台 1 點 200 元才是 400 萬。"],["期貨到期那天，期貨價格和現貨指數會怎樣？",["期貨一定比較高","兩者相等，價差歸零","看當天心情"],1,"到期用現貨指數結算，所以價差一定收斂到 0。"],["台指期在 7～8 月常出現逆價差，主要原因是？",["大家都看壞","期貨價格先扣掉了到期前要發的股息","期交所規定"],1,"除息旺季到期前要發的股息多，期貨價格先扣掉，所以低於現貨。"]]'></div>
+</details>
+
+<details class="card les" id="L2"><summary><span class="num">2</span>正二是什麼？</summary>
+<p><b>正二</b>是一種槓桿型 ETF，目標是<b>每一天</b>的報酬等於標的指數的 2 倍。大盤今天漲 1%，正二目標漲 2%；跌 1% 就跌 2%。</p>
+<p><b>裡面裝什麼</b>：假設你投入 100 元，基金把大部分錢放在現金、定存或附買回這類安全資產，再拿一部分當保證金買期貨，讓期貨部位約等於 200 元。每天收盤後，依當天漲跌加減期貨口數，讓部位重新回到淨值的 2 倍。上一課的「每日結算」工具打勾後，就是這個過程。</p>
+<ul class="foot"><li><b>賺的錢在哪裡</b>：期貨每天結算的賺賠、現金的利息，都會反映在<b>淨值</b>上。以 00631L 為例，它沒有配息，想拿現金就是賣掉一部分。</li><li><b>市價為什麼貼著淨值</b>：市價比淨值高時，券商可以向投信用淨值「申購」新單位，再拿到市場賣；市價比淨值低時就反過來，在市場買進後向投信「買回」。加上造市商在淨值附近掛買賣單，價差很快被拉回。市價和淨值的小差距叫<b>溢價／折價</b>。</li><li><b>追蹤的指數不同</b>：00631L 追蹤台灣50 的 2 倍，另外三檔追蹤加權指數的 2 倍。00631L 的持股主要是台指期貨，另外也有台積電等股票。兩個指數走勢差很多的年份（例如 2024 年台積電大漲），表現就會不一樣。</li></ul>
+<div class="tw"><table id="eEtf"></table></div>
+<p class="hint">總費用率是 2025 年實際內扣，在「試算」分頁可以修改。</p>
+<div class="quiz" data-q='[["正二的「2 倍」是指什麼？",["持有 10 年後報酬是大盤的 2 倍","每一天的報酬是大盤的 2 倍","股價是大盤的 2 倍"],1,"只有「每天」是 2 倍。長期因為每天重設，不會剛好 2 倍（下一課）。"],["持有 00631L 賺的錢怎麼拿到？",["每年配息","淨值上升、股價跟著漲，要現金就賣掉一部分","到期時一次發放"],1,"00631L 不配息，報酬留在淨值裡。"],["正二市價比淨值貴很多時，通常會發生什麼？",["會一直貴下去","券商申購新單位拿到市場賣，把價差拉回","停止交易"],1,"申購、買回的套利和造市商的掛單，會讓市價貼著淨值。"]]'></div>
+</details>
+
+<details class="card les" id="L3"><summary><span class="num">3</span>為什麼長期不是 2 倍？</summary>
+<p>正二每天都重新調回 2 倍，所以<b>今天的漲跌會改變明天的本金</b>。結果是：來回震盪會吃虧，一路同方向反而會超過 2 倍。</p>
+<div class="box"><b>小工具：自己排漲跌</b>
+<div class="chips" id="ePre"><button class="chip" data-v="10,-10,10,-10,10,-10,10,-10,10,-10">盤整大震盪</button><button class="chip" data-v="3,-3,3,-3,3,-3,3,-3,3,-3,3,-3,3,-3,3,-3,3,-3,3,-3">盤整小震盪</button><button class="chip" data-v="2,2,2,2,2,2,2,2,2,2">一路漲</button><button class="chip" data-v="-2,-2,-2,-2,-2,-2,-2,-2,-2,-2">一路跌</button><button class="chip" data-v="-5,-5,-5,-5,-5,5,5,5,5,5">先跌後漲</button></div>
+<label class="f" for="eSeq">每天大盤漲跌 %（用逗號分開）</label><input id="eSeq" type="text" style="width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" value="10,-10,10,-10,10,-10,10,-10,10,-10">
+<div class="say" id="ePath" style="margin-top:10px"></div>
+<div class="legend"><span><i class="dot" style="background:var(--c0)"></i>大盤</span><span><i class="dot" style="background:var(--c2)"></i>大盤累積漲跌 × 2</span><span><i class="dot" style="background:var(--c1)"></i>正二</span></div>
+<div class="chart" style="height:220px"><svg id="ePSv"></svg><div class="tip" id="ePTip"></div></div></div>
+<p>這種耗損叫<b>波動耗損（volatility decay）</b>，大約跟「波動的平方」成正比：波動大一倍，耗損變四倍。所以長期來說，正二最怕的不是下跌，而是<b>大幅來回震盪、遲遲不漲</b>。</p>
+<div class="quiz" data-q='[["大盤連兩天 +10%、−10%（累積 −1%），正二累積大約多少？",["−2%","−4%","0%"],1,"100 → 120 → 96，正二跌 4%，比「−1% × 2」多跌一倍。"],["大盤連兩天各 +10%（累積 +21%），正二累積是？",["剛好 +42%","+44%，超過 2 倍","+40%"],1,"100 → 120 → 144。一路同方向時，每天重設反而讓正二超過 2 倍。"],["哪種行情對正二最不利？",["穩定上漲","大幅震盪、最後沒怎麼漲","穩定下跌後馬上 V 型反彈"],1,"盤整震盪時耗損最大，大盤原地踏步，正二卻會越磨越少。"]]'></div>
+</details>
+
+<details class="card les" id="L4"><summary><span class="num">4</span>錢從哪裡來、被誰扣走？</summary>
+<p>把正二一年的帳攤開來，大約是：</p>
+<p class="say">正二 ≈ 2 × 大盤含息報酬 − 借錢利率 − 內扣費用 − 波動耗損</p>
+<ul class="foot"><li><b>2 × 大盤含息報酬</b>：期貨價格已經扣掉股息，但到期時會收斂回現貨，所以持有期貨會把股息「補」回來（逆價差補血），等於拿到含息報酬。</li><li><b>借錢利率</b>：用 1 倍的錢拿 2 倍部位，等於借了 1 倍，利息藏在期貨價格裡。</li><li><b>內扣費用</b>：經理費、保管費等，四檔正二一年大約 0.5～1.2%。</li><li><b>波動耗損</b>：第 3 課的每日重設效果。</li></ul>
+<p>用 1997 年以來的資料估算（借錢利率假設 1.7%、費用用 00631L）：理想 2 倍每年 +16.4%，扣掉波動耗損 6.6%、借錢 1.7%、費用 1.2% 後，正二每年約 +5.9%，同期 0050 約 +7.9%。<b>被吃掉的錢大約七成來自波動。</b></p>
+<button class="chip" data-go="5">到「試算」自己改利率和波動 →</button>
+<div class="quiz" data-q='[["為什麼正二要扣「借錢利率」？",["因為基金有貸款","用 1 倍的錢做 2 倍部位，等於借了 1 倍，利息藏在期貨價格裡","政府規定"],1,"期貨不用付全額，省下的錢能生利息，所以期貨價格包含了利息；持有期貨就等於付這筆利息。"],["依 1997 年以來的估算，正二被吃掉最多的是？",["內扣費用","借錢利率","波動耗損"],2,"波動耗損每年約 6.6%，比利率和費用加起來還多。"]]'></div>
+</details>
+
+<details class="card les" id="L5"><summary><span class="num">5</span>風險有多大？</summary>
+<p>下面是帳戶從最高點往下跌了多少（月底價格，實際月中會更深）。切到「1997 起模擬」可以看到 2000 和 2008 年崩盤時，模型推算的正二。</p>
+<div class="chips" id="eDdS"><button class="chip" data-v="real" aria-pressed="true">真實 2015 起</button><button class="chip" data-v="synth">1997 起模擬</button></div>
+<div class="legend"><span><i class="dot" style="background:var(--c0)"></i>0050</span><span><i class="dot" style="background:var(--c2)"></i>正二 100%</span><span><i class="dot" style="background:var(--c1)"></i>正二 70%＋現金 30%</span></div>
+<div class="chart" style="height:230px"><svg id="eDdSv"></svg><div class="tip" id="eDdTip"></div></div>
+<div class="tw"><table id="eDdT"></table></div>
+<ul class="foot"><li><b>大盤跌 30%，正二大約跌 50% 以上</b>：只看 2 倍會以為是 60%，但每天重設讓跌勢中的部位越來越小，所以約 1 − 0.7² ＝ 51%；震盪越大跌越多。</li><li><b>會不會一天歸零</b>：台股單日漲跌幅限制 10%，所以正二一天最多大約跌 20%，不會一天歸零。但連續好幾年的空頭，可能跌掉 80～90% 以上。</li><li><b>下市</b>：ETF 規模太小或淨值跌太多，可能被清算下市。清算是按當時淨值把錢還給投資人，不是歸零，但虧損已經實現，之後也沒有機會漲回來。</li></ul>
+<div class="quiz" data-q='[["大盤（一路）跌 30%，正二大約跌多少？",["30%","約 50% 以上","剛好 60%"],1,"每天重設讓部位越跌越小，大約 1 − 0.7² ≈ 51%，震盪越大跌越多。"],["正二會不會一天就歸零？",["會","不會，台股單日漲跌限制 10%，正二一天最多約跌 20%","看券商"],1,"單日不會歸零，但長期空頭可能跌掉八九成。"]]'></div>
+</details>
+
+<details class="card les" id="L6"><summary><span class="num">6</span>正二加現金怎麼配？</summary>
+<p>關鍵公式：<b>曝險倍數 ≈ 正二比例 × 2</b>。正二 50% 加現金 50%，就跟全部買 0050 一樣是 1 倍。</p>
+<div class="box"><label class="f" for="eW">正二比例：<b id="eWv">70%</b></label><input id="eW" type="range" min="0" max="100" step="5" value="70" style="width:100%;accent-color:var(--pri)">
+<div class="kv" id="eWk"></div><p class="hint">大盤漲跌對帳戶的影響是粗估（一路漲或一路跌、不含耗損與再平衡）。</p></div>
+<ul class="foot"><li><b>50/50 沒有好處</b>：曝險跟 0050 一樣，卻多了費用和波動耗損，長期大約打平或小輸。</li><li><b>70/30 的取捨</b>：曝險 1.4 倍。蒙地卡羅模擬 20 年，約 69% 的機率贏 0050，一般情況多 1～2%／年，但一般會遇到約 −61% 的回落（0050 約 −46%）。</li><li><b>再平衡</b>：比例跑出目標 ±10 個百分點才調，正二大跌時用現金加碼、大漲時賣一點存現金。現金放定存。</li></ul>
+<button class="chip" data-go="1">到「歷史回測」試不同比例 →</button>
+<div class="quiz" data-q='[["正二 60%＋現金 40%，曝險大約幾倍？",["0.6 倍","1.2 倍","2 倍"],1,"60% × 2 ＝ 1.2 倍。"],["為什麼正二 50%＋現金 50% 長期大多略輸 0050？",["因為現金會虧錢","曝險一樣是 1 倍，但多了正二的費用和波動耗損","因為 0050 有特殊優惠"],1,"同樣的曝險，正二那半要多付費用、承受耗損，所以頂多打平。"]]'></div>
+</details>
+
+<details class="card les" id="L7"><summary><span class="num">7</span>常見迷思 Q&amp;A</summary>
+<details class="qa"><summary>跌深就加碼，一定會賺嗎？</summary><p>不一定。前提是大盤會漲回來；而且如果要很多年才慢慢漲回來，正二會被耗損吃掉大部分好處。可以用「試算 → 大跌之後買進」看不同恢復年數的結果。</p></details>
+<details class="qa"><summary>正二可以放一輩子嗎？</summary><p>可以，但要接受途中可能跌 60～90%，而且要有規則：留現金、再平衡、不借錢。全部押正二、沒有現金的人，遇到 2000 或 2008 那種空頭很難撐住。</p></details>
+<details class="qa"><summary>正二適合短線嗎？</summary><p>短期內它最接近大盤的 2 倍，所以有人拿來短線操作。但短線要判斷進出場時機，加上交易成本，多數人長期反而做不好。這個網站是以長期持有為前提。</p></details>
+<details class="qa"><summary>融資或質押買正二可以嗎？</summary><p>那是在 2 倍槓桿上再加槓桿。正二跌 50% 時，借來的錢不會變少，很容易被追繳、斷頭，賣在最低點。不建議。</p></details>
+<details class="qa"><summary>網格交易（刷網）有用嗎？</summary><p>網格只在上下震盪時賺錢。一路上漲時股票會越賣越少、輸給持有；一路下跌時會越買越多。用 3～5% 的小資金練習可以，不要當主力。</p></details>
+<details class="qa"><summary>12223 金字塔加碼法怎麼樣？</summary><p>精神跟再平衡一樣：跌越多、加碼越多。要先定義清楚「跌 10%」是指大盤還是正二股價。如果用正二股價，大盤跌 25～30% 時正二就跌 50%，子彈會很快用完。這個方法目前還沒在網站上回測。</p></details>
+<details class="qa"><summary>哪一檔正二最好？</summary><p>長期來說費用越低越有利（00685L 約 0.48%，00631L 約 1.16%，2025 年）。但 00631L 追蹤台灣50、其他三檔追蹤加權指數，報酬也會不同；規模和成交量也要考慮。</p></details>
+</details>
+
+<details class="card les" id="L8"><summary><span class="num">8</span>開始之前的檢查清單</summary>
+<div class="box"><b>算算看：你撐得住嗎？</b>
+<div class="grid g2"><div><label class="f" for="eTot">打算投入的總金額（元）</label><input id="eTot" type="number" inputmode="numeric" step="10000" value="1000000"></div><div><label class="f" for="eW8">正二比例 %</label><input id="eW8" type="number" inputmode="numeric" min="0" max="100" step="5" value="70"></div></div>
+<div class="tw" style="margin-top:10px"><table id="eLoss"></table></div><p class="hint">粗估：正二跌幅用 1 −（1 − 大盤跌幅）²，實際遇到震盪通常更慘；現金不變。</p></div>
+<div class="box"><b>開始前，這些都打勾了嗎？</b>（會記在這支手機上）
+<div id="eChk"></div></div>
+<button class="chip" data-go="2">到「本月操作」開始算 →</button>
+</details>
+</section>
+
 <section id="p2" hidden>
 <div class="card"><h2><span class="num">1</span>你現在有多少</h2>
 <div class="grid g2"><div><label class="f" for="qA">正二目前市值（元）</label><input id="qA" type="number" inputmode="numeric" min="0" step="1000" value="420000"></div>
@@ -265,14 +383,15 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 </section>
 </div>
 <script>{
-const P50=[10.9677,10.6517,11.0579,11.6718,11.1211,11.401,11.8162,12.5287,12.684,12.9673,13.2689,13.1044,13.1227,13.3968,13.6868,13.7897,13.9488,14.3136,15.0433,15.352,15.6539,15.2199,16.0785,15.5218,15.503,16.3867,15.9415,16.0577,15.4866,15.6318,15.7673,16.6991,16.9723,16.9626,15.1375,14.9813,14.7373,14.9627,15.6268,15.9287,16.6633,15.7878,16.2809,16.8055,16.6127,17.1708,18.2872,18.5713,19.6775,18.8499,18.5775,15.958,17.9174,17.6973,18.8394,21.9104,21.4882,21.7415,21.7415,23.9156,25.8048,27.6505,28.7721,29.0632,30.325,29.5701,29.9691,29.4187,30.3485,29.6349,29.3646,29.8403,31.4621,31.2793,30.6053,30.5169,28.4508,28.6828,25.5891,26.4881,26.45,23.2675,22.2778,26.1688,24.7856,27.2064,27.3214,27.9653,26.9994,29.0117,29.6902,30.0538,29.3304,28.6187,28.2687,30.6488,31.6054,32.0798,34.2169,37.6791,37.7866,39.6371,44.5201,43.4036,43.5236,44.1476,46.0316,44.9396,46.9796,48.9793,46.8381,42.0327,41.0229,43.7359,47.0669,50.5251,51.4562,56.6508,63.4626,61.1103,64.2957,72.1609,80.6592,71.9124,89.9526,104.7625,107.148,102.85,106.25,112.05,104.95,96.9,91.65],PL=[0.81682,0.79409,0.83545,0.92,0.83818,0.875,0.92182,1.04091,1.06545,1.11727,1.15773,1.13182,1.13682,1.18409,1.25182,1.27227,1.28955,1.35182,1.47773,1.54091,1.59818,1.53955,1.68091,1.59136,1.58955,1.75818,1.66182,1.69091,1.59636,1.64273,1.67,1.82636,1.85727,1.85,1.45,1.47955,1.42455,1.49545,1.62727,1.69682,1.83545,1.65864,1.76136,1.85909,1.81636,1.91727,2.14,2.19909,2.43409,2.22136,2.14818,1.54273,2.03136,2.03045,2.30909,2.90682,2.87273,2.87727,2.88636,3.51364,4.09091,4.41364,4.87273,5.19773,5.92955,5.54545,6.04773,5.78636,6.05,5.71818,5.725,5.98636,6.63636,6.26591,6.20227,6.225,5.47727,5.54318,4.47045,4.73636,4.80227,3.78182,3.49773,4.64091,4.21818,4.96818,5.08409,5.34091,5.12955,5.82955,6.14773,6.35682,6.01591,5.80909,5.53636,6.52273,6.87273,6.90909,7.73409,8.84773,8.925,9.64091,11.4,10.63409,10.45,10.40682,10.86591,10.32955,10.925,11.40455,10.83864,8.68182,7.74091,8.725,9.70455,11.14545,11.78864,13.49091,16.14091,15.3,16.49545,20.225,24.44773,19.26,28.61,36.94,38.42,33.7,35.82,38.99,34.16,27.73,24.7],TW=[10066,9827,8709,7313,7797,8187,8085,9203,9091,8304,7903,7549,7654,6550,6834,7166,7177,6418,5998,6319,6882,7371,7317,8467,7327,8158,7599,7855,7721,8449,9745,9436,9855,8824,8940,8265,8115,7617,6432,5544,5257,4744,5936,5675,5798,5382,5049,4883,4353,4509,3637,3903,4441,5551,5872,5696,6167,6066,5676,5154,4940,4765,4192,4579,4647,4452,5015,4432,4321,4148,4556,4872,5318,5651,5611,6045,5772,5891,6375,6751,6522,6118,5978,5839,5421,5766,5846,5706,5845,6140,5994,6208,6006,5818,6012,6242,6312,6033,6119,5764,6203,6548,6532,6562,6614,7172,6847,6704,6455,6612,6883,7021,7568,7824,7700,7902,7884,7875,8145,8883,9287,8982,9412,9711,8586,8506,7521,8413,8573,8920,8619,7524,7024,7046,5719,4871,4460,4591,4248,4557,5211,5993,6890,6432,7078,6826,7509,7340,7582,8188,7640,7436,7920,8004,7374,7329,7761,7616,8238,8287,8372,8972,9145,8600,8683,9008,8989,8653,8644,7741,7225,7588,6904,7072,7517,8121,7933,7502,7302,7296,7270,7397,7715,7166,7580,7700,7850,7898,7919,8094,8255,8062,8108,8022,8174,8450,8407,8612,8463,8640,8849,8791,9076,9393,9316,9436,8967,8975,9187,9307,9362,9622,9586,9820,9701,9323,8665,8175,8181,8554,8321,8338,8081,8411,8745,8378,8536,8667,8984,9069,9167,9290,9241,9254,9448,9750,9812,9872,10041,10395,10427,10586,10330,10794,10560,10643,11104,10815,10906,10658,10875,10837,11058,11064,11006,9802,9888,9727,9932,10389,10641,10968,10498,10731,10824,10618,10830,11359,11490,11997,11495,11292,9708,10992,10942,11621,12665,12591,12516,12546,13723,14733,15138,15954,16431,17567,17068,17755,17247,17490,16935,16987,17428,18219,17674,17652,17693,16592,16808,14826,15000,15095,13425,12950,14880,14138,15265,15504,15868,15579,16579,16916,17145,16635,16354,16001,17434,17931,17890,18967,20294,20397,21174,23032,22199,22268,22225,22820,22263,23035,23525,23053,20696,20235,21347,22256,23543,24233,25821,28233,27626,28964,32064,35414,31723,38927,44733,46126,43120,46128,47940,45212,41120,38886];
+let P50=[10.9677,10.6517,11.0579,11.6718,11.1211,11.401,11.8162,12.5287,12.684,12.9673,13.2689,13.1044,13.1227,13.3968,13.6868,13.7897,13.9488,14.3136,15.0433,15.352,15.6539,15.2199,16.0785,15.5218,15.503,16.3867,15.9415,16.0577,15.4866,15.6318,15.7673,16.6991,16.9723,16.9626,15.1375,14.9813,14.7373,14.9627,15.6268,15.9287,16.6633,15.7878,16.2809,16.8055,16.6127,17.1708,18.2872,18.5713,19.6775,18.8499,18.5775,15.958,17.9174,17.6973,18.8394,21.9104,21.4882,21.7415,21.7415,23.9156,25.8048,27.6505,28.7721,29.0632,30.325,29.5701,29.9691,29.4187,30.3485,29.6349,29.3646,29.8403,31.4621,31.2793,30.6053,30.5169,28.4508,28.6828,25.5891,26.4881,26.45,23.2675,22.2778,26.1688,24.7856,27.2064,27.3214,27.9653,26.9994,29.0117,29.6902,30.0538,29.3304,28.6187,28.2687,30.6488,31.6054,32.0798,34.2169,37.6791,37.7866,39.6371,44.5201,43.4036,43.5236,44.1476,46.0316,44.9396,46.9796,48.9793,46.8381,42.0327,41.0229,43.7359,47.0669,50.5251,51.4562,56.6508,63.4626,61.1103,64.2957,72.1609,80.6592,71.9124,89.9526,104.7625,107.148,102.85,106.25,112.05,104.95,96.9,91.65],PL=[0.81682,0.79409,0.83545,0.92,0.83818,0.875,0.92182,1.04091,1.06545,1.11727,1.15773,1.13182,1.13682,1.18409,1.25182,1.27227,1.28955,1.35182,1.47773,1.54091,1.59818,1.53955,1.68091,1.59136,1.58955,1.75818,1.66182,1.69091,1.59636,1.64273,1.67,1.82636,1.85727,1.85,1.45,1.47955,1.42455,1.49545,1.62727,1.69682,1.83545,1.65864,1.76136,1.85909,1.81636,1.91727,2.14,2.19909,2.43409,2.22136,2.14818,1.54273,2.03136,2.03045,2.30909,2.90682,2.87273,2.87727,2.88636,3.51364,4.09091,4.41364,4.87273,5.19773,5.92955,5.54545,6.04773,5.78636,6.05,5.71818,5.725,5.98636,6.63636,6.26591,6.20227,6.225,5.47727,5.54318,4.47045,4.73636,4.80227,3.78182,3.49773,4.64091,4.21818,4.96818,5.08409,5.34091,5.12955,5.82955,6.14773,6.35682,6.01591,5.80909,5.53636,6.52273,6.87273,6.90909,7.73409,8.84773,8.925,9.64091,11.4,10.63409,10.45,10.40682,10.86591,10.32955,10.925,11.40455,10.83864,8.68182,7.74091,8.725,9.70455,11.14545,11.78864,13.49091,16.14091,15.3,16.49545,20.225,24.44773,19.26,28.61,36.94,38.42,33.7,35.82,38.99,34.16,27.73,24.7],TW=[10066,9827,8709,7313,7797,8187,8085,9203,9091,8304,7903,7549,7654,6550,6834,7166,7177,6418,5998,6319,6882,7371,7317,8467,7327,8158,7599,7855,7721,8449,9745,9436,9855,8824,8940,8265,8115,7617,6432,5544,5257,4744,5936,5675,5798,5382,5049,4883,4353,4509,3637,3903,4441,5551,5872,5696,6167,6066,5676,5154,4940,4765,4192,4579,4647,4452,5015,4432,4321,4148,4556,4872,5318,5651,5611,6045,5772,5891,6375,6751,6522,6118,5978,5839,5421,5766,5846,5706,5845,6140,5994,6208,6006,5818,6012,6242,6312,6033,6119,5764,6203,6548,6532,6562,6614,7172,6847,6704,6455,6612,6883,7021,7568,7824,7700,7902,7884,7875,8145,8883,9287,8982,9412,9711,8586,8506,7521,8413,8573,8920,8619,7524,7024,7046,5719,4871,4460,4591,4248,4557,5211,5993,6890,6432,7078,6826,7509,7340,7582,8188,7640,7436,7920,8004,7374,7329,7761,7616,8238,8287,8372,8972,9145,8600,8683,9008,8989,8653,8644,7741,7225,7588,6904,7072,7517,8121,7933,7502,7302,7296,7270,7397,7715,7166,7580,7700,7850,7898,7919,8094,8255,8062,8108,8022,8174,8450,8407,8612,8463,8640,8849,8791,9076,9393,9316,9436,8967,8975,9187,9307,9362,9622,9586,9820,9701,9323,8665,8175,8181,8554,8321,8338,8081,8411,8745,8378,8536,8667,8984,9069,9167,9290,9241,9254,9448,9750,9812,9872,10041,10395,10427,10586,10330,10794,10560,10643,11104,10815,10906,10658,10875,10837,11058,11064,11006,9802,9888,9727,9932,10389,10641,10968,10498,10731,10824,10618,10830,11359,11490,11997,11495,11292,9708,10992,10942,11621,12665,12591,12516,12546,13723,14733,15138,15954,16431,17567,17068,17755,17247,17490,16935,16987,17428,18219,17674,17652,17693,16592,16808,14826,15000,15095,13425,12950,14880,14138,15265,15504,15868,15579,16579,16916,17145,16635,16354,16001,17434,17931,17890,18967,20294,20397,21174,23032,22199,22268,22225,22820,22263,23035,23525,23053,20696,20235,21347,22256,23543,24233,25821,28233,27626,28964,32064,35414,31723,38927,44733,46126,43120,46128,47940,45212,41120,38886];
+let ASOF='2026-12-07';
 
 const BUY=0.001425*0.6, SELL=0.001425*0.6+0.001;
-function labels(y,m,n){const a=[];for(let i=0;i<n;i++){const k=m-1+i;a.push(`${y+Math.floor(k/12)}-${String(k%12+1).padStart(2,'0')}`)}a[n-1]='2026-12-07';return a}
+function labels(y,m,n){const a=[];for(let i=0;i<n;i++){const k=m-1+i;a.push(`${y+Math.floor(k/12)}-${String(k%12+1).padStart(2,'0')}`)}a[n-1]=ASOF;return a}
 function series(src,shift){
   if(src==='real'){const r1=[],r2=[];for(let i=1;i<P50.length;i++){r1.push(P50[i]/P50[i-1]-1);r2.push(PL[i]/PL[i-1]-1)}return{r1,r2,lab:labels(2015,12,P50.length)}}
   const K=-1.29747,C0=-0.00137736+shift/12,r1=[],r2=[];
-  for(let i=1;i<TW.length;i++){const last=i===TW.length-1;let r=TW[i]/TW[i-1]-1+0.03/12*(last?7/30:1);r1.push(r);r2.push(Math.exp(2*Math.log1p(r)+K*r*r+C0)-1)}
+  for(let i=1;i<TW.length;i++){const last=i===TW.length-1;let r=TW[i]/TW[i-1]-1+0.03/12*(last?Math.min(1,(+ASOF.slice(8,10)||30)/30):1);r1.push(r);r2.push(Math.exp(2*Math.log1p(r)+K*r*r+C0)-1)}
   return{r1,r2,lab:labels(1997,7,TW.length)}
 }
 // 一個組合：資產報酬 ra，目標資產比例 w（其餘現金），lump 單筆在第一個月投入
@@ -348,7 +467,8 @@ const store={get(k,d){try{const v=localStorage.getItem('z70b_'+k);return v===nul
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 
 // ---------- 分頁 ----------
-const TABS=['1','4','5','2','3'];TABS.forEach(k=>$('t'+k).onclick=()=>{TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});scrollTo(0,0);if(k==='1')draw();if(k==='4'){if(!MC)mcRun();else mcDraw()}if(k==='5')cost();if(k==='3')valid();if(k==='1')rollDraw()});
+const TABS=['1','4','5','2','7','6','3'];function goTab(k){TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});$('t'+k).scrollIntoView({block:'nearest',inline:'nearest'});scrollTo(0,0);if(k==='7')market();if(k==='6')learn();if(k==='4'){if(!MC)mcRun();else mcDraw()}if(k==='5')cost();if(k==='3')valid();if(k==='1'){draw();rollDraw()}}
+TABS.forEach(k=>$('t'+k).onclick=()=>goTab(k));
 
 // ---------- 本月怎麼做 ----------
 const qIds=['qA','qC','qM','qW','qB'];
@@ -478,7 +598,7 @@ $('sv').addEventListener('pointermove',hover);$('sv').addEventListener('pointerd
 $('sv').addEventListener('pointerleave',()=>{$('tip').style.display='none';const h=$('hl');if(h)h.setAttribute('visibility','hidden')});
 $('lgc').checked=store.get('lgc',SRC==='synth'?'1':'0')==='1';$('lgc').onchange=()=>{store.set('lgc',$('lgc').checked?'1':'0');draw()};
 let rz=0;addEventListener('resize',()=>{if(innerWidth!==rz){rz=innerWidth;draw()}});
-$('upd').textContent='資料至 '+S0()+'。';
+$('upd').textContent='資料至 '+ASOF+'。';
 // ---------- 紀錄 ----------
 function logs(){const L=RES.filter(R=>R.w<1);$('logc').hidden=!L.length;if(!L.length)return;
   if(!L.some(R=>R.k===LOGK))LOGK=L[0].k;
@@ -496,7 +616,7 @@ function lineChart(svgId,tipId,o){
   const sv=$(svgId),box=sv.parentElement,W=box.clientWidth,H=box.clientHeight;if(!W)return;
   const P={l:W<520?50:64,r:10,t:10,b:26},n=o.n,mut=css('--mut'),line=css('--line');
   let all=[];o.series.forEach(s=>all=all.concat(Array.from(s.v)));(o.bands||[]).forEach(b=>{all=all.concat(Array.from(b.lo),Array.from(b.hi))});
-  const mn=Math.min(...all.filter(v=>!o.log||v>0));let lo=o.log?Math.max(o.logMin??1000,mn):Math.min(0,mn),hi=Math.max(...all);if(hi<=lo)hi=lo+1;
+  const mn=Math.min(...all.filter(v=>!o.log||v>0));let lo=o.log?Math.max(o.logMin??1000,mn):(o.noZero?mn:Math.min(0,mn)),hi=Math.max(...all);if(o.noZero&&!o.log){const pd=(hi-lo)*0.06||1;lo-=pd;hi+=pd}if(hi<=lo)hi=lo+1;
   const X=i=>P.l+(W-P.l-P.r)*i/Math.max(1,n-1),Y=o.log?v=>P.t+(H-P.t-P.b)*(1-Math.log(Math.max(v,lo)/lo)/Math.log(hi/lo)):v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
   let g='';const tk=o.log?logt(lo,hi):nice(lo,hi,5);
   for(const v of tk)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${mut}">${(o.yf||(v=>wan(v).replace(' ','')))(v)}</text>`;
@@ -679,5 +799,101 @@ function valid(){
 }
 function g_(v){return `<b>${v<0?'少估':'多估'} ${pc(Math.abs(v))}</b>`}
 function P50lab(i){return series('real',0).lab[i]}
+
+// ---------- 自動更新的資料（GitHub Actions 產生的 data.json / macro.json / news.json）----------
+const LIVE_BASES=['','https://shihjimmy.github.io/Long-term-investment-backtesting/'];
+async function getJ(name){for(const b of LIVE_BASES){try{const r=await fetch(b+name,{cache:'no-cache'});if(r.ok)return await r.json()}catch(e){}}return null}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LIVE=false;
+async function liveData(){
+  const d=await getJ('data.json');
+  const okArr=a=>Array.isArray(a)&&a.length>12&&a.every(x=>typeof x==='number'&&isFinite(x)&&x>0);
+  if(!d||!okArr(d.P50)||!okArr(d.PL)||!okArr(d.TW)||d.P50.length!==d.PL.length||d.TW.length-d.P50.length!==221||d.p50Start!=='2015-12'||d.twStart!=='1997-07'||!/^\d{4}-\d{2}-\d{2}$/.test(d.asOf||''))return;
+  if(d.asOf<=ASOF)return;
+  const keep=S.lab[+$('bS').value];P50=d.P50;PL=d.PL;TW=d.TW;ASOF=d.asOf;LIVE=true;
+  loadSrc(false);const i=S.lab.indexOf(keep);if(i>=0)$('bS').value=i;MC=null;run();
+  $('upd').textContent='資料至 '+ASOF+'（每天自動更新）。';
+  const cur=TABS.find(k=>!$('p'+k).hidden);if(cur&&cur!=='1')goTab(cur);
+}
+liveData();
+// ---------- 市場 ----------
+let MK=null;
+function ago(t){if(!t)return'';const m=(Date.now()-new Date(t))/6e4;return m<60?Math.max(1,Math.round(m))+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'}
+const fpx=v=>v==null?'—':v>=1000?v.toLocaleString('zh-TW',{maximumFractionDigits:0}):v.toLocaleString('zh-TW',{maximumFractionDigits:2});
+async function market(){
+  if(!MK){$('mkT').textContent='載入中…';const [m,n]=await Promise.all([getJ('macro.json'),getJ('news.json')]);MK={m,n,topic:'全部'}}
+  const {m,n}=MK;
+  if(!m&&!n){$('mkT').textContent='還沒有自動更新的資料。網站放在 GitHub Pages、而且 GitHub Actions 跑過一次之後，這裡就會出現最新行情、總經數據和新聞。';$('mkQ').innerHTML='';$('mkF').innerHTML='';$('mkN').innerHTML='';$('mkMe').hidden=true;return}
+  $('mkT').textContent=m?`更新時間：${m.generatedAt}（台北）`:'';$('mkSt').textContent=`行情 ${m?m.generatedAt:'—'}、新聞 ${n?n.generatedAt:'—'}。`;
+  if(m){const Q=m.quotes||[];
+    $('mkQ').innerHTML='<tr><th>名稱</th><th>最新</th><th>漲跌</th><th>距一年高點</th></tr>'+Q.map(q=>{const c=q.chg,dh=q.hi52?q.price/q.hi52-1:null;
+      return `<tr><td>${esc(q.name)}</td><td>${fpx(q.price)}</td><td class="${c>0?'pos':c<0?'neg':''}">${c==null?'—':(c>0?'▲ ':c<0?'▼ ':'')+pc(Math.abs(c),2)}</td><td class="${dh<-0.2?'neg':''}">${dh==null?'—':pc(dh,1)}</td></tr>`}).join('');
+    const L=Q.find(q=>q.sym==='00631L.TW'),T=Q.find(q=>q.sym==='^TWII');
+    if(L&&T&&L.hi52&&T.hi52){const a=L.price/L.hi52-1,b=T.price/T.hi52-1;$('mkMe').hidden=false;
+      $('mkMe').innerHTML=`<p>00631L 離一年內高點 <b>${pc(a,0)}</b>，同期大盤 ${pc(b,0)}。${a<-0.3?'正二已經跌深，照規則的話，比例可能已經掉到門檻以下。':a<-0.15?'正二在回檔中。':'正二離高點不遠。'}</p><p><button class="chip" data-go="2">到「本月操作」算這個月要不要加碼 →</button></p>`;
+      $('mkMe').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goTab(b.dataset.go))}
+    else $('mkMe').hidden=true;
+    const F=m.fred||[];$('mkF').innerHTML=F.length?'<tr><th>指標</th><th>最新</th><th>和上次比</th></tr>'+F.map(f=>{const d=f.value-f.prev;return `<tr><td>${esc(f.name)}</td><td><b>${f.value.toFixed(2)}</b><br><span class="hint">${esc(f.date)}</span></td><td><span class="${d>0?'pos':d<0?'neg':''}">${d>0?'+':''}${d.toFixed(2)}</span><br><span class="hint">上次 ${f.prev.toFixed(2)}（${esc(f.prevDate)}）</span></td></tr>`}).join(''):'<tr><td>這次沒抓到</td></tr>'}
+  if(n&&n.topics){const tp=['全部',...n.topics.map(t=>t.topic)];
+    $('mkNt').innerHTML=tp.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t===MK.topic}">${esc(t)}</button>`).join('');
+    $('mkNt').querySelectorAll('button').forEach(b=>b.onclick=()=>{MK.topic=b.dataset.t;market()});
+    let it=MK.topic==='全部'?n.topics.flatMap(t=>t.items.map(x=>({...x,topic:t.topic}))):(n.topics.find(t=>t.topic===MK.topic)||{items:[]}).items.map(x=>({...x,topic:MK.topic}));
+    it.sort((a,b)=>(b.time||'').localeCompare(a.time||''));if(MK.topic==='全部')it=it.slice(0,20);
+    $('mkN').innerHTML=it.length?it.map(x=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;font-weight:500">${esc(x.title)}</a><div class="hint" style="margin:2px 0 0">${esc(x.source)} · ${ago(x.time)}${MK.topic==='全部'?' · '+esc(x.topic):''}</div></div>`).join(''):'<p class="hint">這個主題最近沒有新聞。</p>'}
+}
+// ---------- 教學 ----------
+let LRN=false;
+function learn(){
+  if(!LRN){LRN=true;
+    $('eNav').innerHTML=[...document.querySelectorAll('details.les')].map(d=>`<button class="chip" data-l="${d.id}">${d.querySelector('.num').textContent}. ${esc(d.querySelector('summary').textContent.replace(/^\d+/,''))}</button>`).join('');
+    $('eNav').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=$(b.dataset.l);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
+    document.querySelectorAll('#p6 [data-go]').forEach(b=>b.onclick=()=>goTab(b.dataset.go));
+    document.querySelectorAll('#p6 .quiz').forEach(qz=>{let Q=[];try{Q=JSON.parse(qz.dataset.q)}catch(e){}
+      qz.innerHTML='<b>小測驗</b>'+Q.map((q,i)=>`<div class="qz"><p>${i+1}. ${esc(q[0])}</p>${q[1].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join('')}<p class="ex" hidden></p></div>`).join('');
+      qz.querySelectorAll('.qz').forEach((el,i)=>el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=Q[i],j=+b.dataset.j;el.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));
+        el.querySelectorAll('button')[q[2]].classList.add('ok');if(j!==q[2])b.classList.add('no');const ex=el.querySelector('.ex');ex.hidden=false;ex.innerHTML=(j===q[2]?'<b>答對了。</b>':'<b>不是喔。</b>')+esc(q[3])}))});
+    ['eS','eRt','eD','eDv'].forEach(id=>$(id).addEventListener('input',eFv));
+    document.querySelectorAll('#L1 [data-m]').forEach(b=>b.onclick=()=>eStep(+b.dataset.m));$('eRb').onchange=()=>eStep(0);
+    $('ePre').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('eSeq').value=b.dataset.v;ePath()});$('eSeq').addEventListener('input',ePath);
+    $('eDdS').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('eDdS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));eDd()});
+    $('eW').addEventListener('input',eW);['eTot','eW8'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);eLoss()})});
+    const CK=['有 6 個月以上生活費的緊急預備金','不借錢：不融資、不質押、不用信貸買正二','5 年內不會用到這筆錢','決定好正二比例和再平衡門檻，而且寫下來了','算過帳戶跌 60% 時會剩多少，確定撐得住','知道正二長期不是大盤的 2 倍，盤整會被磨'];
+    $('eChk').innerHTML=CK.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${store.get('chk'+i,'0')==='1'?'checked':''}>${c}</label>`).join('');
+    $('eChk').querySelectorAll('input').forEach(i=>i.onchange=()=>store.set('chk'+i.dataset.i,i.checked?'1':'0'));
+    document.querySelectorAll('details.les').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)setTimeout(eDraw,30)}));
+    eStep(0);
+  }
+  eFv();eEtf();ePath();eDd();eW();eLoss();
+}
+function eDraw(){ePath();eDd()}
+function eFv(){const s=+$('eS').value||0,r=(+$('eRt').value||0)/100,d=+$('eD').value||0,dv=+$('eDv').value||0,it=s*r*d/365,f=s+it-dv,b=f-s;
+  $('eFv').innerHTML=`期貨合理價 ≈ ${fm(s)} ＋ 利息 ${it.toFixed(0)} − 股息 ${fm(dv)} ＝ <b>${fm(f)}</b>　→　${b<0?'逆價差':'正價差'} ${Math.abs(b).toFixed(0)} 點`}
+let ES=null;
+function eStep(m){const rb=$('eRb').checked;if(m===0||!ES)ES={rows:[],idx:20000,acc:1e6,k:2};
+  if(m!==0){const i0=ES.idx;ES.idx=i0*(1+m);const pnl=ES.k*50*(ES.idx-i0);ES.acc+=pnl;ES.rows.push({m,idx:ES.idx,pnl,acc:ES.acc,k:ES.k});if(rb&&ES.acc>0)ES.k=2*ES.acc/(ES.idx*50)}
+  const lev=x=>x.acc>0?(x.k*50*x.idx/x.acc).toFixed(2)+' 倍':'—';
+  $('eDay').innerHTML='<tr><th>天</th><th>大盤</th><th>賺賠</th><th>帳戶</th><th>口數</th></tr><tr><td>開始</td><td>20,000</td><td>—</td><td>1,000,000</td><td>2.00</td></tr>'+
+    ES.rows.map((x,i)=>`<tr><td>${i+1}（${sg(x.m,0)}）</td><td>${fm(x.idx)}</td><td class="${x.pnl<0?'neg':'pos'}">${x.pnl>0?'+':''}${fm(x.pnl)}</td><td>${fm(x.acc)}</td><td>${(rb?2*x.acc/(x.idx*50):x.k).toFixed(2)}</td></tr>`).join('')+
+    '';$('eDayS').innerHTML=ES.rows.length?`累積：大盤 ${sg(ES.idx/20000-1,1)}，帳戶 ${sg(ES.acc/1e6-1,1)}。${rb?'每天調回 2 倍：賺錢後加口數、賠錢後減口數。':'不調整：口數固定，槓桿會跟著漲跌漂移（現在 '+lev({k:ES.k,idx:ES.idx,acc:ES.acc})+'）。'}`:''}
+function eEtf(){$('eEtf').innerHTML='<tr><th>代號</th><th>名稱</th><th>追蹤</th><th>2025 總費用率</th></tr>'+ETFS.map(e=>`<tr><td><b>${e.id}</b></td><td>${e.nm}</td><td>${e.ix}</td><td>${fee(e.id)}%</td></tr>`).join('')}
+function ePath(){if($('p6').hidden)return;const v=$('eSeq').value.split(/[,，\s]+/).map(Number).filter(x=>isFinite(x)&&x>-50&&x<50).slice(0,250);if(!v.length)return;
+  const a=[100],b=[100],c=[100];v.forEach(x=>{a.push(a.at(-1)*(1+x/100));c.push(c.at(-1)*(1+2*x/100))});a.forEach((x,i)=>{if(i)b.push(100+2*(x-100))});
+  const A=a.at(-1)/100-1,B=2*A,C=c.at(-1)/100-1;
+  $('ePath').innerHTML=`${v.length} 天後：大盤 ${sg(A,1)}，「大盤 × 2」${sg(B,1)}，正二實際 <b>${sg(C,1)}</b>（${C<B?'比 2 倍少':'比 2 倍多'} ${pc(Math.abs(C-B),1)}）`;
+  lineChart('ePSv','ePTip',{n:a.length,noZero:true,yf:x=>x.toFixed(0),xt:i=>i>0&&i%Math.max(1,Math.ceil(a.length/8))===0?'第'+i+'天':null,xl:i=>i?`第 ${i} 天（大盤 ${sg(v[i-1]/100,0)}）`:'開始',
+    series:[{v:a,col:css('--c0'),w:2},{v:b,col:css('--c2'),w:1.6,dash:1},{v:c,col:css('--c1'),w:2.4}],tipRows:i=>[['大盤',a[i].toFixed(1),css('--c0')],['大盤×2',b[i].toFixed(1),css('--c2')],['正二',c[i].toFixed(1),css('--c1')]]})}
+function ddInfo(v,lab){let pk=0,pi=0,mdd=0,a=0,b=0;v.forEach((x,i)=>{if(x>pk){pk=x;pi=i}const d=x/pk-1;if(d<mdd){mdd=d;a=pi;b=i}});let rec=-1;for(let i=b;i<v.length;i++)if(v[i]>=v[a]){rec=i;break}
+  return{mdd,from:lab[a],to:lab[b],rec:rec<0?'還沒漲回':`${Math.round((rec-a)/12*10)/10} 年（${lab[rec].slice(0,7)}）`}}
+function eDd(){if($('p6').hidden||!$('L5').open)return;const src=$('eDdS').querySelector('[aria-pressed=true]').dataset.v,X=series(src,0),n=X.r1.length,lab=X.lab;
+  const bh=r=>{const o=[1];r.forEach(x=>o.push(o.at(-1)*(1+x)));return o},p0=bh(X.r1),p2=bh(X.r2),p7=runP({ra:X.r2,s:0,e:n,w:.7,band:.1,cr:.017/12,amt:0,lump:1,lab}).rows.map(r=>r.v);
+  const dd=v=>{let pk=0;return v.map(x=>{pk=Math.max(pk,x);return x/pk-1})},D=[[ '0050',p0,'--c0'],['正二 100%',p2,'--c2'],['正二 70%＋現金 30%',p7,'--c1']];
+  lineChart('eDdSv','eDdTip',{n:n+1,yf:v=>pc(v,0),xt:i=>{const l=lab[i];return l.endsWith('-01')&&(+l.slice(0,4))%(src==='real'?2:5)===0?l.slice(0,4):null},xl:i=>lab[i],
+    series:D.map(d=>({v:dd(d[1]),col:css(d[2]),w:d[0]==='0050'?1.6:2})),tipRows:i=>D.map(d=>[d[0],pc(dd(d[1])[i],0),css(d[2])])});
+  $('eDdT').innerHTML='<tr><th>單筆持有</th><th>最深回落</th><th>從哪到哪</th><th>多久漲回前高</th></tr>'+D.map(d=>{const z=ddInfo(d[1],lab);return `<tr><td>${d[0]}</td><td class="neg">${pc(z.mdd,0)}</td><td>${z.from.slice(0,7)} → ${z.to.slice(0,7)}</td><td>${z.rec}</td></tr>`}).join('')}
+function eW(){const w=+$('eW').value/100;$('eWv').textContent=Math.round(w*100)+'%';const m=x=>w*((1+x)**2-1);
+  $('eWk').innerHTML=`<div><small>曝險</small><b>${(2*w).toFixed(1)} 倍</b></div><div><small>大盤 +20% 時帳戶</small><b class="pos">${sg(m(.2),0)}</b></div><div><small>大盤 −30% 時帳戶</small><b class="neg">${pc(m(-.3),0)}</b></div><div><small>大盤 −50% 時帳戶</small><b class="neg">${pc(m(-.5),0)}</b></div><div><small>對照 0050：大盤 −30%</small><b class="neg">−30%</b></div><div><small>對照 0050：大盤 −50%</small><b class="neg">−50%</b></div>`}
+function eLoss(){const T=Math.max(0,+$('eTot').value||0),w=Math.min(1,Math.max(0,(+$('eW8').value||0)/100));
+  $('eLoss').innerHTML='<tr><th>大盤跌</th><th>正二約跌</th><th>帳戶剩</th><th>少了</th></tr>'+[.2,.3,.5,.6].map(x=>{const l=1-(1-x)**2,v=T*(1-w)+T*w*(1-l);return `<tr><td>${pc(x,0)}</td><td class="neg">${pc(l,0)}</td><td>${wan(v)}</td><td class="neg">${wan(T-v)}</td></tr>`}).join('')}
+addEventListener('resize',()=>{if(LRN&&!$('p6').hidden)eDraw()});
 
 }</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
