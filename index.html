@@ -13,7 +13,7 @@
 html{-webkit-text-size-adjust:100%}button,label,select{-webkit-tap-highlight-color:transparent}
 h1{font-size:24px;margin:4px 0 4px;letter-spacing:.01em}.sub{color:var(--mut);margin:0 0 16px}
 .tabs{display:flex;gap:0;margin:0 -14px 14px;padding:0 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}
-.tab{flex:1}
+.tab{flex:1;white-space:nowrap;padding:12px 4px}
 .tab{border:0;background:none;color:var(--mut);font:600 15px/1 inherit;font-family:inherit;padding:12px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tab[aria-selected=true]{color:var(--pri);border-color:var(--pri)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
@@ -56,13 +56,13 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
  h1{font-size:21px}.card{padding:14px;border-radius:10px}.card h2{font-size:16px}
  .seg button{padding:9px 6px;font-size:14px}.seg button small{font-size:11px}
  .chip{padding:7px 11px;font-size:13.5px}
- #tbl tr:first-child{display:none}#tbl,#tbl tbody,#tbl tr{display:block}
- #tbl tr{border:1px solid var(--line);border-radius:10px;padding:4px 12px 8px;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
- #tbl td{display:flex;justify-content:space-between;border:0;padding:5px 0;white-space:normal;position:static;background:none}
- #tbl td:first-child{grid-column:1/-1;font-weight:700;font-size:15px;border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:4px}
- #tbl td:not(:first-child)::before{content:attr(data-l);color:var(--mut);font-weight:400;font-size:12.5px;margin-right:6px}
+ .cards tr:first-child{display:none}.cards,.cards tbody,.cards tr{display:block}
+ .cards tr{border:1px solid var(--line);border-radius:10px;padding:4px 12px 8px;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+ .cards td{display:flex;justify-content:space-between;border:0;padding:5px 0;white-space:normal;position:static;background:none}
+ .cards td:first-child{grid-column:1/-1;font-weight:700;font-size:15px;border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:4px}
+ .cards td:not(:first-child)::before{content:attr(data-l);color:var(--mut);font-weight:400;font-size:12.5px;margin-right:6px}
  #logt{font-size:13px}#logt th,#logt td{padding:7px 5px}#logt th{white-space:normal}#logt th:nth-child(n+5),#logt td:nth-child(n+5){display:none}
- #tbl td:first-child{display:block;text-align:left}
+ .cards td:first-child{display:block;text-align:left}
  .say{font-size:14.5px;padding:12px}
  .big{font-size:22px}}
 .chart svg{width:100%;height:100%;display:block;touch-action:pan-y}
@@ -78,12 +78,12 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 .bar em span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--red);font-style:normal;white-space:nowrap}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}@media(max-width:640px){.kv{grid-template-columns:1fr 1fr}}
 .kv div{background:var(--soft);border-radius:8px;padding:8px 10px}.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:16px}
-.foot{font-size:13px;color:var(--mut)}.foot li{margin:3px 0}
+.foot{font-size:13px;color:var(--mut)}.yb{display:inline-block;background:var(--soft);border-radius:6px;padding:0 7px;margin:2px 3px 2px 0;font-size:12.5px;color:var(--ink)}.foot li{margin:3px 0}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
 <p class="sub">選期間 → 填金額 → 勾策略 → 看比較表。<span id="upd"></span></p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">回測比較</button><button class="tab" role="tab" id="t2" aria-selected="false">本月怎麼做</button><button class="tab" role="tab" id="t3" aria-selected="false">名詞與說明</button></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">歷史回測</button><button class="tab" role="tab" id="t4" aria-selected="false">未來模擬</button><button class="tab" role="tab" id="t2" aria-selected="false">本月操作</button><button class="tab" role="tab" id="t3" aria-selected="false">說明</button></div>
 
 <section id="p1">
 <div class="card"><h2><span class="num">1</span>資料與期間</h2>
@@ -119,7 +119,7 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 <div id="res" hidden>
 <div class="card"><h2>回測結果</h2>
 <div class="say" id="say"></div>
-<div class="tw"><table id="tbl"></table></div>
+<div class="tw"><table id="tbl" class="cards"></table></div>
 <p class="hint">粗體＝該欄表現最好。年化報酬率已考慮「錢是每月陸續投入」，所以不能直接拿總報酬除以年數。各欄意思見上方「名詞與說明」分頁。</p>
 </div>
 
@@ -138,6 +138,33 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 </div>
 </section>
 
+
+<section id="p4" hidden>
+<div class="card"><h2>未來可能長怎樣？蒙地卡羅模擬</h2>
+<p class="hint" style="margin:0 0 12px">把 1997 年以來的歷史，每 12 個月切成一塊，隨機抽來拼成幾千種「可能的未來」，看同一套做法在好運、普通、壞運時各會怎樣。策略和進階設定沿用「歷史回測」分頁的勾選。</p>
+<label class="f">投資幾年</label><div class="chips" id="mY"><button class="chip" data-v="10">10 年</button><button class="chip" data-v="20" aria-pressed="true">20 年</button><button class="chip" data-v="30">30 年</button></div>
+<div class="grid g3"><div><label class="f" for="mM">每月投入（元）</label><input id="mM" type="number" inputmode="numeric" min="0" step="1000" value="10000"></div>
+<div><label class="f" for="mL">一開始單筆（元）</label><input id="mL" type="number" inputmode="numeric" min="0" step="10000" value="0"></div>
+<div><label class="f" for="mN">模擬幾次</label><select id="mN"><option>1000</option><option selected>3000</option><option>10000</option></select></div></div>
+<button class="go" id="mGo">開始模擬</button>
+<p class="hint" id="mInfo"></p>
+</div>
+<div id="mRes" hidden>
+<div class="card"><h2>結果總覽</h2><div class="say" id="mSay"></div>
+<div class="tw"><table id="mTbl" class="cards"></table></div>
+<p class="hint">「最差 5%」＝ 100 種未來裡排第 5 差的；「中位數」＝ 一般情況；「最好 5%」＝ 排第 5 好的。年化與回落各自排序，不一定是同一條路徑。</p></div>
+<div class="card"><div class="ctl"><h2 style="margin:0">帳戶金額的可能範圍</h2><div class="chips" style="margin:0" id="mKey"></div></div>
+<div class="legend" id="mLg"></div><div class="chart" id="mCh"><svg id="mSv"></svg><div class="tip" id="mTip"></div></div>
+<ul class="how"><li>中間實線＝一般情況（中位數）；深色帶＝一半的未來落在這裡（25%–75%）；淺色帶＝九成的未來落在這裡（5%–95%）。</li><li>灰色虛線＝累計投入本金。淺色帶的下緣在虛線下面，代表有些未來到那年還是虧的。</li></ul></div>
+<div class="card"><h2>挑幾條具體的未來來看</h2>
+<div class="chips" id="mPick"></div>
+<div class="legend" id="mLg2"></div><div class="chart" id="mCh2"><svg id="mSv2"></svg><div class="tip" id="mTip2"></div></div>
+<div class="tw" style="margin-top:10px"><table id="mPT" class="cards"></table></div>
+<p class="hint" style="margin-top:12px"><b>這條未來是這樣拼起來的</b>（每年用的是哪段歷史，括號是那 12 個月大盤含息報酬）：</p>
+<div id="mBlk" class="foot" style="line-height:1.9"></div>
+</div>
+</div>
+</section>
 <section id="p2" hidden>
 <div class="card"><h2><span class="num">1</span>你現在有多少</h2>
 <div class="grid g2"><div><label class="f" for="qA">正二目前市值（元）</label><input id="qA" type="number" inputmode="numeric" min="0" step="1000" value="420000"></div>
@@ -165,7 +192,7 @@ td.best{font-weight:700}.neg{color:var(--red)}.pos{color:var(--grn)}
 <li><b>最大回落</b>：帳戶從最高點跌到最低點的最大跌幅。例如 −31% 代表曾經從 100 萬掉到 69 萬。這是你要撐得住的痛。</li>
 <li><b>最慘時帳面</b>：途中帳戶價值相對「當時已投入本金」最差是多少；負數代表那時候是虧錢的。</li>
 <li><b>年化波動率</b>：每月起伏有多大，換算成一年；越大代表越顛簸。</li>
-<li><b>再平衡次數</b>：比例跑出門檻、被調回目標的次數。</li></ul></div>
+<li><b>蒙地卡羅（區塊拔靴）</b>：把 1997 年以來的月報酬每 12 個月切一塊，隨機抽、拼成新的未來，每個策略用同一條拼出來的路徑比較。保留了一年內的漲跌連續性，但年與年之間的接法是隨機的；而且只會重複過去出現過的行情。</li><li><b>虧本機率</b>：期末金額少於總投入的比例。<b>贏原型機率</b>：同一條未來裡，期末金額比 0050 多的比例。</li><li><b>再平衡次數</b>：比例跑出門檻、被調回目標的次數。</li></ul></div>
 <div class="card"><h2>規則與資料</h2><ul class="foot">
 <li>每月最後一個交易日扣款；先把當月錢分成正二與現金，再檢查比例是否超出門檻，超過就買賣調回目標。</li>
 <li>手續費 0.1425% × 6 折；賣出另加證交稅 0.1%。現金按年利率計息。</li>
@@ -213,7 +240,35 @@ function mdd(rows){let pk=0,m=0;for(const r of rows){pk=Math.max(pk,r.v);if(pk>0
 function worstLoss(rows){let m=0;for(const r of rows)if(r.inv>0)m=Math.min(m,r.v/r.inv-1);return m}
 function vol(pr){const n=pr.length;if(n<2)return 0;const mu=pr.reduce((a,b)=>a+b,0)/n;return Math.sqrt(pr.reduce((a,b)=>a+(b-mu)**2,0)/(n-1)*12)}
 
-if(typeof module!=='undefined')module.exports={series,runP,xirr,mdd,worstLoss,vol,labels};
+// ---------- 蒙地卡羅（區塊拔靴）----------
+function rng32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// 已知期末值 F、每月 amt（第 0 月另加 lump）、n 期：用封閉式求月 IRR 再年化
+function irrF(F,amt,lump,n){const fv=m=>(Math.abs(m)<1e-12?amt*n:amt*(Math.pow(1+m,n+1)-(1+m))/m)+lump*Math.pow(1+m,n)-F;
+  if(F<=0)return -1;let lo=-0.99,hi=1;for(let k=0;k<70;k++){const m=(lo+hi)/2;fv(m)>0?hi=m:lo=m}return Math.pow(1+(lo+hi)/2,12)-1}
+// 一條路徑、一個策略的快速版（規則與 runP 相同）
+function simFast(ra,ix,w,band,cr,amt,lump,yearly,nosell,store){
+  let A=0,C=0,inv=0,pk=0,dd=0,lowInv=0;const M=ix.length;
+  for(let t=0;t<=M;t++){
+    if(t<M){const add=amt+(t===0?lump:0);inv+=add;C+=add*(1-w);A+=add*w*(1-BUY);
+      if(w<1){const tot=A+C,wA=A/tot;const due=(yearly&&t>0&&t%12===0)||(band>0&&Math.abs(wA-w)>band);
+        if(due){const tg=w*tot;if(A>tg&&!nosell){const d=A-tg;A-=d;C+=d*(1-SELL)}else if(A<tg&&C>0){const d=Math.min(tg-A,C);C-=d;A+=d*(1-BUY)}}}}
+    const v=A+C;if(store)store[t]=v;if(v>pk)pk=v;else if(pk>0&&v/pk-1<dd)dd=v/pk-1;if(inv>0&&v/inv-1<lowInv)lowInv=v/inv-1;
+    if(t<M){A*=1+ra[ix[t]];C*=1+cr}}
+  return{F:A+C,inv,dd,low:lowInv}}
+// o:{r1,r2,years,blk,N,seed,strats:[{src:'r1'|'r2',w}],key,amt,lump,band,cr,yearly,nosell}
+function mc(o){
+  const {r1,r2,years,blk,N,seed,strats,key,amt,lump,band,cr,yearly,nosell}=o,M=years*12,nb=Math.ceil(M/blk),L=r1.length,rnd=rng32(seed);
+  const starts=new Int32Array(N*nb),res=strats.map(()=>({F:new Float64Array(N),irr:new Float64Array(N),dd:new Float64Array(N),low:new Float64Array(N)}));
+  const fan=new Float32Array(N*(M+1)),buf=new Float64Array(M+1),ix=new Int32Array(M);let inv=0;
+  for(let p=0;p<N;p++){
+    for(let b=0;b<nb;b++){const s=Math.floor(rnd()*(L-blk+1));starts[p*nb+b]=s;for(let k=0;k<blk&&b*blk+k<M;k++)ix[b*blk+k]=s+k}
+    strats.forEach((st,j)=>{const r=simFast(st.src==='r1'?r1:r2,ix,st.w,band,cr,amt,lump,yearly,nosell,j===key?buf:null);
+      res[j].F[p]=r.F;res[j].dd[p]=r.dd;res[j].low[p]=r.low;res[j].irr[p]=irrF(r.F,amt,lump,M);inv=r.inv;if(j===key)fan.set(buf,p*(M+1))})}
+  return{starts,res,fan,M,nb,N,inv}}
+function pctl(arr,q){const a=Float64Array.from(arr).sort();const i=(a.length-1)*q,lo=Math.floor(i);return a[lo]+(a[Math.min(a.length-1,lo+1)]-a[lo])*(i-lo)}
+function pathIx(R,p,blk){const ix=[];for(let b=0;b<R.nb;b++){const s=R.starts[p*R.nb+b];for(let k=0;k<blk&&ix.length<R.M;k++)ix.push(s+k)}return ix}
+
+if(typeof module!=='undefined')module.exports={series,runP,xirr,mdd,worstLoss,vol,labels,mc,irrF,simFast,pctl,pathIx,rng32};
 
 const $=id=>document.getElementById(id);
 const fm=x=>Math.round(x).toLocaleString('zh-TW');
@@ -224,7 +279,7 @@ const store={get(k,d){try{const v=localStorage.getItem('z70b_'+k);return v===nul
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 
 // ---------- 分頁 ----------
-['t1','t2','t3'].forEach((t,i)=>$(t).onclick=()=>{['t1','t2','t3'].forEach((u,j)=>{$(u).setAttribute('aria-selected',i===j);$('p'+(j+1)).hidden=i!==j});if(i===0)draw()});
+const TABS=['1','4','2','3'];TABS.forEach(k=>$('t'+k).onclick=()=>{TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',j===k);$('p'+j).hidden=j!==k});scrollTo(0,0);if(k==='1')draw();if(k==='4'){if(!MC)mcRun();else mcDraw()}});
 
 // ---------- 本月怎麼做 ----------
 const qIds=['qA','qC','qM','qW','qB'];
@@ -250,6 +305,7 @@ function calc(){
 calc();
 
 // ---------- 回測 ----------
+let MC=null;
 let SRC=store.get('src','real'),S,RES=[],MODE='v',LOGK=null;
 const NAMES=()=>[SRC==='real'?'0050 定期定額':'原型（大盤含息）定期定額','正二 70% ＋ 現金 30%','正二 100%',`正二 ${$('cW').value}% ＋ 現金 ${100-$('cW').value}%`];
 const COL=['--c0','--c1','--c2','--c3'];
@@ -358,5 +414,90 @@ function logs(){const L=RES.filter(R=>R.w<1);$('logc').hidden=!L.length;if(!L.le
   $('logh').textContent=(innerWidth<640?'手機版只顯示前四欄，橫放手機可看調整後持股。':'')+`「${R.name}」共調整 ${ev.length} 次。正二比例跑出目標 ±門檻 才動作；正二大漲會賣（紅），大跌會用現金加碼（綠）。`}
 
 loadSrc(false);run();
+
+// ---------- 通用折線圖 ----------
+function lineChart(svgId,tipId,o){
+  const sv=$(svgId),box=sv.parentElement,W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  const P={l:W<520?50:64,r:10,t:10,b:26},n=o.n,mut=css('--mut'),line=css('--line');
+  let all=[];o.series.forEach(s=>all=all.concat(Array.from(s.v)));(o.bands||[]).forEach(b=>{all=all.concat(Array.from(b.lo),Array.from(b.hi))});
+  let lo=Math.max(o.log?1000:0,Math.min(...all.filter(v=>!o.log||v>0))),hi=Math.max(...all);if(!o.log)lo=Math.min(0,lo);if(hi<=lo)hi=lo+1;
+  const X=i=>P.l+(W-P.l-P.r)*i/Math.max(1,n-1),Y=o.log?v=>P.t+(H-P.t-P.b)*(1-Math.log(Math.max(v,lo)/lo)/Math.log(hi/lo)):v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
+  let g='';const tk=o.log?logt(lo,hi):nice(lo,hi,5);
+  for(const v of tk)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${mut}">${wan(v).replace(' ','')}</text>`;
+  for(let i=0;i<n;i++){const t=o.xt(i);if(t)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="${mut}">${t}</text>`}
+  (o.bands||[]).forEach(b=>{let d='';for(let i=0;i<n;i++)d+=(i?'L':'M')+X(i).toFixed(1)+','+Y(b.hi[i]).toFixed(1);for(let i=n-1;i>=0;i--)d+='L'+X(i).toFixed(1)+','+Y(b.lo[i]).toFixed(1);g+=`<path d="${d}Z" fill="${b.col}" fill-opacity="${b.op}" stroke="none"/>`});
+  o.series.forEach(s=>{g+=`<path d="${pth(Array.from(s.v),X,Y)}" fill="none" stroke="${s.col}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="5 4"':''}/>`});
+  g+=`<line class="hl" y1="${P.t}" y2="${H-P.b}" stroke="${mut}" visibility="hidden"/>`;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=g;
+  const tip=$(tipId),hv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-b.left-P.l)/(W-P.l-P.r)*(n-1))));
+    const hl=sv.querySelector('.hl');hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hl.setAttribute('visibility','visible');
+    tip.innerHTML=`<b>${o.xl(i)}</b>`+o.tipRows(i).map(r=>`<div><span style="color:${r[2]||'inherit'}">${r[0]}</span><span>${r[1]}</span></div>`).join('');
+    tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=(X(i)+12+tw>W?X(i)-tw-12:X(i)+12)+'px';tip.style.top='8px'};
+  sv.onpointermove=hv;sv.onpointerdown=hv;sv.onpointerleave=()=>{tip.style.display='none';const hl=sv.querySelector('.hl');if(hl)hl.setAttribute('visibility','hidden')};
+}
+// ---------- 蒙地卡羅 ----------
+let MY=+store.get('mY','20'),MKEY=null,MPICK='p50';
+['mM','mL','mN'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>store.set(id,$(id).value))});
+document.querySelectorAll('#mY button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.v===MY);b.onclick=()=>{MY=+b.dataset.v;store.set('mY',MY);document.querySelectorAll('#mY button').forEach(x=>x.setAttribute('aria-pressed',x===b));mcRun()}});
+$('mGo').onclick=()=>mcRun(true);
+let mSeed=12345;
+function mcRun(reseed){
+  if(reseed)mSeed=Math.floor(Math.random()*1e9);
+  $('mInfo').textContent='計算中…';$('mGo').disabled=true;
+  setTimeout(()=>{const t0=performance.now();
+    const SY=series('synth',+$('bX').value||0),ym=$('bY').value,band=ym==='year'?0:(+$('bB').value||0)/100,cr=(+$('bR').value||0)/100/12;
+    const cw=Math.min(.95,Math.max(.05,(+$('cW').value||50)/100)),nm=[ '0050 原型（大盤含息）',...NAMES().slice(1)];
+    const all=[{k:0,src:'r1',w:1},{k:1,src:'r2',w:.7},{k:2,src:'r2',w:1},{k:3,src:'r2',w:cw}].filter(s=>s.k===0||$('k'+s.k).checked);
+    if(MKEY===null||!all.some(s=>s.k===MKEY))MKEY=(all.find(s=>s.k===1)||all.find(s=>s.k!==0)||all[0]).k;
+    const amt=Math.max(0,+$('mM').value||0),lump=Math.max(0,+$('mL').value||0);if(amt+lump<=0){$('mInfo').textContent='請填投入金額';$('mGo').disabled=false;return}
+    const o={r1:SY.r1,r2:SY.r2,years:MY,blk:12,N:+$('mN').value,seed:mSeed,strats:all,key:all.findIndex(s=>s.k===MKEY),amt,lump,band,cr,yearly:ym==='year',nosell:ym==='buy'};
+    const R=mc(o);MC={R,o,all,nm,SY};
+    // 每月分位數（主策略）
+    const M=R.M,N=R.N,q={p5:new Float64Array(M+1),p25:new Float64Array(M+1),p50:new Float64Array(M+1),p75:new Float64Array(M+1),p95:new Float64Array(M+1)},col=new Float64Array(N);
+    for(let t=0;t<=M;t++){for(let p=0;p<N;p++)col[p]=R.fan[p*(M+1)+t];col.sort();const at=x=>col[Math.round((N-1)*x)];q.p5[t]=at(.05);q.p25[t]=at(.25);q.p50[t]=at(.5);q.p75[t]=at(.75);q.p95[t]=at(.95)}
+    MC.q=q;const F=R.res[o.key].F,ord=Array.from(F.keys()).sort((a,b)=>F[a]-F[b]);
+    MC.picks={worst:ord[0],p5:ord[Math.round((N-1)*.05)],p50:ord[Math.round((N-1)*.5)],p95:ord[Math.round((N-1)*.95)],best:ord[N-1]};
+    $('mInfo').textContent=`抽了 ${N.toLocaleString()} 種 ${MY} 年的未來，用 ${((performance.now()-t0)/1000).toFixed(1)} 秒。按「開始模擬」會換一批亂數重抽。`;
+    $('mGo').disabled=false;$('mRes').hidden=false;mcTable();mcDraw();mcPick()},30)}
+function mcTable(){const {R,o,all,nm}=MC,j0=0,inv=R.inv,N=R.N;
+  const rows=all.map((s,j)=>{const r=R.res[j];let lose=0,beat=0;for(let p=0;p<N;p++){if(r.F[p]<inv)lose++;if(r.F[p]>R.res[j0].F[p])beat++}
+    return{s,name:nm[s.k],col:css(COL[s.k]),f5:pctl(r.F,.05),f50:pctl(r.F,.5),f95:pctl(r.F,.95),i50:pctl(r.irr,.5),i5:pctl(r.irr,.05),d50:pctl(r.dd,.5),d5:pctl(r.dd,.05),lose:lose/N,beat:s.k===0?null:beat/N}});
+  const cols=[['最差 5%','f5',wan],['中位數','f50',wan],['最好 5%','f95',wan],['年化（中位數）','i50',v=>sg(v)],['年化（最差 5%）','i5',v=>sg(v)],['最大回落（一般）','d50',v=>pc(v,0)],['最大回落（最差 5%）','d5',v=>pc(v,0)],['虧本機率','lose',v=>pc(v,1)],['贏原型機率','beat',v=>v===null?'—':pc(v,0)]];
+  $('mTbl').innerHTML='<tr><th>策略</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>'+rows.map(r=>`<tr><td><i class="dot" style="background:${r.col};margin-right:6px"></i>${r.name}</td>`+cols.map(c=>{const v=r[c[1]];const cl=(['d50','d5'].includes(c[1])||(['i5','i50'].includes(c[1])&&v<0))?'neg':'';return `<td class="${cl}" data-l="${c[0]}">${c[2](v)}</td>`}).join('')+'</tr>').join('');
+  const k=rows.find(r=>r.s.k===MKEY),b=rows[0];
+  let t=`<p>每月投入 <b>${fm(o.amt)}</b> 元${o.lump?`、一開始單筆 ${fm(o.lump)} 元`:''}，投 <b>${MY} 年</b>，總共拿出 <b>${wan(inv)}</b>。在 ${N.toLocaleString()} 種可能的未來裡：</p>`;
+  t+=`<p><i class="dot" style="background:${k.col};margin-right:6px"></i><b>${k.name}</b>：一般情況變成 <b>${wan(k.f50)}</b>；運氣差（最差 5%）只有 <b>${wan(k.f5)}</b>；運氣好（最好 5%）有 <b>${wan(k.f95)}</b>。</p>`;
+  t+=`<p>途中一般會經歷一次 <b>${pc(k.d50,0)}</b> 的回落，倒楣時是 <b>${pc(k.d5,0)}</b>。最後虧本的機率 <b>${pc(k.lose,1)}</b>`+(k.beat!==null?`，贏過 0050 的機率 <b>${pc(k.beat,0)}</b>。`:'。')+`</p>`;
+  if(k.s.k!==0)t+=`<p class="hint">對照 0050：一般 ${wan(b.f50)}，最差 5% ${wan(b.f5)}，最好 5% ${wan(b.f95)}。</p>`;
+  $('mSay').innerHTML=t;
+  $('mKey').innerHTML=all.map(s=>`<button class="chip" data-k="${s.k}" aria-pressed="${s.k===MKEY}">${s.k===0?'0050':nm[s.k].replace(' ＋ 現金','+現金').replace('正二 ','正二')}</button>`).join('');
+  $('mKey').querySelectorAll('button').forEach(b=>b.onclick=()=>{MKEY=+b.dataset.k;mcRun()});
+}
+function mcDraw(){if(!MC||$('p4').hidden)return;const {q,R,o,all,nm}=MC,M=R.M,c=css(COL[MKEY]),mut=css('--mut');
+  const invA=Array.from({length:M+1},(_,t)=>o.amt*Math.min(t+1,M)+o.lump),yl=t=>t===0?'開始':`第 ${Math.floor((t-1)/12)+1} 年 ${((t-1)%12)+1} 月`;
+  lineChart('mSv','mTip',{n:M+1,log:true,xt:t=>t>0&&t%12===0&&(t/12)%(MY>20?5:MY>10?4:2)===0?`${t/12}年`:null,xl:yl,
+    bands:[{lo:q.p5,hi:q.p95,col:c,op:.13},{lo:q.p25,hi:q.p75,col:c,op:.25}],series:[{v:invA,col:mut,dash:1,w:1.5},{v:q.p50,col:c,w:2.4}],
+    tipRows:t=>[['最好 5%',wan(q.p95[t])],['一般（中位數）',wan(q.p50[t]),c],['最差 5%',wan(q.p5[t])],['已投入',wan(invA[t])]]});
+  $('mLg').innerHTML=`<span><i class="dot" style="background:${c}"></i>${nm[MKEY]}</span><span><i style="width:16px;border-top:2px dashed ${mut}"></i>投入本金</span><span>對數刻度</span>`;
+  if(MC.pv)mcPickDraw()}
+const PK=[['worst','最慘的一次'],['p5','運氣差（第 5%）'],['p50','一般（中位數）'],['p95','運氣好（第 95%）'],['best','最好的一次']];
+function mcPick(){$('mPick').innerHTML=PK.map(p=>`<button class="chip" data-v="${p[0]}" aria-pressed="${p[0]===MPICK}">${p[1]}</button>`).join('');
+  $('mPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{MPICK=b.dataset.v;mcPick()});
+  const {R,o,all,nm,SY}=MC,p=MC.picks[MPICK],ix=pathIx(R,p,12),lab=['開始',...ix.map((_,t)=>`第 ${Math.floor(t/12)+1} 年 ${t%12+1} 月`)];
+  const pv=all.map(s=>{const ra=ix.map(i=>(s.src==='r1'?SY.r1:SY.r2)[i]);const r=runP({ra,s:0,e:ix.length,w:s.w,band:o.band,cr:o.cr,amt:o.amt,lump:o.lump,yearly:o.yearly,nosell:o.nosell,lab});
+    let pk=0,dd=0;for(const x of r.rows){pk=Math.max(pk,x.v);dd=Math.min(dd,x.v/pk-1)}return{s,r,dd,F:r.rows.at(-1).v,irr:xirr(r.rows,o.amt,o.lump),n:r.ev.length}});
+  MC.pv=pv;mcPickDraw();
+  const cols=[['期末金額','F',wan],['年化報酬率','irr',v=>sg(v)],['最大回落','dd',v=>pc(v,0)],['再平衡次數','n',v=>v]];
+  $('mPT').innerHTML='<tr><th>策略</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>'+pv.map(x=>`<tr><td><i class="dot" style="background:${css(COL[x.s.k])};margin-right:6px"></i>${nm[x.s.k]}</td>`+cols.map(c=>`<td data-l="${c[0]}" class="${c[1]==='dd'||(c[1]==='irr'&&x[c[1]]<0)?'neg':''}">${c[2](x[c[1]])}</td>`).join('')+'</tr>').join('');
+  let h='';for(let b=0;b<R.nb;b++){const s=R.starts[p*R.nb+b];let g=1;for(let k=0;k<12;k++)g*=1+SY.r1[s+k];g-=1;
+    h+=`<span class="yb">第${b+1}年：${SY.lab[s+1]}～${SY.lab[Math.min(SY.lab.length-1,s+12)].slice(0,7)} <span class="${g<0?'neg':'pos'}">(${sg(g,0)})</span></span>`}
+  $('mBlk').innerHTML=h}
+function mcPickDraw(){const {pv,R,o,nm}=MC,M=R.M,mut=css('--mut');if($('p4').hidden)return;
+  const invA=Array.from({length:M+1},(_,t)=>o.amt*Math.min(t+1,M)+o.lump);
+  lineChart('mSv2','mTip2',{n:M+1,log:true,xt:t=>t>0&&t%12===0&&(t/12)%(MY>20?5:MY>10?4:2)===0?`${t/12}年`:null,xl:t=>t===0?'開始':`第 ${Math.floor((t-1)/12)+1} 年 ${((t-1)%12)+1} 月`,
+    series:[{v:invA,col:mut,dash:1,w:1.5},...pv.map(x=>({v:x.r.rows.map(r=>r.v),col:css(COL[x.s.k]),w:x.s.k===MKEY?2.4:1.6}))],
+    tipRows:t=>[...pv.map(x=>[nm[x.s.k].replace(/（大盤含息）| ＋ 現金/g,'').replace('0050 原型','0050'),wan(x.r.rows[t].v),css(COL[x.s.k])]),['已投入',wan(invA[t])]]});
+  $('mLg2').innerHTML=pv.map(x=>`<span><i class="dot" style="background:${css(COL[x.s.k])}"></i>${nm[x.s.k]}</span>`).join('')+`<span><i style="width:16px;border-top:2px dashed ${mut}"></i>投入本金</span><span>對數刻度</span>`}
+addEventListener('resize',()=>{if(MC&&!$('p4').hidden)mcDraw()});
 
 }</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
