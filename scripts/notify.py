@@ -30,7 +30,8 @@ def main(argv):
     report = json.loads(rep_p.read_text(encoding="utf-8")) if rep_p.exists() else {}
     state = json.loads(st_p.read_text(encoding="utf-8")) if st_p.exists() else {}
     if not test:
-        if not report.get("date") or report.get("date") == state.get("date"):
+        key = report.get("generatedAt") or report.get("date")
+        if not key or key == state.get("key", state.get("date")):
             print("沒有新的精要，不推播"); return 0
     from pywebpush import webpush, WebPushException
     data = json.dumps(payload(report, test), ensure_ascii=False)
@@ -45,7 +46,7 @@ def main(argv):
             print("推播失敗", code, "（404/410 代表訂閱失效，請在網站重新開啟通知並更新 PUSH_CONFIG）", file=sys.stderr)
     print(f"推播送出 {sent}/{len(cfgs)}")
     if sent and not test:
-        st_p.write_text(json.dumps({"date": report["date"]}), encoding="utf-8")
+        st_p.write_text(json.dumps({"key": report.get("generatedAt") or report.get("date"), "date": report.get("date")}), encoding="utf-8")
     return 0
 
 
