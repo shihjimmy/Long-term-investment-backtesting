@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json macro.json news.json 2>/dev/null || true
+          for f in data.json macro.json news.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || (git commit -m "Update market data [skip ci]" && git push)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

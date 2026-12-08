@@ -14,6 +14,8 @@ from email.utils import parsedate_to_datetime
 UA = {"User-Agent": "Mozilla/5.0 (dca70 personal backtest site; github actions)"}
 TPE = timezone(timedelta(hours=8))
 P50_START, TW_START = "2015-12", "1997-07"
+# Yahoo 的 ^TWII 月線從 1997-08 才開始；1997-07 月底收盤用先前從 Yahoo 取得的值補上（只當回測起點）
+SEED = {"^TWII": {"1997-07": 10066.0}}
 
 
 def get(url, tries=3):
@@ -49,7 +51,7 @@ def monthly(sym, start, field):
     ts = r.get("timestamp") or []
     ind = r["indicators"]
     vals = ind["adjclose"][0]["adjclose"] if field == "adjclose" else ind["quote"][0]["close"]
-    out, last_date = {}, None
+    out, last_date = dict(SEED.get(sym, {})), None
     for t, v in zip(ts, vals):
         if v is None:
             continue
