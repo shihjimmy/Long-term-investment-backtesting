@@ -215,7 +215,7 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 </div>
 <div class="card"><h2>台股正二內扣費用</h2>
 <div class="tw"><table id="fTbl"></table></div>
-<p class="hint">總費用率為 2025 全年實際內扣（經理費＋保管費＋其他），會隨規模與費率調整而變，可直接改格子裡的數字，回測與下面的試算都會跟著用。來源：股感 2026-07 整理（正二）、時報 2026-02（0050）；規模為 2026-06-30。</p></div>
+<p class="hint">總費用率為 2025 全年實際內扣（經理費＋保管費＋其他），會隨規模與費率調整而變，可直接改格子裡的數字，回測與下面的試算都會跟著用。來源：股感 2026-07 整理（正二）、時報 2026-02（0050）；規模為 2026-06-30。</p><p class="hint"><b>持有內容</b>：三檔「加權正2」只用台指期，跟的是加權指數，台積電曝險約是加權指數權重的兩倍（約 8 成）；00631L 跟台灣50，2026 年 5 月起另外買台積電現股，把台積電曝險拉到約 110%，接近台灣50權重的兩倍，所以台積電比大盤強時，00631L 會贏另外三檔、輸的時候也會輸。持有比例每天會變，最新數字看各投信官網的「申購買回清單」。來源：元大投信 2026-05、2026-11 新聞稿（經濟日報、時報轉載）。</p></div>
 <div class="card"><h2>借錢利率和波動，吃掉正二多少？</h2>
 <p class="hint" style="margin:0 0 10px">用 1997 年以來的大盤含息月報酬，一項一項算：理想的 2 倍 → 扣波動耗損 → 扣借錢利息 → 扣費用 ＝ 正二。可以改利率、把波動放大縮小，看結果怎麼變。</p>
 <label class="f">從哪裡開始</label><div class="chips" id="dSt"></div>
@@ -598,7 +598,7 @@ calc();
 let MC=null;
 let RLY=+store.get('rlY','10'),RL=null;
 let SRC=store.get('src','real'),S,RES=[],MODE='v',LOGK=null;
-const ETFS=[{id:'0050',nm:'元大台灣50',ix:'台灣50（原型）',f:0.22,aum:'約 1.1 兆'},{id:'00631L',nm:'元大台灣50正2',ix:'台灣50 單日 2 倍',f:1.16,aum:'2,478.7 億'},{id:'00663L',nm:'國泰臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.93,aum:'163.0 億'},{id:'00675L',nm:'富邦臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.75,aum:'363.8 億'},{id:'00685L',nm:'群益臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.48,aum:'380.7 億'}];
+const ETFS=[{id:'0050',hold:'台灣50 成分股現貨（台積電約 6 成）',nm:'元大台灣50',ix:'台灣50（原型）',f:0.22,aum:'約 1.1 兆'},{id:'00631L',hold:'台指期約 160%＋台積電現股約 37%（2026-11-11 申購買回清單）；2026 年 5 月以前幾乎全用台指期',nm:'元大台灣50正2',ix:'台灣50 單日 2 倍',f:1.16,aum:'2,478.7 億'},{id:'00663L',hold:'台指期為主，約 200% 曝險，不持個股（台積電曝險 ≈ 2 × 加權指數權重約 4 成）',nm:'國泰臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.93,aum:'163.0 億'},{id:'00675L',hold:'台指期為主，約 200% 曝險，不持個股（台積電曝險 ≈ 2 × 加權指數權重約 4 成）',nm:'富邦臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.75,aum:'363.8 億'},{id:'00685L',hold:'台指期為主，約 200% 曝險，不持個股（台積電曝險 ≈ 2 × 加權指數權重約 4 成）',nm:'群益臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.48,aum:'380.7 億'}];
 const fee=id=>{const e=ETFS.find(x=>x.id===id);const v=parseFloat(store.get('fee_'+id,e.f));return isFinite(v)?v:e.f};
 $('bP').innerHTML=ETFS.slice(1).map(e=>`<option value="${e.id}">${e.id} ${e.nm.replace('臺灣加權','').replace('台灣50','')}</option>`).join('');
 $('bP').value=store.get('bP','00631L');
@@ -808,7 +808,7 @@ addEventListener('resize',()=>{if(MC&&!$('p4').hidden)mcDraw()});
 // ---------- 成本 ----------
 ['cW2','cD','cR','cMu','cSg','rH','rL','rDv','dR','dV'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);cost()})});
 function cost(){recov();dec();
-  $('fTbl').innerHTML='<tr><th>ETF</th><th>追蹤</th><th>2025 總費用率</th><th>規模</th></tr>'+ETFS.map(e=>`<tr><td><b>${e.id}</b> ${e.nm}</td><td data-l="追蹤">${e.ix}</td><td data-l="總費用率"><input class="fin" type="number" inputmode="decimal" step="0.01" data-id="${e.id}" value="${fee(e.id)}">%</td><td data-l="規模">${e.aum}</td></tr>`).join('');
+  $('fTbl').innerHTML='<tr><th>ETF</th><th>追蹤</th><th>持有內容</th><th>2025 總費用率</th><th>規模</th></tr>'+ETFS.map(e=>`<tr><td><b>${e.id}</b> ${e.nm}</td><td data-l="追蹤">${e.ix}</td><td data-l="持有內容">${e.hold}</td><td data-l="總費用率"><input class="fin" type="number" inputmode="decimal" step="0.01" data-id="${e.id}" value="${fee(e.id)}">%</td><td data-l="規模">${e.aum}</td></tr>`).join('');
   $('fTbl').className='cards';
   $('fTbl').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{store.set('fee_'+i.dataset.id,i.value);loadSrc(true);MC=null;run();cost()}));
   const w=Math.min(1,Math.max(.05,(+$('cW2').value||50)/100)),d=(+$('cD').value||0)/100,r=(+$('cR').value||0)/100,mu=(+$('cMu').value||0)/100,s=(+$('cSg').value||0)/100;
