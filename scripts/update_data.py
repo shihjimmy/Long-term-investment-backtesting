@@ -321,6 +321,13 @@ def main(site):
         except Exception as e:
             print("FAIL", fn, e, file=sys.stderr)
     try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import daily_model
+        m = daily_model.build(site); m["generatedAt"] = now; write(site / "model.json", m); ok += 1
+        print("ok model.json", m["asOf"], len(m["U"]), {k: v["start"] for k, v in m["px"].items()})
+    except Exception as e:
+        print("FAIL model.json", e, file=sys.stderr)
+    try:
         q = build_quotes()
         tw = build_tw()
         print("tw keys", list(tw), file=sys.stderr)

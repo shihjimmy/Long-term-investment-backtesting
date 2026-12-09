@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data.json macro.json news.json notified.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in data.json model.json macro.json news.json notified.json daily; do if [ -e "$f" ]; then git add "$f"; fi; done
           if ! git diff --cached --quiet; then
             git commit -m "Update market data [skip ci]"
             for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
