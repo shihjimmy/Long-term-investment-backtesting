@@ -136,7 +136,8 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div><label class="f" for="bP">正二用哪一檔</label><select id="bP"></select></div>
 <div><label class="f" for="bY">再平衡方式</label><select id="bY"><option value="band">偏離才調（建議）</option><option value="year">每 12 個月固定調</option><option value="buy">偏離時只用現金加碼、不賣</option></select></div>
 </div>
-<p class="hint">「正二用哪一檔」：資料是 00631L 的實際價格，換成別檔時只調整每年費用差（費用率在「成本」分頁可改），不含追蹤指數不同（台灣50 vs 加權）的差異。現金預設 1.7% 約為台銀一年期定存。門檻 10 代表正二比例跑出 60%–80% 才調整。額外成本只影響「長期模擬」：填 +3 代表假設正二每年比模型多虧 3%（壓力測試）。</p>
+<label class="sopt" style="margin-top:10px"><input type="checkbox" id="bPf"><span><b>正二用「完美每日兩倍」計算</b><span class="d">像書上的算法：每天剛好兩倍，不扣內扣費用、借錢成本和追蹤誤差（逆價差的好處也不另外算）。用來對照書上的數字，看真實成本吃掉多少；實際買 00631L 拿不到這個報酬。</span></span></label>
+<p class="hint">「正二用哪一檔」：資料是 00631L 的實際價格，換成別檔時只調整每年費用差（費用率在「成本」分頁可改），不含追蹤指數不同（台灣50 vs 加權）的差異。現金預設 1.7% 約為台銀一年期定存。門檻 10 代表正二比例跑出 60%–80% 才調整。額外成本只影響「長期模擬」：填 +3 代表假設正二每年比模型多虧 3%（壓力測試），填負數代表比模型少虧。</p>
 </details>
 <button class="go" id="go">開始回測</button>
 </div>
@@ -476,9 +477,11 @@ let ASOF='2026-12-07';
 
 const BUY=0.001425*0.6, SELL=0.001425*0.6+0.001;
 function labels(y,m,n){const a=[];for(let i=0;i<n;i++){const k=m-1+i;a.push(`${y+Math.floor(k/12)}-${String(k%12+1).padStart(2,'0')}`)}a[n-1]=ASOF;return a}
-function series(src,shift){
-  if(src==='real'){const r1=[],r2=[];for(let i=1;i<P50.length;i++){r1.push(P50[i]/P50[i-1]-1);r2.push(PL[i]/PL[i-1]-1)}return{r1,r2,lab:labels(2015,12,P50.length)}}
-  const K=-1.29747,C0=-0.00137736+shift/12,r1=[],r2=[];
+// perf：完美每日兩倍（只算每天重設的波動耗損，不扣費用、借錢成本、追蹤誤差；書上的算法）
+function series(src,shift,perf){
+  const K=-1.29747,p2=r=>Math.exp(2*Math.log1p(r)+K*r*r)-1;
+  if(src==='real'){const r1=[],r2=[];for(let i=1;i<P50.length;i++){const r=P50[i]/P50[i-1]-1;r1.push(r);r2.push(perf?p2(r):PL[i]/PL[i-1]-1)}return{r1,r2,lab:labels(2015,12,P50.length)}}
+  const C0=perf?0:-0.00137736-(shift||0)/12,r1=[],r2=[];
   for(let i=1;i<TW.length;i++){const last=i===TW.length-1;let r=TW[i]/TW[i-1]-1+0.03/12*(last?Math.min(1,(+ASOF.slice(8,10)||30)/30):1);r1.push(r);r2.push(Math.exp(2*Math.log1p(r)+K*r*r+C0)-1)}
   return{r1,r2,lab:labels(1997,7,TW.length)}
 }
@@ -595,13 +598,13 @@ const fee=id=>{const e=ETFS.find(x=>x.id===id);const v=parseFloat(store.get('fee
 $('bP').innerHTML=ETFS.slice(1).map(e=>`<option value="${e.id}">${e.id} ${e.nm.replace('臺灣加權','').replace('台灣50','')}</option>`).join('');
 $('bP').value=store.get('bP','00631L');
 // 資料是 00631L 實價；換成別檔只調整年費差
-function getS(src){const S=series(src,+$('bX').value||0),a=(fee('00631L')-fee($('bP').value))/100/12;if(a)S.r2=S.r2.map(x=>(1+x)*(1+a)-1);return S}
+function getS(src){const pf=$('bPf').checked,S=series(src,+$('bX').value||0,pf),a=pf?0:(fee('00631L')-fee($('bP').value))/100/12;if(a)S.r2=S.r2.map(x=>(1+x)*(1+a)-1);return S}
 const W1=()=>Math.min(.95,Math.max(.05,(+$('w1').value||70)/100)),W1P=()=>Math.round(W1()*100);
 const NAMES=()=>[SRC==='real'?'0050 定期定額':'原型（大盤含息）定期定額',`正二 ${W1P()}% ＋ 現金 ${100-W1P()}%`,'正二 100%',`正二 ${$('cW').value}% ＋ 現金 ${100-$('cW').value}%`];
 const COL=['--c0','--c1','--c2','--c3'];
-const bIds=['bM','bL','bB','bR','bX','bY','bP','w1','cW','k0','k1','k2','k3'];
+const bIds=['bM','bL','bB','bR','bX','bPf','bY','bP','w1','cW','k0','k1','k2','k3'];
 bIds.forEach(id=>{const el=$(id),v=store.get(id,null);if(v!==null){if(el.type==='checkbox')el.checked=v==='1';else el.value=v}
-  el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(id==='bX'||id==='bP')loadSrc(true);MC=null;run()})});
+  el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(id==='bX'||id==='bP'||id==='bPf')loadSrc(true);MC=null;run()})});
 $('cW').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('input',()=>{const v=W1P();if(+$('w1').value>=5&&+$('w1').value<=95){$('qW').value=v;store.set('qW',v);calc();$('cW2').value=v;store.set('cW2',v)}});
 
 function S0(){return series('real',0).lab.at(-1)}
@@ -651,6 +654,7 @@ function table(s,e,amt,lump){
   for(const R of RES)t+=`<p><i class="dot" style="background:${R.col};margin-right:6px"></i><b>${R.name}</b>：變成 <b>${wan(R.F)}</b>，相當於每年 ${sg(R.irr)}。途中最慘從 ${wan(R.pkV)} 跌到 ${wan(R.trV)}（${pc(R.mdd,0)}）。</p>`;
   const b=RES.find(x=>x.k===0),c=RES.find(x=>x.k===1);
   if(b&&c){const d=c.F-b.F;t+=`<p>➜ 正二 ${W1P()}/${100-W1P()} 比${SRC==='real'?' 0050 ':'原型'}${d>=0?'多':'少'} <b>${wan(Math.abs(d))}</b>，代價是最大回落${c.mdd<b.mdd?'多':'少'} ${Math.abs((c.mdd-b.mdd)*100).toFixed(0)} 個百分點。${SRC==='real'?'<br><span class="hint">真實資料只涵蓋 2015 年後的多頭為主時期，切到「長期模擬」看 2000、2008 崩盤時會怎樣。</span>':''}</p>`}
+  if($('bPf').checked)t+=`<p class="hint">⚠ 目前正二用「完美每日兩倍」計算（不扣費用、借錢成本），是理想上限，實際買 00631L 拿不到這個報酬。取消勾選看真實成本下的結果。</p>`;
   $('say').innerHTML=t;
 }
 // ---------- 圖 ----------
