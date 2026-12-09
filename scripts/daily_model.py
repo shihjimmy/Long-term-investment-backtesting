@@ -67,7 +67,9 @@ def save_csv(p, d):
 
 def yahoo_daily(sym, field):
     q = urllib.parse.quote(sym)
-    j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?range=max&interval=1d&events=div,split"))
+    # 注意：range=max 會被 Yahoo 自動降成月線，所以用 period1/period2 指定期間才拿得到日線
+    p2 = int(time.time()) + 86400
+    j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?period1=852076800&period2={p2}&interval=1d&events=div,split"))
     r = j["chart"]["result"][0]
     off = r["meta"].get("gmtoffset", 28800)
     vals = r["indicators"]["adjclose"][0]["adjclose"] if field == "adj" else r["indicators"]["quote"][0]["close"]
@@ -144,7 +146,10 @@ def build(site):
     today = datetime.now(TPE).date()
     tw = load_csv(dd / "twii.csv")
     try:
-        tw.update(yahoo_daily("^TWII", "close"))
+        fresh = yahoo_daily("^TWII", "close")
+        # 整段換新（舊快取可能是錯的月線），抓到的筆數明顯變少才保留舊的
+        if len(fresh) > 0.9 * len(tw):
+            tw = fresh
     except Exception as e:
         print("yahoo ^TWII fail", e, file=sys.stderr)
     etf = {}
@@ -168,6 +173,12 @@ def build(site):
     check_daily("^TWII", tw, 0.115)
     check_daily("報酬指數", tr, 0.115)
     days = sorted(tw)
+    if len(days) < 200 * (int(days[-1][:4]) - 1997):
+        raise ValueError(f"^TWII 只有 {len(days)} 筆，不像日資料")
+    for k, c in etf.items():
+        ks = sorted(c)
+        if len(ks) < 150 * max(1, (date.fromisoformat(ks[-1]) - date.fromisoformat(ks[0])).days / 365.25):
+            raise ValueError(f"{k} 只有 {len(ks)} 筆，不像日資料")
     if not days or days[0][:7] != START:
         raise ValueError(f"^TWII 日線不是從 {START} 開始：{days[:1]}")
     # 2003 以前的股息：用 2003～2007 報酬指數比價格指數每年多出的平均
