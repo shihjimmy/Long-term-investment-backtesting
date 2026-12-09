@@ -496,7 +496,7 @@ function series(src,shift,mode,cs){
   if(mode===true)mode='perf';mode=mode||'cal';
   const K=-1.29747,cc=mode==='perf'?0:mode==='cus'?-((+cs.rf||0)+(+cs.fee||0)+(+cs.prem||0)+(shift||0))/1200:null,p2=r=>Math.exp(2*Math.log1p(r)+K*r*r+cc)-1;
   if(src==='real'){const r1=[],r2=[];for(let i=1;i<P50.length;i++){const r=P50[i]/P50[i-1]-1;r1.push(r);r2.push(cc===null?PL[i]/PL[i-1]-1:p2(r))}return{r1,r2,lab:labels(2015,12,P50.length)}}
-  const C0=cc===null?-0.00137736-(shift||0)/12:cc,r1=[],r2=[];
+  const C0=cc===null?-0.00137736-(shift||0)/1200:cc,r1=[],r2=[];
   for(let i=1;i<TW.length;i++){const last=i===TW.length-1;let r=TW[i]/TW[i-1]-1+0.03/12*(last?Math.min(1,(+ASOF.slice(8,10)||30)/30):1);r1.push(r);r2.push(Math.exp(2*Math.log1p(r)+K*r*r+C0)-1)}
   return{r1,r2,lab:labels(1997,7,TW.length)}
 }

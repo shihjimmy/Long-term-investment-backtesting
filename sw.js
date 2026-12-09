@@ -1,4 +1,4 @@
-const V='dca70-7472fd6925';
+const V='dca70-3499f21812';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){d={title:'今日總經精要',body:e.data?e.data.text():''}}
