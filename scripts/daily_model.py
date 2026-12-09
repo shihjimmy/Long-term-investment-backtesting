@@ -24,7 +24,7 @@ TPE = timezone(timedelta(hours=8))
 START = "1997-07"
 # ETF 一律用證交所每日收盤價（Yahoo 的早期日資料有錯、而且 2016 年前的配息沒有還原），從這個月份開始抓；
 # 分割用 fix_splits 接起來；0050 會配息，另外用證交所「除權除息計算結果表」把配息加回去（還原成含息）
-LEV_START = {"0050": (2003, 6), "00631L": (2014, 10), "00663L": (2016, 1), "00675L": (2016, 1), "00685L": (2016, 6)}
+LEV_START = {"0050": (2010, 1), "00631L": (2014, 10), "00663L": (2016, 7), "00675L": (2016, 10), "00685L": (2017, 3)}  # 證交所 STOCK_DAY 只有 2010 年起；正二為上市月份
 FEE0050 = 0.22  # 0050 2025 年總費用率 %：把 0050 還原價還原成「台灣50 含息指數」時加回
 L631_SWITCH = "2026-05-26"  # 元大公告 00631L 增持台積電現貨、貼近台灣50 兩倍的日期（科技新報 2026-05-26）
 # 中央銀行〈主要利率〉年平均（https://www.cbc.gov.tw/public/data/economic/statistics/key/interest-y.pdf）
@@ -95,6 +95,9 @@ def twse_tr_month(y, m):
     return out
 
 
+FAILS = [0]
+
+
 def twse_stock_month(sym, y, m):
     j = json.loads(get(f"https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date={y}{m:02d}01&stockNo={sym}&response=json"))
     if j.get("stat") != "OK":
@@ -129,6 +132,10 @@ def update_stock(sym, cache, empty, today, budget):
                     empty.add(ym)
             except Exception as e:
                 print("twse stock fail", sym, ym, e, file=sys.stderr)
+                FAILS[0] += 1
+                if FAILS[0] >= 6:  # 證交所連續失敗（可能被限流）：這次先停，下次再補
+                    print("證交所連續失敗，這次先停止補資料", file=sys.stderr)
+                    return calls + budget
             calls += 1
             time.sleep(2.2)
         m += 1
