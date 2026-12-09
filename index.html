@@ -726,7 +726,7 @@ loadSrc(false);run();
 
 // ---------- 分頁之間共用的設定：模擬分頁的欄位和回測分頁同步 ----------
 function link(a,b){const A=$(a),B=$(b),cb=A.type==='checkbox',get=e=>cb?e.checked:e.value,set=(e,v)=>{if(cb)e.checked=v;else e.value=v};
-  set(A,get(B));A.addEventListener(cb?'change':'input',()=>{set(B,get(A));B.dispatchEvent(new Event('input'));if(!$('p4').hidden&&cb)mcRun()});
+  set(A,get(B));A.addEventListener(cb?'change':'input',()=>{set(B,get(A));B.dispatchEvent(new Event('input'));if(!$('p4').hidden&&(cb||A.tagName==='SELECT'))mcRun()});
   B.addEventListener('input',()=>set(A,get(B)));B.addEventListener('change',()=>set(A,get(B)))}
 $('mP').innerHTML=$('bP').innerHTML;
 function cmVis(){['b','m'].forEach(P=>document.querySelectorAll('#'+P+'Rf,#'+P+'Pm').forEach(e=>e.parentElement.style.display=$('bCm').value==='cus'?'':'none'))}
