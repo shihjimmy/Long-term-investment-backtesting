@@ -104,6 +104,11 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 .lt-dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
 #rpB p{margin:0 0 8px}#rpB ul{margin:0 0 8px;padding-left:20px}#rpB li{margin:3px 0}
 [hidden]{display:none!important}
+.rph{font:700 18px "Noto Sans TC",sans-serif;margin:0 0 8px}.rpl{margin:0 0 12px;padding-left:20px;font-weight:600}.rpl li{margin:3px 0}
+.rpg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}.rpt{background:var(--soft);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}.rpt span{font-size:12.5px;color:var(--mut)}.rpt b{font-size:16px}.rpt i{font-style:normal;font-size:13px}
+.rps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.rpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rpi b{display:block;margin-bottom:4px}.rpi p{margin:0;font-size:14.5px;line-height:1.7}.rpk{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mut);margin-bottom:4px}
+.rpy p{margin:6px 0 0}.rpw{font-weight:700;margin:4px 0 6px}.rpwt td:first-child{white-space:nowrap;color:var(--mut);width:1%;padding-right:12px}
+@media(max-width:640px){.rpg{grid-template-columns:repeat(2,1fr)}.rps{grid-template-columns:1fr}.rpwt td:first-child{white-space:normal;width:34%}}
 </style></head><body><div class="wrap">
 <h1>正二 + 現金 定期定額回測</h1>
 <p class="sub">選期間 → 填金額 → 勾策略 → 看比較表。<span id="upd"></span></p>
@@ -136,7 +141,8 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div><label class="f" for="bP">正二用哪一檔</label><select id="bP"></select></div>
 <div><label class="f" for="bY">再平衡方式</label><select id="bY"><option value="band">偏離才調（建議）</option><option value="year">每 12 個月固定調</option><option value="buy">偏離時只用現金加碼、不賣</option></select></div>
 </div>
-<label class="sopt" style="margin-top:10px"><input type="checkbox" id="bPf"><span><b>正二用「完美每日兩倍」計算</b><span class="d">像書上的算法：每天剛好兩倍，不扣內扣費用、借錢成本和追蹤誤差（逆價差的好處也不另外算）。用來對照書上的數字，看真實成本吃掉多少；實際買 00631L 拿不到這個報酬。</span></span></label>
+<div class="grid g3" style="margin-top:10px"><div><label class="f" for="bCm">正二成本怎麼算</label><select id="bCm"><option value="cal">歷史校準（預設）</option><option value="cus">自己設定三項成本</option><option value="perf">完美每日兩倍（不扣成本）</option></select></div><div class="cus"><label class="f" for="bRf">借貸利率 %/年</label><input id="bRf" type="number" inputmode="decimal" step="0.1" value="1.7"></div><div class="cus"><label class="f" for="bPm">期貨溢價 %/年</label><input id="bPm" type="number" inputmode="decimal" step="0.5" value="0"></div></div>
+<details class="qa" style="margin-top:6px"><summary>三種算法差在哪？成本有哪些？</summary><ul class="foot"><li><b>歷史校準</b>：用 00631L 2015–2026 的真實價格反推平均成本，內扣、借貸、正逆價差全部已經算在裡面（換別檔只調整內扣差）。</li><li><b>自己設定</b>：正二每年 ≈ 2 × 大盤含息報酬 − 波動耗損 − 借貸利率 − 內扣 − 期貨溢價。內扣用「正二用哪一檔」那檔的費用率（「試算」分頁的費用表可改）。</li><li><b>借貸利率從哪來</b>：期貨合理價 ＝ 現貨 ＋ 到期前利息 − 到期前股息。買期貨不用付全額，省下的錢放定存賺利息，所以期貨價格會把利息加回去；正二拿 1 倍的錢做 2 倍，等於多出的 1 倍要付這個利息。大約等於台灣短期利率（定存 1.5～2%）。</li><li><b>正逆價差不要重複算</b>：台股的逆價差主要就是股息，股息已經在「大盤含息」裡了。這裡只填超出合理價的部分：正數＝期貨比合理價貴、正二多付（最近 ETF 搶買期貨時偏貴）；負數＝比合理價便宜、正二多賺。</li><li><b>完美每日兩倍</b>：書上的算法，只扣每天重設的波動耗損，是理想上限。</li></ul></details>
 <p class="hint">「正二用哪一檔」：資料是 00631L 的實際價格，換成別檔時只調整每年費用差（費用率在「成本」分頁可改），不含追蹤指數不同（台灣50 vs 加權）的差異。現金預設 1.7% 約為台銀一年期定存。門檻 10 代表正二比例跑出 60%–80% 才調整。額外成本只影響「長期模擬」：填 +3 代表假設正二每年比模型多虧 3%（壓力測試），填負數代表比模型少虧。</p>
 </details>
 <button class="go" id="go">開始回測</button>
@@ -180,7 +186,8 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div><label class="f" for="mL">一開始單筆（元）</label><input id="mL" type="number" inputmode="numeric" min="0" step="10000" value="0"></div>
 <div><label class="f" for="mN">模擬幾次</label><select id="mN"><option>1000</option><option selected>3000</option><option>10000</option></select></div></div>
 <div class="grid g3" style="margin-top:12px"><div><label class="f" for="mW1">正二比例 %（其餘現金）</label><input id="mW1" type="number" inputmode="numeric" min="5" max="95" step="5"></div><div><label class="f" for="mB">偏離門檻（百分點）</label><input id="mB" type="number" inputmode="numeric" min="0" max="40" step="1"></div><div><label class="f" for="mR">現金年利率 %</label><input id="mR" type="number" inputmode="decimal" step="0.05"></div></div>
-<div style="margin-top:10px;font-size:14px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mk2">也比較正二 100%</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mk3">也比較對照組：正二 <input class="inl" id="mcW" type="number" inputmode="numeric" min="5" max="95" step="5">%</label></div>
+<div class="grid g3" style="margin-top:10px"><div><label class="f" for="mP">正二用哪一檔</label><select id="mP"></select></div><div><label class="f" for="mCm">正二成本怎麼算</label><select id="mCm"><option value="cal">歷史校準（預設）</option><option value="cus">自己設定三項成本</option><option value="perf">完美每日兩倍（不扣成本）</option></select></div><div class="cus"><label class="f" for="mRf">借貸利率 %/年</label><input id="mRf" type="number" inputmode="decimal" step="0.1" value="1.7"></div><div class="cus"><label class="f" for="mPm">期貨溢價 %/年</label><input id="mPm" type="number" inputmode="decimal" step="0.5" value="0"></div></div>
+<details class="qa" style="margin-top:6px"><summary>三種算法差在哪？成本有哪些？</summary><ul class="foot"><li><b>歷史校準</b>：用 00631L 2015–2026 的真實價格反推平均成本，內扣、借貸、正逆價差全部已經算在裡面（換別檔只調整內扣差）。</li><li><b>自己設定</b>：正二每年 ≈ 2 × 大盤含息報酬 − 波動耗損 − 借貸利率 − 內扣 − 期貨溢價。內扣用「正二用哪一檔」那檔的費用率（「試算」分頁的費用表可改）。</li><li><b>借貸利率從哪來</b>：期貨合理價 ＝ 現貨 ＋ 到期前利息 − 到期前股息。買期貨不用付全額，省下的錢放定存賺利息，所以期貨價格會把利息加回去；正二拿 1 倍的錢做 2 倍，等於多出的 1 倍要付這個利息。大約等於台灣短期利率（定存 1.5～2%）。</li><li><b>正逆價差不要重複算</b>：台股的逆價差主要就是股息，股息已經在「大盤含息」裡了。這裡只填超出合理價的部分：正數＝期貨比合理價貴、正二多付（最近 ETF 搶買期貨時偏貴）；負數＝比合理價便宜、正二多賺。</li><li><b>完美每日兩倍</b>：書上的算法，只扣每天重設的波動耗損，是理想上限。</li></ul></details><div style="margin-top:10px;font-size:14px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mk2">也比較正二 100%</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mk3">也比較對照組：正二 <input class="inl" id="mcW" type="number" inputmode="numeric" min="5" max="95" step="5">%</label></div>
 <p class="hint" style="margin:8px 0 0">0050 一定會一起比。這些設定和「回測」分頁是同一組，改哪邊兩邊都會跟著變，也會記在這支手機上。</p>
 <button class="go" id="mGo">開始模擬</button>
 <p class="hint" id="mInfo"></p>
@@ -215,7 +222,7 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 </div>
 <div class="card"><h2>台股正二內扣費用</h2>
 <div class="tw"><table id="fTbl"></table></div>
-<p class="hint">總費用率為 2025 全年實際內扣（經理費＋保管費＋其他），會隨規模與費率調整而變，可直接改格子裡的數字，回測與下面的試算都會跟著用。來源：股感 2026-07 整理（正二）、時報 2026-02（0050）；規模為 2026-06-30。</p><p class="hint"><b>持有內容</b>：三檔「加權正2」只用台指期，跟的是加權指數，台積電曝險約是加權指數權重的兩倍（約 8 成）；00631L 跟台灣50，2026 年 5 月起另外買台積電現股，把台積電曝險拉到約 110%，接近台灣50權重的兩倍，所以台積電比大盤強時，00631L 會贏另外三檔、輸的時候也會輸。持有比例每天會變，最新數字看各投信官網的「申購買回清單」。來源：元大投信 2026-05、2026-11 新聞稿（經濟日報、時報轉載）。</p></div>
+<p class="hint">總費用率為 2025 全年實際內扣（經理費＋保管費＋其他），會隨規模與費率調整而變，可直接改格子裡的數字，回測與下面的試算都會跟著用。來源：股感 2026-07 整理（正二）、時報 2026-02（0050）；規模為 2026-06-30。</p><p class="hint"><b>持有</b>：加權正2 只用台指期（台積電曝險約 8 成）；00631L 自 2026-05 起加買台積電現股，台積電曝險約 110%，台積電強時贏另外三檔、弱時輸。比例每天變，最新看各投信「申購買回清單」（00631L 為 2026-11-11 清單）。</p></div>
 <div class="card"><h2>借錢利率和波動，吃掉正二多少？</h2>
 <p class="hint" style="margin:0 0 10px">用 1997 年以來的大盤含息月報酬，一項一項算：理想的 2 倍 → 扣波動耗損 → 扣借錢利息 → 扣費用 ＝ 正二。可以改利率、把波動放大縮小，看結果怎麼變。</p>
 <label class="f">從哪裡開始</label><div class="chips" id="dSt"></div>
@@ -482,11 +489,13 @@ let ASOF='2026-12-07';
 
 const BUY=0.001425*0.6, SELL=0.001425*0.6+0.001;
 function labels(y,m,n){const a=[];for(let i=0;i<n;i++){const k=m-1+i;a.push(`${y+Math.floor(k/12)}-${String(k%12+1).padStart(2,'0')}`)}a[n-1]=ASOF;return a}
-// perf：完美每日兩倍（只算每天重設的波動耗損，不扣費用、借錢成本、追蹤誤差；書上的算法）
-function series(src,shift,perf){
-  const K=-1.29747,p2=r=>Math.exp(2*Math.log1p(r)+K*r*r)-1;
-  if(src==='real'){const r1=[],r2=[];for(let i=1;i<P50.length;i++){const r=P50[i]/P50[i-1]-1;r1.push(r);r2.push(perf?p2(r):PL[i]/PL[i-1]-1)}return{r1,r2,lab:labels(2015,12,P50.length)}}
-  const C0=perf?0:-0.00137736-(shift||0)/12,r1=[],r2=[];
+// mode：'cal' 歷史校準（00631L 2015–2026 反推的平均淨成本）｜'cus' 自訂成本 cs={rf,fee,prem}（%/年）｜'perf' 完美每日兩倍（只算波動耗損）
+// 自訂：ln(1+R2) = 2ln(1+r1) + K·r1² − (借貸利率 + 內扣 + 期貨溢價)/12；r1 已含股息（逆價差主要就是股息，不重複加）
+function series(src,shift,mode,cs){
+  if(mode===true)mode='perf';mode=mode||'cal';
+  const K=-1.29747,cc=mode==='perf'?0:mode==='cus'?-((+cs.rf||0)+(+cs.fee||0)+(+cs.prem||0)+(shift||0))/1200:null,p2=r=>Math.exp(2*Math.log1p(r)+K*r*r+cc)-1;
+  if(src==='real'){const r1=[],r2=[];for(let i=1;i<P50.length;i++){const r=P50[i]/P50[i-1]-1;r1.push(r);r2.push(cc===null?PL[i]/PL[i-1]-1:p2(r))}return{r1,r2,lab:labels(2015,12,P50.length)}}
+  const C0=cc===null?-0.00137736-(shift||0)/12:cc,r1=[],r2=[];
   for(let i=1;i<TW.length;i++){const last=i===TW.length-1;let r=TW[i]/TW[i-1]-1+0.03/12*(last?Math.min(1,(+ASOF.slice(8,10)||30)/30):1);r1.push(r);r2.push(Math.exp(2*Math.log1p(r)+K*r*r+C0)-1)}
   return{r1,r2,lab:labels(1997,7,TW.length)}
 }
@@ -598,18 +607,19 @@ calc();
 let MC=null;
 let RLY=+store.get('rlY','10'),RL=null;
 let SRC=store.get('src','real'),S,RES=[],MODE='v',LOGK=null;
-const ETFS=[{id:'0050',hold:'台灣50 成分股現貨（台積電約 6 成）',nm:'元大台灣50',ix:'台灣50（原型）',f:0.22,aum:'約 1.1 兆'},{id:'00631L',hold:'台指期約 160%＋台積電現股約 37%（2026-11-11 申購買回清單）；2026 年 5 月以前幾乎全用台指期',nm:'元大台灣50正2',ix:'台灣50 單日 2 倍',f:1.16,aum:'2,478.7 億'},{id:'00663L',hold:'台指期為主，約 200% 曝險，不持個股（台積電曝險 ≈ 2 × 加權指數權重約 4 成）',nm:'國泰臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.93,aum:'163.0 億'},{id:'00675L',hold:'台指期為主，約 200% 曝險，不持個股（台積電曝險 ≈ 2 × 加權指數權重約 4 成）',nm:'富邦臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.75,aum:'363.8 億'},{id:'00685L',hold:'台指期為主，約 200% 曝險，不持個股（台積電曝險 ≈ 2 × 加權指數權重約 4 成）',nm:'群益臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.48,aum:'380.7 億'}];
+const ETFS=[{id:'0050',hold:'現股（台積電約 6 成）',nm:'元大台灣50',ix:'台灣50（原型）',f:0.22,aum:'約 1.1 兆'},{id:'00631L',hold:'台指期 160%＋台積電現股 37%',nm:'元大台灣50正2',ix:'台灣50 單日 2 倍',f:1.16,aum:'2,478.7 億'},{id:'00663L',hold:'台指期 200%',nm:'國泰臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.93,aum:'163.0 億'},{id:'00675L',hold:'台指期 200%',nm:'富邦臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.75,aum:'363.8 億'},{id:'00685L',hold:'台指期 200%',nm:'群益臺灣加權正2',ix:'加權指數 單日 2 倍',f:0.48,aum:'380.7 億'}];
 const fee=id=>{const e=ETFS.find(x=>x.id===id);const v=parseFloat(store.get('fee_'+id,e.f));return isFinite(v)?v:e.f};
 $('bP').innerHTML=ETFS.slice(1).map(e=>`<option value="${e.id}">${e.id} ${e.nm.replace('臺灣加權','').replace('台灣50','')}</option>`).join('');
 $('bP').value=store.get('bP','00631L');
 // 資料是 00631L 實價；換成別檔只調整年費差
-function getS(src){const pf=$('bPf').checked,S=series(src,+$('bX').value||0,pf),a=pf?0:(fee('00631L')-fee($('bP').value))/100/12;if(a)S.r2=S.r2.map(x=>(1+x)*(1+a)-1);return S}
+function getS(src){const md=$('bCm').value,S=series(src,+$('bX').value||0,md,{rf:+$('bRf').value||0,prem:+$('bPm').value||0,fee:fee($('bP').value)}),a=md==='cal'?(fee('00631L')-fee($('bP').value))/100/12:0;if(a)S.r2=S.r2.map(x=>(1+x)*(1+a)-1);return S}
 const W1=()=>Math.min(.95,Math.max(.05,(+$('w1').value||70)/100)),W1P=()=>Math.round(W1()*100);
 const NAMES=()=>[SRC==='real'?'0050 定期定額':'原型（大盤含息）定期定額',`正二 ${W1P()}% ＋ 現金 ${100-W1P()}%`,'正二 100%',`正二 ${$('cW').value}% ＋ 現金 ${100-$('cW').value}%`];
 const COL=['--c0','--c1','--c2','--c3'];
-const bIds=['bM','bL','bB','bR','bX','bPf','bY','bP','w1','cW','k0','k1','k2','k3'];
+if(store.get('bPf',null)==='1'&&store.get('bCm',null)===null)store.set('bCm','perf');
+const bIds=['bM','bL','bB','bR','bX','bCm','bRf','bPm','bY','bP','w1','cW','k0','k1','k2','k3'];
 bIds.forEach(id=>{const el=$(id),v=store.get(id,null);if(v!==null){if(el.type==='checkbox')el.checked=v==='1';else el.value=v}
-  el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(id==='bX'||id==='bP'||id==='bPf')loadSrc(true);MC=null;run()})});
+  el.addEventListener('input',()=>{store.set(id,el.type==='checkbox'?(el.checked?'1':'0'):el.value);if(['bX','bP','bCm','bRf','bPm'].includes(id))loadSrc(true);if(id==='bCm')cmVis();MC=null;run()})});
 $('cW').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('click',e=>e.stopPropagation());$('w1').addEventListener('input',()=>{const v=W1P();if(+$('w1').value>=5&&+$('w1').value<=95){$('qW').value=v;store.set('qW',v);calc();$('cW2').value=v;store.set('cW2',v)}});
 
 function S0(){return series('real',0).lab.at(-1)}
@@ -659,7 +669,7 @@ function table(s,e,amt,lump){
   for(const R of RES)t+=`<p><i class="dot" style="background:${R.col};margin-right:6px"></i><b>${R.name}</b>：變成 <b>${wan(R.F)}</b>，相當於每年 ${sg(R.irr)}。途中最慘從 ${wan(R.pkV)} 跌到 ${wan(R.trV)}（${pc(R.mdd,0)}）。</p>`;
   const b=RES.find(x=>x.k===0),c=RES.find(x=>x.k===1);
   if(b&&c){const d=c.F-b.F;t+=`<p>➜ 正二 ${W1P()}/${100-W1P()} 比${SRC==='real'?' 0050 ':'原型'}${d>=0?'多':'少'} <b>${wan(Math.abs(d))}</b>，代價是最大回落${c.mdd<b.mdd?'多':'少'} ${Math.abs((c.mdd-b.mdd)*100).toFixed(0)} 個百分點。${SRC==='real'?'<br><span class="hint">真實資料只涵蓋 2015 年後的多頭為主時期，切到「長期模擬」看 2000、2008 崩盤時會怎樣。</span>':''}</p>`}
-  if($('bPf').checked)t+=`<p class="hint">⚠ 目前正二用「完美每日兩倍」計算（不扣費用、借錢成本），是理想上限，實際買 00631L 拿不到這個報酬。取消勾選看真實成本下的結果。</p>`;
+  {const md=$('bCm').value;if(md==='perf')t+=`<p class="hint">⚠ 目前正二用「完美每日兩倍」計算（不扣費用、借錢成本），是理想上限，實際買 00631L 拿不到這個報酬。進階設定改回「歷史校準」看真實成本下的結果。</p>`;else if(md==='cus')t+=`<p class="hint">正二成本用你設定的：借貸 ${+$('bRf').value||0}%＋內扣 ${fee($('bP').value)}%＋期貨溢價 ${+$('bPm').value||0}% ＝ 每年 ${((+$('bRf').value||0)+fee($('bP').value)+(+$('bPm').value||0)).toFixed(2)}%（另扣波動耗損）。${SRC==='real'?'真實資料模式下，正二改用「0050 含息 × 每日兩倍 − 這些成本」重算，不是 00631L 的實際價格。':''}</p>`}
   $('say').innerHTML=t;
 }
 // ---------- 圖 ----------
@@ -718,7 +728,10 @@ loadSrc(false);run();
 function link(a,b){const A=$(a),B=$(b),cb=A.type==='checkbox',get=e=>cb?e.checked:e.value,set=(e,v)=>{if(cb)e.checked=v;else e.value=v};
   set(A,get(B));A.addEventListener(cb?'change':'input',()=>{set(B,get(A));B.dispatchEvent(new Event('input'));if(!$('p4').hidden&&cb)mcRun()});
   B.addEventListener('input',()=>set(A,get(B)));B.addEventListener('change',()=>set(A,get(B)))}
-[['mW1','w1'],['mB','bB'],['mR','bR'],['mk2','k2'],['mk3','k3'],['mcW','cW']].forEach(x=>link(...x));
+$('mP').innerHTML=$('bP').innerHTML;
+function cmVis(){['b','m'].forEach(P=>document.querySelectorAll('#'+P+'Rf,#'+P+'Pm').forEach(e=>e.parentElement.style.display=$('bCm').value==='cus'?'':'none'))}
+[['mP','bP'],['mCm','bCm'],['mRf','bRf'],['mPm','bPm'],['mW1','w1'],['mB','bB'],['mR','bR'],['mk2','k2'],['mk3','k3'],['mcW','cW']].forEach(x=>link(...x));
+cmVis();
 
 // ---------- 通用折線圖 ----------
 function lineChart(svgId,tipId,o){
@@ -808,7 +821,7 @@ addEventListener('resize',()=>{if(MC&&!$('p4').hidden)mcDraw()});
 // ---------- 成本 ----------
 ['cW2','cD','cR','cMu','cSg','rH','rL','rDv','dR','dV'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);cost()})});
 function cost(){recov();dec();
-  $('fTbl').innerHTML='<tr><th>ETF</th><th>追蹤</th><th>持有內容</th><th>2025 總費用率</th><th>規模</th></tr>'+ETFS.map(e=>`<tr><td><b>${e.id}</b> ${e.nm}</td><td data-l="追蹤">${e.ix}</td><td data-l="持有內容">${e.hold}</td><td data-l="總費用率"><input class="fin" type="number" inputmode="decimal" step="0.01" data-id="${e.id}" value="${fee(e.id)}">%</td><td data-l="規模">${e.aum}</td></tr>`).join('');
+  $('fTbl').innerHTML='<tr><th>ETF</th><th>追蹤</th><th>持有</th><th>2025 總費用率</th><th>規模</th></tr>'+ETFS.map(e=>`<tr><td><b>${e.id}</b> ${e.nm}</td><td data-l="追蹤">${e.ix}</td><td data-l="持有">${e.hold}</td><td data-l="總費用率"><input class="fin" type="number" inputmode="decimal" step="0.01" data-id="${e.id}" value="${fee(e.id)}">%</td><td data-l="規模">${e.aum}</td></tr>`).join('');
   $('fTbl').className='cards';
   $('fTbl').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{store.set('fee_'+i.dataset.id,i.value);loadSrc(true);MC=null;run();cost()}));
   const w=Math.min(1,Math.max(.05,(+$('cW2').value||50)/100)),d=(+$('cD').value||0)/100,r=(+$('cR').value||0)/100,mu=(+$('cMu').value||0)/100,s=(+$('cSg').value||0)/100;
@@ -1027,14 +1040,23 @@ function twRender(m){const t=m&&m.tw;if(!t||!t.signal||!t.signal.length){$('twC'
   if(pm){const pp=t.pmi.at(-2);rows.push([`製造業 PMI（${pm.ym}）`,pm.pmi.toFixed(1),pp?(pm.pmi-pp.pmi).toFixed(1):'—']);if(pm.nmi!=null)rows.push([`非製造業 NMI（${pm.ym}）`,pm.nmi.toFixed(1),pp&&pp.nmi!=null?(pm.nmi-pp.nmi).toFixed(1):'—'])}
   $('twT').innerHTML='<tr><th>指標</th><th>最新</th><th>變化</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="${+r[2]>0?'pos':+r[2]<0?'neg':''}">${+r[2]>0?'+':''}${r[2]}</td></tr>`).join('')}
 let RP=undefined;
+// 數字上色：+x% 綠、-x% 紅
+function rpHi(t){return esc(t).replace(/([（(]?)([+＋\-−]\d[\d,.]*\s?%)/g,(m,a,b)=>`${a}<span class="${/^[+＋]/.test(b)?'pos':'neg'}">${b}</span>`)}
+// 「標題：內容」拆成粗體標題
+function rpSplit(t){const k=t.indexOf('：');return k>0&&k<=30?[t.slice(0,k),t.slice(k+1)]:['',t]}
 async function rpRender(){if(RP===undefined)RP=await getJ('report.json');const r=RP;$('rpC').hidden=false;if(!r||!r.title){$('rpT').textContent='';$('rpB').innerHTML='<p class="hint">今天的精要還沒產生。每天早上 7:53 由 Claude 整理好後會放在這裡，並通知你。</p>';return}
   $('rpT').textContent=`${r.date||''}　由 Claude 每天早上整理（${r.generatedAt||''}）`;
-  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-  $('rpB').innerHTML=`<p><b>${esc(r.title)}</b></p>${(r.summary||[]).map(x=>`<p>${esc(x)}</p>`).join('')}`+
-    (r.watch&&r.watch.length?`<p><b>接下來要注意</b></p><ul>${li(r.watch)}</ul>`:'')+
-    (r.forYou?`<p><b>跟你的正二規則有什麼關係</b></p><p>${esc(r.forYou)}</p>`:'')+
+  const Q=(MK&&MK.m&&MK.m.quotes)||[],pick=[['^TWII','加權'],['0050.TW','0050'],['00631L.TW','00631L'],['2330.TW','台積電'],['^GSPC','S&P 500'],['^SOX','費半'],['^VIX','VIX'],['TWD=X','美元/台幣']];
+  const tiles=pick.map(([sy,nm])=>{const q=Q.find(x=>x.sym===sy);if(!q)return'';const c=q.chg;return `<div class="rpt"><span>${nm}</span><b>${fpx(q.price)}</b><i class="${c>0?'pos':c<0?'neg':''}">${c==null?'':(c>0?'▲':c<0?'▼':'')+pc(Math.abs(c),2)}</i></div>`}).join('');
+  const secs=r.sections&&r.sections.length?r.sections:(r.summary||[]).map(x=>{const [h,b]=rpSplit(x);return{head:h,body:b}});
+  const tl=r.tldr&&r.tldr.length?`<ul class="rpl">${r.tldr.map(x=>`<li>${rpHi(x)}</li>`).join('')}</ul>`:'';
+  const W=(r.watch||[]).map(x=>typeof x==='string'?(([a,b])=>({when:a,what:b}))(rpSplit(x)):x);
+  $('rpB').innerHTML=`<p class="rph">${esc(r.title)}</p>${tl}`+(tiles?`<div class="rpg">${tiles}</div>`:'')+
+    `<div class="rps">${secs.map(x=>`<div class="rpi">${x.tag?`<span class="rpk">${esc(x.tag)}</span>`:''}${x.head?`<b>${esc(x.head)}</b>`:''}<p>${rpHi(x.body||'')}</p></div>`).join('')}</div>`+
+    (r.forYou?`<div class="say rpy"><b>跟你的正二規則有什麼關係</b><p>${rpHi(r.forYou)}</p></div>`:'')+
+    (W.length?`<p class="rpw">接下來要注意</p><table class="lt rpwt">${W.map(x=>`<tr><td>${esc(x.when||'')}</td><td>${esc(x.what||'')}</td></tr>`).join('')}</table>`:'')+
     (r.sources&&r.sources.length?`<details class="qa"><summary>參考來源</summary><ul>${r.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details>`:'')+
-    '<p class="hint">這是 AI 摘要，可能有錯；不是投資建議。</p>'}
+    '<p class="hint">這是 AI 摘要，可能有錯；不是投資建議。上方數字是網站自動抓的最新行情。</p>'}
 
 // ---------- 推播通知：金鑰在手機產生，訂閱碼由使用者貼到 GitHub Secret ----------
 const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
