@@ -1,50 +1,33 @@
 {
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-09 08:05",
-  "title": "Fed 升息前夕，美股反彈費半續弱",
-  "summary": [
-    "美股 12/8 止跌回升：軟體與資安股大漲帶動，道瓊收 50,739 點（+0.63%），S&P 500 收 7,257 點（+0.48%），那斯達克收 24,026 點（+0.84%），道瓊結束三連跌。",
-    "半導體仍偏弱：費城半導體收 8,934 點（-0.65%），輝達再跌約 0.8%、連五天走低，前四天累計跌逾 16%；美方起訴一宗將輝達伺服器轉運中國的案件，財報延遲申報的陰影也還在。台積電 ADR 收 337.64 美元（-0.93%）。",
-    "台股 12/8 盤中一度急殺逾 640 點，尾盤翻紅，加權指數收 38,977 點（+0.23%）；台積電收 2,130 元（-0.47%），00631L 收 24.68 元（-0.08%），0050 收 91.3 元（-0.38%）。新台幣小升至約 32.95 兌 1 美元。",
-    "聯準會兩天會議於台北時間 12/10 凌晨揭曉，期貨市場幾乎完全押注升息一碼，目標區間由 3.75–4.00% 升至 4.00–4.25%；美債 10 年殖利率仍在 5% 附近，市場更關心新的點陣圖會不會暗示明年繼續升息。利率高檔對高估值科技股與台股權值股是持續壓力。",
-    "台灣通膨偏熱：11 月 CPI 年增 2.53%，連 7 個月高於 2%；11 月製造業 PMI 從 62.5 降到 58.6，仍在擴張區，10 月景氣燈號 40 分、續亮紅燈。台灣央行 12 月理監事會是否升息，各家看法分歧。",
-    "總經影響：美國升息讓借錢變貴，目的是讓消費和投資降溫、把通膨壓下來；但利率高也會壓低股票估值，尤其是科技與半導體股，台股權重集中在這些股票，所以正二跟著波動放大。另外美國利率比台灣高時，資金會傾向換成美元，台幣有變弱的壓力，外資也可能賣台股；目前央行守住 32 字頭，這個效應還不明顯。"
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10 07:55",
+  "title": "Fed 升息一碼，費半逆勢大漲",
+  "tldr": [
+    "Fed 升息一碼至 4.00–4.25%，明年恐再升兩次",
+    "費半 +3.29%，美股三大指數收平盤附近",
+    "台股 -0.88%、00631L -2.15%，台積電今除息"
+  ],
+  "sections": [
+    {"tag": "利率", "head": "Fed 全票升息一碼", "body": "12 比 0 升息 0.25 個百分點至 4.00–4.25%，官員預估明年底約 4.6%；10 年美債殖利率反降至約 4.94%。"},
+    {"tag": "美股", "head": "費半大漲，大盤收平", "body": "費半 +3.29%；S&P 500 +0.01%、那斯達克 +0.16%、道瓊 -0.01%。美光盤中漲逾 8%，帶動晶片股。"},
+    {"tag": "台股", "head": "外資連四賣，台股收黑", "body": "加權 -0.88% 收 38,633 點，台積電 -0.47%，外資賣超約 357 億元；台積電今除息 7 元，指數約少 55 點。"},
+    {"tag": "匯率", "head": "台幣貶破 33 元", "body": "新台幣收 33.016 兌 1 美元，Fed 決議前資金回流美元；美國利率較高，台幣偏弱壓力仍在。"},
+    {"tag": "台灣景氣", "head": "景氣仍熱，PMI 降溫", "body": "10 月景氣燈號 40 分續亮紅燈；11 月製造業 PMI 58.6，低於 10 月的 62.5，但仍在擴張區（高於 50）。"},
+    {"tag": "總經影響", "head": "升息早被預期，晶片股回神", "body": "升息→借錢變貴、壓通膨；但市場早已預期，美債利率反降→科技股估值壓力稍減→費半反彈。明年若續升、台幣偏弱，正二波動仍大。"}
   ],
   "watch": [
-    "12/10（四）凌晨約 3:00 台北時間：聯準會利率決議、點陣圖與主席華許（Warsh）記者會",
-    "12/10（四）晚上 9:30 台北時間：美國 11 月 CPI",
-    "12/10（四）美國時間：黃仁勳赴眾議院情報委員會作證，及輝達延遲財報的後續",
-    "12 月中旬：台灣央行理監事會，關注是否升息與房市信用管制"
+    {"when": "12/10（四）晚上 9:30", "what": "美國 11 月 CPI 通膨數據"},
+    {"when": "12/10（四）", "what": "台積電除息 7 元、公布 11 月營收"},
+    {"when": "12/11（五）凌晨", "what": "美股消化 CPI 與博通財報"}
   ],
-  "forYou": "00631L 收 24.68 元，比一年高點 41.94 元低約 41%；加權指數離一年高點約 22%。若這段下跌讓正二占比低於你設定的偏離門檻，依規則會觸發再平衡（把部分現金移入正二）；是否觸發要看你帳上的實際比例。",
+  "forYou": "00631L 收 24.15 元，比一年高點 41.94 元低約 42%，昨日 -2.15%、約是 0050（-0.93%）的兩倍多。若正二占比已低於你設定的偏離門檻，依規則會觸發再平衡（把部分現金移入正二）；是否觸發要看帳上實際比例。",
   "sources": [
-    {
-      "title": "Wall Street indexes advance as tech rebounds, investors await Fed decision（Reuters／Investing.com）",
-      "url": "https://au.investing.com/news/economy-news/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision-4821586"
-    },
-    {
-      "title": "Daily Market Summary for Tuesday, December 8, 2026（Vista Partners）",
-      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
-    },
-    {
-      "title": "美股收盤》科技股領漲 台積電ADR跌0.93%（自由財經）",
-      "url": "https://ec.ltn.com.tw/article/breakingnews/5667154"
-    },
-    {
-      "title": "升息也嚇不倒？大型科技股帶頭衝 美股多收紅（壹蘋新聞網）",
-      "url": "https://news.nextapple.com/finance/20261209/42582CE7644C84FD33830852A234E156"
-    },
-    {
-      "title": "Bond traders are betting on more Fed rate hikes beyond December（MarketWatch／Morningstar）",
-      "url": "https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december"
-    },
-    {
-      "title": "11月CPI年增2.53%機票漲勢5年最大（中央社）",
-      "url": "https://www.cna.com.tw/news/afe/202612080251.aspx"
-    },
-    {
-      "title": "行情與總經資料 macro.json（本站）",
-      "url": "https://github.com/shihjimmy/Long-term-investment-backtesting/blob/main/macro.json"
-    }
+    {"title": "聯準會升息1碼，費城半導體指數卻上漲3.29%（風傳媒／中央社）", "url": "https://www.storm.mg/article/11189470"},
+    {"title": "Stock market today: Fed signals more rate hikes in 2027（Yahoo Finance）", "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"},
+    {"title": "台股量縮收跌344點 台積電跌10元至2120（ETtoday）", "url": "https://finance.ettoday.net/news/3285937"},
+    {"title": "台股收盤再走弱！跌343點 台積電收跌10元（Yahoo新聞）", "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E5%86%8D%E8%B5%B0%E5%BC%B1-%E8%B7%8C343%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%94%B6%E8%B7%8C10%E5%85%83-054506572.html"},
+    {"title": "台積電ADR9日上漲1.12%（中央社／Yahoo股市）", "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BBadr9%E6%97%A5%E4%B8%8A%E6%BC%B23-79%E7%BE%8E%E5%85%83%E6%BC%B2%E5%B9%851-12-%E6%8A%98%E5%8F%B0%E8%82%A12254-53%E5%85%83-214617250.html"},
+    {"title": "Preview: Due December 10 - U.S. November CPI（Continuum Economics）", "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm"},
+    {"title": "行情與總經資料 macro.json（本站）", "url": "https://github.com/shihjimmy/Long-term-investment-backtesting/blob/main/macro.json"}
   ]
 }
