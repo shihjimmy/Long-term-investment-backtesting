@@ -8,7 +8,7 @@
 2. 用日資料算「每天剛好 2 倍」的正二（理論值，不扣任何成本），按月彙總：
    - U[m]   ：加權報酬指數（含息）當月報酬
    - P2[m]  ：每天 2 倍加權報酬指數、連乘到月底的當月報酬（已含每日重設的波動耗損）
-   - P2L[m] ：00631L 的追蹤標的版本：2026-05-26 起改用台灣50（0050 還原價加回 0050 費用）
+   - P2L[m] ：00631L 的版本：2026-05-26 起改用 1/3 加權含息＋2/3 台灣50 含息（0050 還原價加回費用）的每日 2 倍
    2003 年以前沒有報酬指數：用加權價格指數＋「2003～2007 年報酬指數比價格指數每年多出的平均幅度」當股息
 3. 年度利率（中央銀行統計，年平均）：商業本票 31-90 天次級市場利率（期貨隱含的借錢利率）、
    一年期存款牌告利率（現金定存利率），換成每月一個值
@@ -23,13 +23,19 @@ UA = {"User-Agent": "Mozilla/5.0 (dca70 personal backtest site; github actions)"
 TPE = timezone(timedelta(hours=8))
 START = "1997-07"
 # ETF 一律用證交所每日收盤價（Yahoo 的早期日資料有錯、而且 2016 年前的配息沒有還原），從這個月份開始抓；
-# 分割用 fix_splits 接起來；0050 會配息，另外用證交所「除權除息計算結果表」把配息加回去（還原成含息）
+# 分割用官方比例（SPLITS）接起來；0050 會配息，另外用證交所「除權除息計算結果表」把配息加回去（還原成含息）
 LEV_START = {"0050": (2010, 1), "00631L": (2014, 10), "00663L": (2016, 7), "00675L": (2016, 10), "00685L": (2017, 3)}  # 證交所 STOCK_DAY 只有 2010 年起；正二為上市月份
 FEE0050 = 0.22  # 0050 2025 年總費用率 %：把 0050 還原價還原成「台灣50 含息指數」時加回
 L631_SWITCH = "2026-05-26"  # 元大公告 00631L 增持台積電現貨、貼近台灣50 兩倍的日期（科技新報 2026-05-26）
-# 中央銀行〈主要利率〉年平均（https://www.cbc.gov.tw/public/data/economic/statistics/key/interest-y.pdf）
-# 年: (商業本票31-90天期次級市場利率, 一年期存款牌告利率)；2026 尚無年資料，暫用 2025
-RATES = {1997: (6.83, 6.025), 1998: (6.81, 5.44), 1999: (4.88, 5.03), 2000: (4.91, 5.0), 2001: (3.69, 2.41),
+# 之後的持有約為台指期 160%＋台積電現股約 40%，不是純 2 倍台灣50；用日資料回歸約 0.68×加權＋1.35×台灣50，
+# 所以模型用 2 ×（1/3 加權含息 ＋ 2/3 台灣50 含息）近似
+MIX631 = (1 / 3, 2 / 3)
+# ETF 分割（復牌日, 一拆幾）：證交所／投信公告。復牌日以前的收盤價除以比例接起來，停牌期間的真實漲跌保留在復牌價裡
+SPLITS = {"0050": [("2025-06-18", 4)], "00663L": [("2025-06-11", 7)], "00631L": [("2026-03-31", 22)], "00685L": [("2026-07-07", 24)]}
+# 中央銀行〈主要利率〉年資料（https://www.cbc.gov.tw/public/data/economic/statistics/key/interest-y.pdf）
+# 年: (商業本票31-90天期次級市場利率：年平均, 一年期存款牌告利率：期底＝年底值)；2026 尚無年資料，暫用 2025
+# 定存是年底值，整年套用會用到「年底才知道」的利率：改用（前一年底＋當年底）÷ 2
+RATES = {1996: (5.79, 6.02), 1997: (6.83, 6.025), 1998: (6.81, 5.44), 1999: (4.88, 5.03), 2000: (4.91, 5.0), 2001: (3.69, 2.41),
          2002: (2.03, 1.86), 2003: (1.05, 1.4), 2004: (0.99, 1.52), 2005: (1.27, 1.99), 2006: (1.54, 2.2),
          2007: (1.9, 2.62), 2008: (1.92, 1.42), 2009: (0.24, 0.89), 2010: (0.38, 1.13), 2011: (0.7, 1.36),
          2012: (0.79, 1.36), 2013: (0.69, 1.36), 2014: (0.62, 1.36), 2015: (0.58, 1.21), 2016: (0.39, 1.04),
@@ -119,7 +125,7 @@ def update_stock(sym, cache, empty, today, budget):
     """補齊某檔 ETF 每個月的收盤價；上市前沒有資料的月份記在 empty，不再重抓。回傳用掉的請求數。"""
     have = {k[:7] for k in cache} | empty
     y, m = LEV_START[sym]
-    recent = {(today.replace(day=1) - timedelta(days=1)).strftime("%Y-%m"), today.strftime("%Y-%m")}
+    recent = recent_months(today)
     calls = 0
     while (y, m) <= (today.year, today.month) and calls < budget:
         ym = "%04d-%02d" % (y, m)
@@ -162,7 +168,7 @@ def twse_div_year(sym, y, today):
 def update_div(sym, cache, done, today):
     """配息還原係數（除息前收盤 ÷ 除息參考價），每年一個請求；今年和去年每天重抓。"""
     for y in range(2003, today.year + 1):
-        if str(y) in done and y < today.year - 1:
+        if str(y) in done and (y < today.year - 1 or (y == today.year - 1 and today.month > 1)):
             continue
         try:
             cache.update(twse_div_year(sym, y, today))
@@ -185,11 +191,19 @@ def adjust_div(px, fac):
     return out
 
 
+def recent_months(today):
+    """每次都重抓「這個月」（補新的交易日）；上個月只在月初 5 天內再確認一次，之後就不再重抓。"""
+    r = {today.strftime("%Y-%m")}
+    if today.day <= 5:
+        r.add((today.replace(day=1) - timedelta(days=1)).strftime("%Y-%m"))
+    return r
+
+
 def update_tr(cache, today, max_calls=400):
     """補齊 2003-01 起每個月；已有完整月份就跳過，最近兩個月每天重抓。"""
     have = {k[:7] for k in cache}
     y, m, calls = 2003, 1, 0
-    recent = {(today.replace(day=1) - timedelta(days=1)).strftime("%Y-%m"), today.strftime("%Y-%m")}
+    recent = recent_months(today)
     while (y, m) <= (today.year, today.month) and calls < max_calls:
         ym = "%04d-%02d" % (y, m)
         if ym not in have or ym in recent:
@@ -226,17 +240,18 @@ def months(a, b):
 
 
 def fix_splits(name, d, lim=0.35):
-    """Yahoo 的還原價偶爾在分割（例如 0050 2025-06 一拆四）前後沒有對齊，造成一天 −75% 這種不可能的跳動
-    （國內 ETF 一天最多漲跌 10%，2 倍 ETF 最多 20%）。遇到這種跳動，把之前的價格整段乘上跳動比例接起來。"""
-    ks = sorted(d)
+    """用 SPLITS 的官方比例把分割前的收盤價接起來。之後如果還有不可能的跳動（國內 ETF 一天最多 ±10%，
+    2 倍 ETF ±20%；分割停牌好幾天也不會超過 35%），代表有新的分割沒登記，直接報錯，不自己猜比例。"""
     out = dict(d)
-    for i in range(len(ks) - 1, 0, -1):
-        a, b = ks[i - 1], ks[i]
+    for day, ratio in SPLITS.get(name, []):
+        for k in out:
+            if k < day:
+                out[k] /= ratio
+    ks = sorted(out)
+    for a, b in zip(ks, ks[1:]):
         r = out[b] / out[a]
         if not (1 - lim < r < 1 + lim):
-            print(f"修正 {name} {a}→{b} 跳動 {r - 1:.1%}（視為分割未還原）", file=sys.stderr)
-            for k in ks[:i]:
-                out[k] *= r
+            raise ValueError(f"{name} {a}→{b} 跳動 {r - 1:.1%}：可能是新的分割，請把官方比例加進 SPLITS")
     return out
 
 
@@ -336,10 +351,11 @@ def build(site):
         for k, r in sorted(by_m.get(ym, [])):
             g *= 1 + r
             gu *= 1 + 2 * r
-            rl = t50.get(k, r) if k >= L631_SWITCH else r
+            rl = MIX631[0] * r + MIX631[1] * t50.get(k, r) if k >= L631_SWITCH else r
             gl *= 1 + 2 * rl
         U.append(g - 1); P2.append(gu - 1); P2L.append(gl - 1); ND.append(len(by_m.get(ym, [])))
-        yr = int(ym[:4]); cp, dep = RATES.get(yr, RATES[max(RATES)])
+        yr = int(ym[:4]); cp = RATES.get(yr, RATES[max(RATES)])[0]
+        dep = (RATES.get(yr - 1, RATES[max(RATES)])[1] + RATES.get(yr, RATES[max(RATES)])[1]) / 2
         RF.append(cp); DEP.append(dep)
     # 各檔正二與 0050 的月底還原價（從第一個完整月底開始）
     px = {}
@@ -357,7 +373,7 @@ def build(site):
     as_of = days[-1]
     model = {"asOf": as_of, "start": START, "lab": lab, "U": [round(x, 7) for x in U], "P2": [round(x, 7) for x in P2],
              "P2L": [round(x, 7) for x in P2L], "RF": RF, "DEP": DEP, "ND": ND, "px": px,
-             "divPre2003": round(dy * 100, 3), "trFrom": t0, "l631Switch": L631_SWITCH, "fee0050": FEE0050,
+             "divPre2003": round(dy * 100, 3), "trFrom": t0, "l631Switch": L631_SWITCH, "mix631": MIX631, "fee0050": FEE0050,
              "source": "日資料：臺灣證券交易所（發行量加權股價報酬指數、ETF 每日收盤價、除權除息計算結果表）、Yahoo Finance（2003 年前加權指數）；利率：中央銀行主要利率年資料"}
     for k in ("U", "P2", "P2L"):
         for x in model[k]:

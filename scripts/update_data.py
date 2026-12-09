@@ -323,8 +323,14 @@ def main(site):
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import daily_model
-        m = daily_model.build(site); m["generatedAt"] = now; write(site / "model.json", m); ok += 1
-        print("ok model.json", m["asOf"], len(m["U"]), {k: v["start"] for k, v in m["px"].items()})
+        old = json.loads((site / "model.json").read_text(encoding="utf-8")) if (site / "model.json").exists() else {}
+        today, hour = datetime.now(TPE).strftime("%Y-%m-%d"), datetime.now(TPE).hour
+        # 一天只需要更新一次：今天的收盤已經有了，或今天早上已經跑過（收盤前不會有新資料），就跳過
+        if old.get("asOf") == today or (hour < 14 and str(old.get("generatedAt", "")).startswith(today)):
+            print("skip model.json：今天已更新過")
+        else:
+            m = daily_model.build(site); m["generatedAt"] = now; write(site / "model.json", m); ok += 1
+            print("ok model.json", m["asOf"], len(m["U"]), {k: v["start"] for k, v in m["px"].items()})
     except Exception as e:
         print("FAIL model.json", e, file=sys.stderr)
     try:
