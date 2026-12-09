@@ -144,7 +144,7 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 </div>
 <div class="grid g3" style="margin-top:10px"><div><label class="f" for="bCm">正二成本怎麼算</label><select id="bCm"><option value="cal">歷史校準（預設）</option><option value="cus">自己設定三項成本</option><option value="perf">完美每日兩倍（不扣成本）</option></select></div><div class="cus"><label class="f" for="bRf">借貸利率 %/年</label><input id="bRf" type="number" inputmode="decimal" step="0.1" value="1.7"></div><div class="cus"><label class="f" for="bPm">期貨溢價 %/年</label><input id="bPm" type="number" inputmode="decimal" step="0.5" value="0"></div></div>
 <details class="qa" style="margin-top:6px"><summary>三種算法差在哪？成本有哪些？</summary><ul class="foot"><li><b>歷史校準</b>：用 00631L 2015–2026 的真實價格反推平均成本，內扣、借貸、正逆價差全部已經算在裡面（換別檔只調整內扣差）。</li><li><b>自己設定</b>：正二每年 ≈ 2 × 大盤含息報酬 − 波動耗損 − 借貸利率 − 內扣 − 期貨溢價。內扣用「正二用哪一檔」那檔的費用率（「試算」分頁的費用表可改）。</li><li><b>借貸利率從哪來</b>：期貨合理價 ＝ 現貨 ＋ 到期前利息 − 到期前股息。買期貨不用付全額，省下的錢放定存賺利息，所以期貨價格會把利息加回去；正二拿 1 倍的錢做 2 倍，等於多出的 1 倍要付這個利息。大約等於台灣短期利率（定存 1.5～2%）。</li><li><b>正逆價差不要重複算</b>：台股的逆價差主要就是股息，股息已經在「大盤含息」裡了。這裡只填超出合理價的部分：正數＝期貨比合理價貴、正二多付（最近 ETF 搶買期貨時偏貴）；負數＝比合理價便宜、正二多賺。</li><li><b>完美每日兩倍</b>：書上的算法，只扣每天重設的波動耗損，是理想上限。</li></ul></details>
-<p class="hint">「正二用哪一檔」：資料是 00631L 的實際價格，換成別檔時只調整每年費用差（費用率在「成本」分頁可改），不含追蹤指數不同（台灣50 vs 加權）的差異。現金預設 1.7% 約為台銀一年期定存。門檻 10 代表正二比例跑出 60%–80% 才調整。額外成本只影響「長期模擬」：填 +3 代表假設正二每年比模型多虧 3%（壓力測試），填負數代表比模型少虧。</p>
+<p class="hint">「正二用哪一檔」：資料是 00631L 的實際價格，換成別檔時只調整每年費用差（費用率在「成本」分頁可改），不含追蹤指數不同（台灣50 vs 加權）的差異。現金預設 1.7% 約為台銀一年期定存。門檻 10 代表正二比例跑出 60%–80% 才調整。額外成本會影響「長期模擬」和「自己設定成本」（真實價格＋歷史校準時用的是 00631L 實際價格，不受影響）：填 +3 代表假設正二每年比模型多虧 3%（壓力測試），填負數代表比模型少虧。</p>
 </details>
 <button class="go" id="go">開始回測</button>
 </div>
@@ -261,8 +261,8 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div class="card" id="gpC" hidden><h2>正二實際落後監測</h2>
 <div class="say" id="gpS"></div>
 <div class="tw" style="margin-top:8px"><table id="gpT"></table></div>
-<button class="go" id="gpGo" style="margin-top:10px">把建議值套用到回測的「額外成本」，看結果 →</button>
-<ul class="how"><li><b>在比什麼</b>：00631L 的真實報酬，對比網站模型（大盤含息 × 每日兩倍，再扣掉 2015–2026 校準出的平均成本）。差距＝真實比模型多虧（正數）或少虧（負數）多少，換算成每年。</li><li><b>為什麼會變</b>：內扣費用很固定，會變的是借錢利息和期貨溢價。ETF 搶著做多期貨時，正二每月換倉要多付錢，差距就會變大。</li><li><b>怎麼用</b>：建議值用近 3 年（近 1 年太短、雜訊大）。按上面的按鈕會自動填好並跳到「回測」，就能看在最近這種成本下，你的策略還贏不贏 0050。每天跟著資料自動更新。</li></ul></div>
+<button class="go" id="gpGo" style="margin-top:10px">把建議值套用到回測（長期模擬）看結果 →</button>
+<ul class="how"><li><b>在比什麼</b>：00631L 的真實報酬，對比網站模型（大盤含息 × 每日兩倍，再扣掉 2015–2026 校準出的平均成本）。差距＝真實比模型多虧（正數）或少虧（負數）多少，換算成每年。</li><li><b>為什麼會變</b>：內扣費用很固定，會變的是借錢利息和期貨溢價。ETF 搶著做多期貨時，正二每月換倉要多付錢，差距就會變大。</li><li><b>怎麼用</b>：建議值用近 3 年（近 1 年太短、雜訊大）。按上面的按鈕會自動填好、切到「長期模擬」並跳到「回測」，就能看在最近這種成本下，你的策略還贏不贏 0050。每天跟著資料自動更新。</li></ul></div>
 <div class="card" id="twC" hidden><h2>台灣景氣燈號</h2><div id="twS"></div>
 <div class="tw" style="margin-top:8px"><table id="twT"></table></div>
 <ul class="how"><li><b>景氣對策信號</b>：國發會每月用 9 項指標打分數（9～45 分），換成燈號：紅燈（38 分以上）過熱、黃紅燈（32～37）偏熱、綠燈（23～31）穩定、黃藍燈（17～22）偏冷、藍燈（16 以下）衰退。約每月 27 日公布上個月。</li><li><b>領先指標</b>（不含趨勢）：通常比景氣早幾個月轉向，100 以上且上升代表擴張。<b>PMI</b>（採購經理人指數）：50 以上代表製造業擴張。</li><li>燈號是描述「現在景氣」，不是買賣訊號：紅燈時股市常已漲很多，藍燈時常是長期投資的好時機。照規則定期投入就好。</li></ul></div>
@@ -418,7 +418,7 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <p><b>上面 7 個分頁各做什麼</b>（手機上顯示兩個字）：</p>
 <div class="tw"><table class="lt"><tr><th>分頁</th><th>用來做什麼</th><th>什麼時候用</th></tr><tr><td>回測</td><td>用過去的真實價格，看某個比例、每月投入多少，現在會變多少、途中最慘跌多少；進階設定可以選正二成本怎麼算（歷史校準、自己設定、書上的完美兩倍）</td><td>決定比例的時候</td></tr><tr><td>模擬</td><td>把歷史打散重拼成幾千種未來，看好運、普通、壞運各會怎樣、贏 0050 的機率；正二成本設定和回測同一組</td><td>決定比例的時候</td></tr><tr><td>試算</td><td>三個計算機：大跌後買進每年賺多少、正二被利息和波動吃掉多少、正二加定存跟 0050 誰划算；中間的表列出四檔正二的內扣費用和持有內容（台指期多少、台積電現股多少）</td><td>想搞懂原理、選哪一檔的時候</td></tr><tr><td>本月</td><td>填持有股數（自動算市值）、現金、這個月要投入的錢，告訴你買多少元、約幾股、要不要再平衡</td><td><b>每個月</b></td></tr><tr><td>市場</td><td>最上面是每天早上 Claude 整理的「今日總經精要」（重點、行情格、分類小卡、接下來要注意的時間表）；再來是最新行情、「正二實際落後監測」、台灣景氣燈號、美國總經數據、總經新聞，每天自動更新</td><td>每天早上收到通知、或想看看現在市場怎樣</td></tr><tr><td>教學</td><td>就是這裡</td><td>第一次、或忘記的時候</td></tr><tr><td>說明</td><td>名詞、計算規則、資料來源、模擬準不準；最下面可以設定每日精要的推播通知</td><td>有疑問、或要設定通知的時候</td></tr></table></div>
 <p><b>第一次使用，建議這樣走一遍</b>：</p>
-<ol class="foot" style="font-size:14.5px;color:var(--ink)"><li>讀教學第 0～8 課，至少看懂第 4 課（為什麼不是 2 倍）和第 7 課（再平衡）。</li><li>到「回測」：在「主策略」填你想要的正二比例（例如 60、70），看比較表和「換個起點還會贏嗎」。記得也切到「長期模擬」看 2000、2008 年的崩盤。開始月份、結束月份都可以選到某一個月；想重現書上單筆投入的例子，就把每月金額填 0、單筆填金額。</li><li>同一頁打開「進階設定」，看「正二成本怎麼算」：預設「歷史校準」是用 00631L 真實價格反推的平均成本；選「自己設定」可以分別填借貸利率和期貨溢價（內扣用你選的那檔）；選「完美每日兩倍」就是書上的算法，可以拿來對照真實成本吃掉多少。到「市場」分頁的「正二實際落後監測」，按按鈕就會把最近 3 年量到的落後幅度填進「額外成本」並跳回回測，看最近這種成本下還贏不贏 0050。</li><li>到「模擬」：選投資幾年，按「開始模擬」，看最差 5% 和一般情況。比例、門檻、正二用哪一檔、成本怎麼算在這裡也能改，和回測是同一組設定，改了會自動重算。建議用「歷史校準」和「自己設定（期貨溢價填 3～5）」各跑一次，當作樂觀和保守兩種情境。</li><li>做第 10 課的檢查清單，確定最壞情況撐得住。</li><li>決定好比例和門檻後，寫下來，以後不要因為新聞或漲跌臨時改。</li></ol>
+<ol class="foot" style="font-size:14.5px;color:var(--ink)"><li>讀教學第 0～8 課，至少看懂第 4 課（為什麼不是 2 倍）和第 7 課（再平衡）。</li><li>到「回測」：在「主策略」填你想要的正二比例（例如 60、70），看比較表和「換個起點還會贏嗎」。記得也切到「長期模擬」看 2000、2008 年的崩盤。開始月份、結束月份都可以選到某一個月；想重現書上單筆投入的例子，就把每月金額填 0、單筆填金額。</li><li>同一頁打開「進階設定」，看「正二成本怎麼算」：預設「歷史校準」是用 00631L 真實價格反推的平均成本；選「自己設定」可以分別填借貸利率和期貨溢價（內扣用你選的那檔）；選「完美每日兩倍」就是書上的算法，可以拿來對照真實成本吃掉多少。到「市場」分頁的「正二實際落後監測」，按按鈕就會把最近 3 年量到的落後幅度填進「額外成本」、切到「長期模擬」並跳回回測，看如果以後都是最近這種成本，還贏不贏 0050。</li><li>到「模擬」：選投資幾年，按「開始模擬」，看最差 5% 和一般情況。比例、門檻、正二用哪一檔、成本怎麼算在這裡也能改，和回測是同一組設定，改了會自動重算。建議用「歷史校準」和「自己設定（期貨溢價填 3～5）」各跑一次，當作樂觀和保守兩種情境。</li><li>做第 10 課的檢查清單，確定最壞情況撐得住。</li><li>決定好比例和門檻後，寫下來，以後不要因為新聞或漲跌臨時改。</li></ol>
 <p><b>之後每個月只要做這件事</b>：</p>
 <ol class="foot" style="font-size:14.5px;color:var(--ink)"><li>發薪後打開「本月」。</li><li>選你買的是哪一檔正二，填你現在持有幾股（券商 App 的庫存裡有），網站會用最新價格自動算出市值；現金填你準備給正二用的那筆錢。</li><li>填這個月要投入多少。</li><li>照大字寫的去做：通常是「買正二多少、存現金多少」，下面會換算成大約幾股；比例跑出門檻時會告訴你要多買或賣多少。</li></ol>
 <p><b>小提醒</b></p>
@@ -670,7 +670,7 @@ function table(s,e,amt,lump){
   for(const R of RES)t+=`<p><i class="dot" style="background:${R.col};margin-right:6px"></i><b>${R.name}</b>：變成 <b>${wan(R.F)}</b>，相當於每年 ${sg(R.irr)}。途中最慘從 ${wan(R.pkV)} 跌到 ${wan(R.trV)}（${pc(R.mdd,0)}）。</p>`;
   const b=RES.find(x=>x.k===0),c=RES.find(x=>x.k===1);
   if(b&&c){const d=c.F-b.F;t+=`<p>➜ 正二 ${W1P()}/${100-W1P()} 比${SRC==='real'?' 0050 ':'原型'}${d>=0?'多':'少'} <b>${wan(Math.abs(d))}</b>，代價是最大回落${c.mdd<b.mdd?'多':'少'} ${Math.abs((c.mdd-b.mdd)*100).toFixed(0)} 個百分點。${SRC==='real'?'<br><span class="hint">真實資料只涵蓋 2015 年後的多頭為主時期，切到「長期模擬」看 2000、2008 崩盤時會怎樣。</span>':''}</p>`}
-  {const md=$('bCm').value;if(md==='perf')t+=`<p class="hint">⚠ 目前正二用「完美每日兩倍」計算（不扣費用、借錢成本），是理想上限，實際買 00631L 拿不到這個報酬。進階設定改回「歷史校準」看真實成本下的結果。</p>`;else if(md==='cus')t+=`<p class="hint">正二成本用你設定的：借貸 ${+$('bRf').value||0}%＋內扣 ${fee($('bP').value)}%＋期貨溢價 ${+$('bPm').value||0}% ＝ 每年 ${((+$('bRf').value||0)+fee($('bP').value)+(+$('bPm').value||0)).toFixed(2)}%（另扣波動耗損）。${SRC==='real'?'真實資料模式下，正二改用「0050 含息 × 每日兩倍 − 這些成本」重算，不是 00631L 的實際價格。':''}</p>`}
+  {const md=$('bCm').value;if(md==='perf')t+=`<p class="hint">⚠ 目前正二用「完美每日兩倍」計算（不扣費用、借錢成本），是理想上限，實際買 00631L 拿不到這個報酬。進階設定改回「歷史校準」看真實成本下的結果。</p>`;else if(md==='cus')t+=`<p class="hint">正二成本用你設定的：借貸 ${+$('bRf').value||0}%＋內扣 ${fee($('bP').value)}%＋期貨溢價 ${+$('bPm').value||0}% ${+$('bX').value?`＋額外成本 ${+$('bX').value}%`:''} ＝ 每年 ${((+$('bRf').value||0)+fee($('bP').value)+(+$('bPm').value||0)+(+$('bX').value||0)).toFixed(2)}%（另扣波動耗損）。${SRC==='real'?'真實資料模式下，正二改用「0050 含息 × 每日兩倍 − 這些成本」重算，不是 00631L 的實際價格。':''}</p>`}
   $('say').innerHTML=t;
 }
 // ---------- 圖 ----------
@@ -1031,8 +1031,8 @@ function gapRender(){if(typeof PL==='undefined'||PL.length<40){$('gpC').hidden=t
   const lv=g3>2?'正二最近比模型<b>更貴</b>：期貨溢價或借錢成本偏高，回測結果可能太樂觀。':g3<-2?'正二最近比模型<b>更便宜</b>（逆價差多吃到一些），回測結果可能偏保守。':'正二最近的成本跟模型差不多，回測結果可信度正常。';
   $('gpS').innerHTML=`近 3 年 00631L 每年比模型<b>${g3>=0?'多虧':'少虧'} ${Math.abs(g3).toFixed(1)}%</b>。${lv}<br>建議「模擬正二額外成本」填 <b>${sug>=0?'+':''}${sug}</b>（目前填 ${+$('bX').value||0}）。`;
   $('gpT').innerHTML='<thead><tr><th>期間</th><th>00631L 實際年化</th><th>模型年化</th><th>每年多虧</th></tr></thead><tbody>'+W.map(([t,r])=>`<tr><td>${t}<br><small class="hint">${r.from} 起</small></td><td>${f(r.real)}</td><td>${f(r.mod)}</td><td><b>${f(r.gap)}</b></td></tr>`).join('')+'</tbody>';
-  $('gpGo').textContent=`把 ${sug>=0?'+':''}${sug} 套用到回測的「額外成本」，看結果 →`;
-  $('gpGo').onclick=()=>{const el=$('bX');el.value=sug;el.dispatchEvent(new Event('input'));if($('bCm').value==='perf'){$('bCm').value='cal';$('bCm').dispatchEvent(new Event('input'))}
+  $('gpGo').textContent=`把 ${sug>=0?'+':''}${sug} 套用到回測（長期模擬）看結果 →`;
+  $('gpGo').onclick=()=>{const el=$('bX');el.value=sug;el.dispatchEvent(new Event('input'));if($('bCm').value!=='cal'){$('bCm').value='cal';$('bCm').dispatchEvent(new Event('input'))}if(SRC!=='synth'){const b=document.querySelector('#src button[data-v=synth]');if(b)b.click()}
     goTab('1');const ad=el.closest('details');if(ad)ad.open=true;setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)},60)}}
 function twRender(m){const t=m&&m.tw;if(!t||!t.signal||!t.signal.length){$('twC').hidden=true;return}$('twC').hidden=false;
   const s=t.signal,L=s.at(-1),P=s.at(-2),pm=t.pmi&&t.pmi.length?t.pmi.at(-1):null;
