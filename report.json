@@ -7,7 +7,8 @@
     "半導體仍偏弱：費城半導體收 8,934 點（-0.65%），輝達再跌約 0.8%、連五天走低，前四天累計跌逾 16%；美方起訴一宗將輝達伺服器轉運中國的案件，財報延遲申報的陰影也還在。台積電 ADR 收 337.64 美元（-0.93%）。",
     "台股 12/8 盤中一度急殺逾 640 點，尾盤翻紅，加權指數收 38,977 點（+0.23%）；台積電收 2,130 元（-0.47%），00631L 收 24.68 元（-0.08%），0050 收 91.3 元（-0.38%）。新台幣小升至約 32.95 兌 1 美元。",
     "聯準會兩天會議於台北時間 12/10 凌晨揭曉，期貨市場幾乎完全押注升息一碼，目標區間由 3.75–4.00% 升至 4.00–4.25%；美債 10 年殖利率仍在 5% 附近，市場更關心新的點陣圖會不會暗示明年繼續升息。利率高檔對高估值科技股與台股權值股是持續壓力。",
-    "台灣通膨偏熱：11 月 CPI 年增 2.53%，連 7 個月高於 2%；11 月製造業 PMI 從 62.5 降到 58.6，仍在擴張區，10 月景氣燈號 40 分、續亮紅燈。台灣央行 12 月理監事會是否升息，各家看法分歧。"
+    "台灣通膨偏熱：11 月 CPI 年增 2.53%，連 7 個月高於 2%；11 月製造業 PMI 從 62.5 降到 58.6，仍在擴張區，10 月景氣燈號 40 分、續亮紅燈。台灣央行 12 月理監事會是否升息，各家看法分歧。",
+    "總經影響：美國升息讓借錢變貴，目的是讓消費和投資降溫、把通膨壓下來；但利率高也會壓低股票估值，尤其是科技與半導體股，台股權重集中在這些股票，所以正二跟著波動放大。另外美國利率比台灣高時，資金會傾向換成美元，台幣有變弱的壓力，外資也可能賣台股；目前央行守住 32 字頭，這個效應還不明顯。"
   ],
   "watch": [
     "12/10（四）凌晨約 3:00 台北時間：聯準會利率決議、點陣圖與主席華許（Warsh）記者會",
@@ -17,12 +18,33 @@
   ],
   "forYou": "00631L 收 24.68 元，比一年高點 41.94 元低約 41%；加權指數離一年高點約 22%。若這段下跌讓正二占比低於你設定的偏離門檻，依規則會觸發再平衡（把部分現金移入正二）；是否觸發要看你帳上的實際比例。",
   "sources": [
-    {"title": "Wall Street indexes advance as tech rebounds, investors await Fed decision（Reuters／Investing.com）", "url": "https://au.investing.com/news/economy-news/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision-4821586"},
-    {"title": "Daily Market Summary for Tuesday, December 8, 2026（Vista Partners）", "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"},
-    {"title": "美股收盤》科技股領漲 台積電ADR跌0.93%（自由財經）", "url": "https://ec.ltn.com.tw/article/breakingnews/5667154"},
-    {"title": "升息也嚇不倒？大型科技股帶頭衝 美股多收紅（壹蘋新聞網）", "url": "https://news.nextapple.com/finance/20261209/42582CE7644C84FD33830852A234E156"},
-    {"title": "Bond traders are betting on more Fed rate hikes beyond December（MarketWatch／Morningstar）", "url": "https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december"},
-    {"title": "11月CPI年增2.53%機票漲勢5年最大（中央社）", "url": "https://www.cna.com.tw/news/afe/202612080251.aspx"},
-    {"title": "行情與總經資料 macro.json（本站）", "url": "https://github.com/shihjimmy/Long-term-investment-backtesting/blob/main/macro.json"}
+    {
+      "title": "Wall Street indexes advance as tech rebounds, investors await Fed decision（Reuters／Investing.com）",
+      "url": "https://au.investing.com/news/economy-news/wall-street-indexes-gain-as-tech-rebounds-investors-await-fed-decision-4821586"
+    },
+    {
+      "title": "Daily Market Summary for Tuesday, December 8, 2026（Vista Partners）",
+      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
+    },
+    {
+      "title": "美股收盤》科技股領漲 台積電ADR跌0.93%（自由財經）",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5667154"
+    },
+    {
+      "title": "升息也嚇不倒？大型科技股帶頭衝 美股多收紅（壹蘋新聞網）",
+      "url": "https://news.nextapple.com/finance/20261209/42582CE7644C84FD33830852A234E156"
+    },
+    {
+      "title": "Bond traders are betting on more Fed rate hikes beyond December（MarketWatch／Morningstar）",
+      "url": "https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december"
+    },
+    {
+      "title": "11月CPI年增2.53%機票漲勢5年最大（中央社）",
+      "url": "https://www.cna.com.tw/news/afe/202612080251.aspx"
+    },
+    {
+      "title": "行情與總經資料 macro.json（本站）",
+      "url": "https://github.com/shihjimmy/Long-term-investment-backtesting/blob/main/macro.json"
+    }
   ]
 }
