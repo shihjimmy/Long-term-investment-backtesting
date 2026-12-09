@@ -2,8 +2,9 @@
 
 做三件事：
 1. 抓日資料並快取在 <網站>/daily/：
-   - Yahoo Finance 日線：^TWII（加權價格指數）、0050／00631L／00663L／00675L／00685L（還原價 adjclose）
-   - 證交所「發行量加權股價報酬指數」（含息，2003-01-02 起），每月一個 API 請求，已抓過的月份不重抓
+   - Yahoo Finance 日線：^TWII（加權價格指數，只用 2003 年以前）
+   - 證交所「發行量加權股價報酬指數」（含息，2003-01-02 起）、0050 與四檔正二每日收盤價，每月一個 API 請求，已抓過的月份不重抓；
+     0050 的配息用證交所「除權除息計算結果表」還原
 2. 用日資料算「每天剛好 2 倍」的正二（理論值，不扣任何成本），按月彙總：
    - U[m]   ：加權報酬指數（含息）當月報酬
    - P2[m]  ：每天 2 倍加權報酬指數、連乘到月底的當月報酬（已含每日重設的波動耗損）
@@ -21,7 +22,9 @@ from pathlib import Path
 UA = {"User-Agent": "Mozilla/5.0 (dca70 personal backtest site; github actions)"}
 TPE = timezone(timedelta(hours=8))
 START = "1997-07"
-ETF_SYMS = {"0050": "0050.TW", "00631L": "00631L.TW", "00663L": "00663L.TW", "00675L": "00675L.TW", "00685L": "00685L.TW"}
+# ETF 一律用證交所每日收盤價（Yahoo 的早期日資料有錯、而且 2016 年前的配息沒有還原），從這個月份開始抓；
+# 分割用 fix_splits 接起來；0050 會配息，另外用證交所「除權除息計算結果表」把配息加回去（還原成含息）
+LEV_START = {"0050": (2003, 6), "00631L": (2014, 10), "00663L": (2016, 1), "00675L": (2016, 1), "00685L": (2016, 6)}
 FEE0050 = 0.22  # 0050 2025 年總費用率 %：把 0050 還原價還原成「台灣50 含息指數」時加回
 L631_SWITCH = "2026-05-26"  # 元大公告 00631L 增持台積電現貨、貼近台灣50 兩倍的日期（科技新報 2026-05-26）
 # 中央銀行〈主要利率〉年平均（https://www.cbc.gov.tw/public/data/economic/statistics/key/interest-y.pdf）
@@ -92,6 +95,89 @@ def twse_tr_month(y, m):
     return out
 
 
+def twse_stock_month(sym, y, m):
+    j = json.loads(get(f"https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date={y}{m:02d}01&stockNo={sym}&response=json"))
+    if j.get("stat") != "OK":
+        return {}
+    out = {}
+    for row in j.get("data") or []:
+        roc, mm, dd = row[0].strip().split("/")
+        c = row[6].replace(",", "").strip()
+        try:
+            v = float(c)
+        except ValueError:
+            continue  # 當天沒成交（--）
+        if v > 0:
+            out["%04d-%s-%s" % (int(roc) + 1911, mm, dd)] = v
+    return out
+
+
+def update_stock(sym, cache, empty, today, budget):
+    """補齊某檔 ETF 每個月的收盤價；上市前沒有資料的月份記在 empty，不再重抓。回傳用掉的請求數。"""
+    have = {k[:7] for k in cache} | empty
+    y, m = LEV_START[sym]
+    recent = {(today.replace(day=1) - timedelta(days=1)).strftime("%Y-%m"), today.strftime("%Y-%m")}
+    calls = 0
+    while (y, m) <= (today.year, today.month) and calls < budget:
+        ym = "%04d-%02d" % (y, m)
+        if ym not in have or ym in recent:
+            try:
+                got = twse_stock_month(sym, y, m)
+                if got:
+                    cache.update(got)
+                elif ym not in recent:
+                    empty.add(ym)
+            except Exception as e:
+                print("twse stock fail", sym, ym, e, file=sys.stderr)
+            calls += 1
+            time.sleep(2.2)
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    return calls
+
+
+def twse_div_year(sym, y, today):
+    end = min(date(y, 12, 31), today)
+    j = json.loads(get(f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={y}0101&endDate={end:%Y%m%d}&response=json"))
+    out = {}
+    for row in j.get("data") or []:
+        if row[1].strip() != sym:
+            continue
+        roc = row[0].strip().replace("年", "/").replace("月", "/").replace("日", "")
+        yy, mm, dd = roc.split("/")
+        before, ref = float(row[3].replace(",", "")), float(row[4].replace(",", ""))
+        if before > 0 and ref > 0:
+            out["%04d-%02d-%02d" % (int(yy) + 1911, int(mm), int(dd))] = before / ref
+    return out
+
+
+def update_div(sym, cache, done, today):
+    """配息還原係數（除息前收盤 ÷ 除息參考價），每年一個請求；今年和去年每天重抓。"""
+    for y in range(2003, today.year + 1):
+        if str(y) in done and y < today.year - 1:
+            continue
+        try:
+            cache.update(twse_div_year(sym, y, today))
+            done.add(str(y))
+        except Exception as e:
+            print("twse div fail", sym, y, e, file=sys.stderr)
+        time.sleep(2.2)
+
+
+def adjust_div(px, fac):
+    """收盤價 × 之前所有除息的係數 → 含息還原價（除息日當天起才乘）。"""
+    out, m = {}, 1.0
+    ev = sorted(fac.items())
+    i = 0
+    for k in sorted(px):
+        while i < len(ev) and ev[i][0] <= k:
+            m *= ev[i][1]
+            i += 1
+        out[k] = px[k] * m
+    return out
+
+
 def update_tr(cache, today, max_calls=400):
     """補齊 2003-01 起每個月；已有完整月份就跳過，最近兩個月每天重抓。"""
     have = {k[:7] for k in cache}
@@ -132,6 +218,21 @@ def months(a, b):
     return o
 
 
+def fix_splits(name, d, lim=0.35):
+    """Yahoo 的還原價偶爾在分割（例如 0050 2025-06 一拆四）前後沒有對齊，造成一天 −75% 這種不可能的跳動
+    （國內 ETF 一天最多漲跌 10%，2 倍 ETF 最多 20%）。遇到這種跳動，把之前的價格整段乘上跳動比例接起來。"""
+    ks = sorted(d)
+    out = dict(d)
+    for i in range(len(ks) - 1, 0, -1):
+        a, b = ks[i - 1], ks[i]
+        r = out[b] / out[a]
+        if not (1 - lim < r < 1 + lim):
+            print(f"修正 {name} {a}→{b} 跳動 {r - 1:.1%}（視為分割未還原）", file=sys.stderr)
+            for k in ks[:i]:
+                out[k] *= r
+    return out
+
+
 def check_daily(name, d, lim):
     ks = sorted(d)
     for a, b in zip(ks, ks[1:]):
@@ -153,49 +254,65 @@ def build(site):
     except Exception as e:
         print("yahoo ^TWII fail", e, file=sys.stderr)
     etf = {}
-    for k, s in ETF_SYMS.items():
-        c = load_csv(dd / f"{k}.csv")
-        try:
-            fresh = yahoo_daily(s, "adj")
-            # 還原價會整段重算（除息、分割後），所以整段換新，不跟舊快取混用
-            if len(fresh) > 0.9 * len(c):
-                c = fresh
-        except Exception as e:
-            print("yahoo fail", s, e, file=sys.stderr)
-        etf[k] = c
     tr = update_tr(load_csv(dd / "twtr.csv"), today)
+    budget = 1000
+    dv = load_csv(dd / "0050_div.csv")
+    dp = dd / "0050_div.years"
+    done = set(dp.read_text().split()) if dp.exists() else set()
+    update_div("0050", dv, done, today)
+    save_csv(dd / "0050_div.csv", dv)
+    dp.write_text("\n".join(sorted(done)) + "\n")
+    for sym in LEV_START:
+        c = load_csv(dd / f"{sym}_twse.csv")
+        ep = dd / f"{sym}.empty"
+        empty = set(ep.read_text().split()) if ep.exists() else set()
+        budget -= update_stock(sym, c, empty, today, budget)
+        ep.write_text("\n".join(sorted(empty)) + "\n")
+        etf[sym] = c
     save_csv(dd / "twii.csv", tw)
     save_csv(dd / "twtr.csv", tr)
     for k, c in etf.items():
-        save_csv(dd / f"{k}.csv", c)
+        save_csv(dd / f"{k}_twse.csv", c)
 
-    tw = {k: v for k, v in tw.items() if k >= "1997-07-01"}
-    check_daily("^TWII", tw, 0.115)
+    etf["0050"] = adjust_div(etf["0050"], dv)
+    etf = {k: fix_splits(k, c) for k, c in etf.items()}
+    for k, c in etf.items():
+        check_daily(k, c, 0.25)
+    # 各資料最後一天可能不同（Yahoo 常比證交所晚一天）：只用全部都有的日期以前
+    cut = min([max(tr)] + [max(c) for c in etf.values()])
+    tw = {k: v for k, v in tw.items() if "1997-07-01" <= k <= cut}
+    tr = {k: v for k, v in tr.items() if k <= cut}
+    t0 = min(tr)
+    if not t0.startswith("2003-01"):
+        raise ValueError(f"報酬指數不是從 2003-01 開始：{t0}")
+    etf = {k: {d: v for d, v in c.items() if d <= cut} for k, c in etf.items()}
+    check_daily("^TWII", {k: v for k, v in tw.items() if k <= t0}, 0.115)
     check_daily("報酬指數", tr, 0.115)
-    days = sorted(tw)
-    if len(days) < 200 * (int(days[-1][:4]) - 1997):
+    days = sorted([k for k in tw if k < t0] + list(tr))
+    if len([k for k in tw if k < t0]) < 200 * 5:
         raise ValueError(f"^TWII 只有 {len(days)} 筆，不像日資料")
     for k, c in etf.items():
         ks = sorted(c)
         if len(ks) < 150 * max(1, (date.fromisoformat(ks[-1]) - date.fromisoformat(ks[0])).days / 365.25):
             raise ValueError(f"{k} 只有 {len(ks)} 筆，不像日資料")
-    if not days or days[0][:7] != START:
+    if days[0][:7] != START:
         raise ValueError(f"^TWII 日線不是從 {START} 開始：{days[:1]}")
     # 2003 以前的股息：用 2003～2007 報酬指數比價格指數每年多出的平均
-    a, b = "2003-01-02", max(k for k in tr if k <= "2007-12-31")
-    a = min(k for k in tr if k >= a)
+    both = sorted(k for k in tr if k in tw and k <= "2007-12-31")
+    a, b = both[0], both[-1]
     yrs = (date.fromisoformat(b) - date.fromisoformat(a)).days / 365.25
     dy = (math.log(tr[b] / tr[a]) - math.log(tw[b] / tw[a])) / yrs
-    t0 = min(tr)
     # 日報酬：含息加權（2003 前＝價格＋每日股息）
     u = {}
     prev = None
     for k in days:
         if prev is not None:
-            if k > t0 and prev >= t0 and k in tr and prev in tr:
+            if k in tr and prev in tr:
                 u[k] = tr[k] / tr[prev] - 1
-            else:
+            elif k in tw and prev in tw:
                 u[k] = (tw[k] / tw[prev]) * math.exp(dy / 252) - 1
+            else:
+                raise ValueError(f"{prev}→{k} 接不起來（加權指數和報酬指數都缺）")
         prev = k
     # 台灣50 含息（0050 還原價＋加回 0050 費用）
     p50 = etf["0050"]
@@ -203,11 +320,10 @@ def build(site):
     t50 = {k50[i]: p50[k50[i]] / p50[k50[i - 1]] * math.exp(FEE0050 / 100 / 252) - 1 for i in range(1, len(k50))}
     last_m = days[-1][:7]
     lab = months(START, last_m)
-    U, P2, P2L, RF, DEP, TWP, ND = [], [], [], [], [], [], []
+    U, P2, P2L, RF, DEP, ND = [], [], [], [], [], []
     by_m = {}
     for k, r in u.items():
         by_m.setdefault(k[:7], []).append((k, r))
-    twm = month_ends(tw)
     for ym in lab[1:]:
         g = gu = gl = 1.0
         for k, r in sorted(by_m.get(ym, [])):
@@ -218,8 +334,6 @@ def build(site):
         U.append(g - 1); P2.append(gu - 1); P2L.append(gl - 1); ND.append(len(by_m.get(ym, [])))
         yr = int(ym[:4]); cp, dep = RATES.get(yr, RATES[max(RATES)])
         RF.append(cp); DEP.append(dep)
-    for ym in lab:
-        TWP.append(round(twm[ym][1], 2))
     # 各檔正二與 0050 的月底還原價（從第一個完整月底開始）
     px = {}
     for k, c in etf.items():
@@ -235,9 +349,9 @@ def build(site):
         px[k] = {"start": first, "v": [round(me[m][1], 4) for m in seq]}
     as_of = days[-1]
     model = {"asOf": as_of, "start": START, "lab": lab, "U": [round(x, 7) for x in U], "P2": [round(x, 7) for x in P2],
-             "P2L": [round(x, 7) for x in P2L], "RF": RF, "DEP": DEP, "TWP": TWP, "ND": ND, "px": px,
+             "P2L": [round(x, 7) for x in P2L], "RF": RF, "DEP": DEP, "ND": ND, "px": px,
              "divPre2003": round(dy * 100, 3), "trFrom": t0, "l631Switch": L631_SWITCH, "fee0050": FEE0050,
-             "source": "日資料：Yahoo Finance（^TWII 收盤、ETF 還原價）、臺灣證券交易所 發行量加權股價報酬指數；利率：中央銀行主要利率年資料"}
+             "source": "日資料：臺灣證券交易所（發行量加權股價報酬指數、ETF 每日收盤價、除權除息計算結果表）、Yahoo Finance（2003 年前加權指數）；利率：中央銀行主要利率年資料"}
     for k in ("U", "P2", "P2L"):
         for x in model[k]:
             if not (-0.9 < x < 3):
