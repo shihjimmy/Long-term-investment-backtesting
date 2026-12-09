@@ -250,6 +250,11 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div class="card"><h2>最新行情</h2><p class="hint" id="mkT" style="margin:0 0 8px"></p>
 <div class="tw"><table id="mkQ"></table></div>
 <div class="say" id="mkMe" style="margin-top:12px"></div></div>
+<div class="card" id="gpC" hidden><h2>正二實際落後監測</h2>
+<div class="say" id="gpS"></div>
+<div class="tw" style="margin-top:8px"><table id="gpT"></table></div>
+<button class="go" id="gpGo" style="margin-top:10px">把建議值套用到回測的「額外成本」</button>
+<ul class="how"><li><b>在比什麼</b>：00631L 的真實報酬，對比網站模型（大盤含息 × 每日兩倍，再扣掉 2015–2026 校準出的平均成本）。差距＝真實比模型多虧（正數）或少虧（負數）多少，換算成每年。</li><li><b>為什麼會變</b>：內扣費用很固定，會變的是借錢利息和期貨溢價。ETF 搶著做多期貨時，正二每月換倉要多付錢，差距就會變大。</li><li><b>怎麼用</b>：建議值用近 3 年（近 1 年太短、雜訊大）。到「回測」或按上面的按鈕套用，就能看在最近這種成本下，你的策略還贏不贏 0050。每天跟著資料自動更新。</li></ul></div>
 <div class="card" id="twC" hidden><h2>台灣景氣燈號</h2><div id="twS"></div>
 <div class="tw" style="margin-top:8px"><table id="twT"></table></div>
 <ul class="how"><li><b>景氣對策信號</b>：國發會每月用 9 項指標打分數（9～45 分），換成燈號：紅燈（38 分以上）過熱、黃紅燈（32～37）偏熱、綠燈（23～31）穩定、黃藍燈（17～22）偏冷、藍燈（16 以下）衰退。約每月 27 日公布上個月。</li><li><b>領先指標</b>（不含趨勢）：通常比景氣早幾個月轉向，100 以上且上升代表擴張。<b>PMI</b>（採購經理人指數）：50 以上代表製造業擴張。</li><li>燈號是描述「現在景氣」，不是買賣訊號：紅燈時股市常已漲很多，藍燈時常是長期投資的好時機。照規則定期投入就好。</li></ul></div>
@@ -927,7 +932,7 @@ function ago(t){if(!t)return'';const m=(Date.now()-new Date(t))/6e4;return m<60?
 const fpx=v=>v==null?'—':v>=1000?v.toLocaleString('zh-TW',{maximumFractionDigits:0}):v.toLocaleString('zh-TW',{maximumFractionDigits:2});
 async function market(){
   if(!MK){$('mkT').textContent='載入中…';const [m,n]=await Promise.all([getJ('macro.json'),getJ('news.json')]);MK={m,n,topic:'全部'}}
-  const {m,n}=MK;twRender(m);rpRender();
+  const {m,n}=MK;twRender(m);rpRender();gapRender();
   if(!m&&!n){$('mkT').textContent='還沒有自動更新的資料。網站放在 GitHub Pages、而且 GitHub Actions 跑過一次之後，這裡就會出現最新行情、總經數據和新聞。';$('mkQ').innerHTML='';$('mkF').innerHTML='';$('mkN').innerHTML='';$('mkMe').hidden=true;return}
   $('mkT').textContent=m?`更新時間：${m.generatedAt}（台北）`:'';$('mkSt').textContent=`行情 ${m?m.generatedAt:'—'}、新聞 ${n?n.generatedAt:'—'}。`;
   if(m){const Q=m.quotes||[];
@@ -1002,6 +1007,17 @@ function eLoss(){const T=Math.max(0,+$('eTot').value||0),w=Math.min(1,Math.max(0
 addEventListener('resize',()=>{if(LRN&&!$('p6').hidden)eDraw()});
 
 const LC={'紅燈':'#d6342b','黃紅燈':'#f08a24','綠燈':'#1e9e4a','黃藍燈':'#7fb8e0','藍燈':'#1f5fbf'};
+// 正二實際落後監測：00631L 真實 vs 合成模型（shift 0），年化對數差
+function gapStat(k){const S=series('synth',0),o=S.lab.length-P50.length,n=P50.length-1,i0=Math.max(0,n-k);let a=0,b=0;
+  for(let i=i0;i<n;i++){a+=Math.log1p(S.r2[o+i]);b+=Math.log(PL[i+1]/PL[i])}const y=(n-i0)/12;
+  return{gap:(Math.exp((a-b)/y)-1)*100,mod:(Math.exp(a/y)-1)*100,real:(Math.exp(b/y)-1)*100,from:S.lab[o+i0]}}
+function gapRender(){if(typeof PL==='undefined'||PL.length<40){$('gpC').hidden=true;return}$('gpC').hidden=false;
+  const W=[['近 1 年',12],['近 3 年',36],['近 5 年',60],['2015-12 起全部',PL.length-1]].map(([t,k])=>[t,gapStat(k)]);
+  const g3=W[1][1].gap,sug=Math.round(g3*2)/2,f=x=>(x>=0?'+':'')+x.toFixed(1)+'%';
+  const lv=g3>2?'正二最近比模型<b>更貴</b>：期貨溢價或借錢成本偏高，回測結果可能太樂觀。':g3<-2?'正二最近比模型<b>更便宜</b>（逆價差多吃到一些），回測結果可能偏保守。':'正二最近的成本跟模型差不多，回測結果可信度正常。';
+  $('gpS').innerHTML=`近 3 年 00631L 每年比模型<b>${g3>=0?'多虧':'少虧'} ${Math.abs(g3).toFixed(1)}%</b>。${lv}<br>建議「模擬正二額外成本」填 <b>${sug>=0?'+':''}${sug}</b>（目前填 ${+$('bX').value||0}）。`;
+  $('gpT').innerHTML='<thead><tr><th>期間</th><th>00631L 實際年化</th><th>模型年化</th><th>每年多虧</th></tr></thead><tbody>'+W.map(([t,r])=>`<tr><td>${t}<br><small class="hint">${r.from} 起</small></td><td>${f(r.real)}</td><td>${f(r.mod)}</td><td><b>${f(r.gap)}</b></td></tr>`).join('')+'</tbody>';
+  $('gpGo').onclick=()=>{const el=$('bX');el.value=sug;el.dispatchEvent(new Event('input'));gapRender();$('gpGo').textContent='已套用 '+(sug>=0?'+':'')+sug+'，到「回測」看結果';}}
 function twRender(m){const t=m&&m.tw;if(!t||!t.signal||!t.signal.length){$('twC').hidden=true;return}$('twC').hidden=false;
   const s=t.signal,L=s.at(-1),P=s.at(-2),pm=t.pmi&&t.pmi.length?t.pmi.at(-1):null;
   const dot=l=>`<i class="lt-dot" style="background:${LC[l]||'#999'}"></i>`;
