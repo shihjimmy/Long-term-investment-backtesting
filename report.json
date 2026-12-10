@@ -1,33 +1,32 @@
 {
-  "date": "2026-12-10",
-  "generatedAt": "2026-12-10 07:55",
-  "title": "Fed 升息一碼，費半逆勢大漲",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11 08:05",
+  "title": "美股重挫近 3%，台股今恐開低",
   "tldr": [
-    "Fed 升息一碼至 4.00–4.25%，明年恐再升兩次",
-    "費半 +3.29%，美股三大指數收平盤附近",
-    "台股 -0.88%、00631L -2.15%，台積電今除息"
+    "費半 -4.69%、S&P 500 -2.91%，AI 疑慮加升息",
+    "台指期夜盤跌 1,273 點，台積電 ADR 約 -5%",
+    "台灣央行 12/17 開會，市場關注是否升息半碼"
   ],
   "sections": [
-    {"tag": "利率", "head": "Fed 全票升息一碼", "body": "12 比 0 升息 0.25 個百分點至 4.00–4.25%，官員預估明年底約 4.6%；10 年美債殖利率反降至約 4.94%。"},
-    {"tag": "美股", "head": "費半大漲，大盤收平", "body": "費半 +3.29%；S&P 500 +0.01%、那斯達克 +0.16%、道瓊 -0.01%。美光盤中漲逾 8%，帶動晶片股。"},
-    {"tag": "台股", "head": "外資連四賣，台股收黑", "body": "加權 -0.88% 收 38,633 點，台積電 -0.47%，外資賣超約 357 億元；台積電今除息 7 元，指數約少 55 點。"},
-    {"tag": "匯率", "head": "台幣貶破 33 元", "body": "新台幣收 33.016 兌 1 美元，Fed 決議前資金回流美元；美國利率較高，台幣偏弱壓力仍在。"},
-    {"tag": "台灣景氣", "head": "景氣仍熱，PMI 降溫", "body": "10 月景氣燈號 40 分續亮紅燈；11 月製造業 PMI 58.6，低於 10 月的 62.5，但仍在擴張區（高於 50）。"},
-    {"tag": "總經影響", "head": "升息早被預期，晶片股回神", "body": "升息→借錢變貴、壓通膨；但市場早已預期，美債利率反降→科技股估值壓力稍減→費半反彈。明年若續升、台幣偏弱，正二波動仍大。"}
+    {"tag": "美股", "head": "道瓊大跌 1,586 點", "body": "S&P 500 -2.91%、那斯達克 -3.03%、道瓊 -3.13%；約 95% 的 S&P 成分股下跌，VIX 升至 26.2。"},
+    {"tag": "美股", "head": "費半重挫，輝達領跌", "body": "費半 -4.69%，輝達 -5.46%：財報揭露內控缺失、可能重編；AI 資料中心融資喊停也加深疑慮。"},
+    {"tag": "通膨", "head": "美 CPI 3.7%，仍偏高", "body": "11 月 CPI 年增 3.7%、核心 2.9%，大致符合預期；但比 2% 目標高很多，Fed 前一天才升息到 4.00–4.25%。"},
+    {"tag": "台股", "head": "昨收漲，今早恐補跌", "body": "加權昨 +0.64% 收 38,880 點、00631L +1.74%；但美股收盤後台指期夜盤跌 1,273 點，台積電 ADR 約 -5%。"},
+    {"tag": "利率", "head": "台灣央行可能升息", "body": "政策利率 2%、已連 10 季不動；部分經濟學家預期 12/17 升半碼（0.125 個百分點），惠譽則認為不升。"},
+    {"tag": "總經影響", "head": "通膨黏→利率高→科技股承壓", "body": "美國通膨降不下來→Fed 升息、借錢變貴→高估值的 AI 股最先被賣→台積電等權值股跟跌→正二因兩倍槓桿跌更多。"}
   ],
   "watch": [
-    {"when": "12/10（四）晚上 9:30", "what": "美國 11 月 CPI 通膨數據"},
-    {"when": "12/10（四）", "what": "台積電除息 7 元、公布 11 月營收"},
-    {"when": "12/11（五）凌晨", "what": "美股消化 CPI 與博通財報"}
+    {"when": "12/11（五）09:00", "what": "台股開盤，看夜盤大跌是否反映"},
+    {"when": "12/17（四）", "what": "台灣央行理監事會利率決議"},
+    {"when": "接下來幾天", "what": "輝達財報是否重編、AI 融資消息"}
   ],
-  "forYou": "00631L 收 24.15 元，比一年高點 41.94 元低約 42%，昨日 -2.15%、約是 0050（-0.93%）的兩倍多。若正二占比已低於你設定的偏離門檻，依規則會觸發再平衡（把部分現金移入正二）；是否觸發要看帳上實際比例。",
+  "forYou": "00631L 昨收 24.57 元，比一年高點 41.94 元低約 41%；若今天跟著大跌，股債比例偏離擴大時，照你的門檻規則可能觸發再平衡加碼。",
   "sources": [
-    {"title": "聯準會升息1碼，費城半導體指數卻上漲3.29%（風傳媒／中央社）", "url": "https://www.storm.mg/article/11189470"},
-    {"title": "Stock market today: Fed signals more rate hikes in 2027（Yahoo Finance）", "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"},
-    {"title": "台股量縮收跌344點 台積電跌10元至2120（ETtoday）", "url": "https://finance.ettoday.net/news/3285937"},
-    {"title": "台股收盤再走弱！跌343點 台積電收跌10元（Yahoo新聞）", "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E5%86%8D%E8%B5%B0%E5%BC%B1-%E8%B7%8C343%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%94%B6%E8%B7%8C10%E5%85%83-054506572.html"},
-    {"title": "台積電ADR9日上漲1.12%（中央社／Yahoo股市）", "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BBadr9%E6%97%A5%E4%B8%8A%E6%BC%B23-79%E7%BE%8E%E5%85%83%E6%BC%B2%E5%B9%851-12-%E6%8A%98%E5%8F%B0%E8%82%A12254-53%E5%85%83-214617250.html"},
-    {"title": "Preview: Due December 10 - U.S. November CPI（Continuum Economics）", "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm"},
-    {"title": "行情與總經資料 macro.json（本站）", "url": "https://github.com/shihjimmy/Long-term-investment-backtesting/blob/main/macro.json"}
+    {"title": "AP：S&P 500 跌 2.9%，通膨仍高", "url": "https://spectrumlocalnews.com/nc/triad/business/2026/12/10/the-s-p-500-sinks-2-9--as-inflation-stays-high"},
+    {"title": "工商時報：Fed 鷹聲、AI 疑慮，道瓊崩 1,586 點", "url": "https://www.ctee.com.tw/news/20261211700392-430702"},
+    {"title": "中時：台指期夜盤跌 1,273 點", "url": "https://www.chinatimes.com/realtimenews/20261211000935-260410"},
+    {"title": "聯合報：新台幣收 33.008 元", "url": "https://udn.com/news/story/7239/9932708"},
+    {"title": "TVBS：央行 12/17 恐升息", "url": "https://news.tvbs.com.tw/money/4061136"},
+    {"title": "工商時報：央行連 10 季按兵不動", "url": "https://www.ctee.com.tw/news/20261205700579-430301"}
   ]
 }
