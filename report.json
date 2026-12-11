@@ -1,32 +1,35 @@
 {
-  "date": "2026-12-11",
-  "generatedAt": "2026-12-11 08:05",
-  "title": "美股重挫近 3%，台股今恐開低",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12 08:05",
+  "title": "台股崩 2,065 點，美晶片股夜裡反彈",
   "tldr": [
-    "費半 -4.69%、S&P 500 -2.91%，AI 疑慮加升息",
-    "台指期夜盤跌 1,273 點，台積電 ADR 約 -5%",
-    "台灣央行 12/17 開會，市場關注是否升息半碼"
+    "加權 -5.31% 收 36,814，史上第 6 大跌點",
+    "美股週五反彈：費半 +4.24%、台積電 ADR +2.07%",
+    "00631L 收 21.6 元，離一年高點約 -48%"
   ],
   "sections": [
-    {"tag": "美股", "head": "道瓊大跌 1,586 點", "body": "S&P 500 -2.91%、那斯達克 -3.03%、道瓊 -3.13%；約 95% 的 S&P 成分股下跌，VIX 升至 26.2。"},
-    {"tag": "美股", "head": "費半重挫，輝達領跌", "body": "費半 -4.69%，輝達 -5.46%：財報揭露內控缺失、可能重編；AI 資料中心融資喊停也加深疑慮。"},
-    {"tag": "通膨", "head": "美 CPI 3.7%，仍偏高", "body": "11 月 CPI 年增 3.7%、核心 2.9%，大致符合預期；但比 2% 目標高很多，Fed 前一天才升息到 4.00–4.25%。"},
-    {"tag": "台股", "head": "昨收漲，今早恐補跌", "body": "加權昨 +0.64% 收 38,880 點、00631L +1.74%；但美股收盤後台指期夜盤跌 1,273 點，台積電 ADR 約 -5%。"},
-    {"tag": "利率", "head": "台灣央行可能升息", "body": "政策利率 2%、已連 10 季不動；部分經濟學家預期 12/17 升半碼（0.125 個百分點），惠譽則認為不升。"},
-    {"tag": "總經影響", "head": "通膨黏→利率高→科技股承壓", "body": "美國通膨降不下來→Fed 升息、借錢變貴→高估值的 AI 股最先被賣→台積電等權值股跟跌→正二因兩倍槓桿跌更多。"}
+    {"tag": "台股", "head": "加權重挫，外資賣 502 億", "body": "加權 -5.31% 收 36,814 點，台積電 -4.74% 收 2,010 元；外資連 6 天賣超，單日約 502 億元。"},
+    {"tag": "美股", "head": "博通帶頭，晶片股回血", "body": "週五費半 +4.24%、那斯達克 +1.09%、S&P 500 +0.28%；博通 +8.72%、輝達 +1.56%，但全週 S&P 仍 -3.2%。"},
+    {"tag": "利率", "head": "美債殖利率小降", "body": "10 年期美債殖利率降至約 4.88%；Fed 本週已升息 1 碼，並預告 2027 年可能再升 2 碼。"},
+    {"tag": "匯率", "head": "台幣貶到 33.096", "body": "新台幣週五收 33.096 元兌 1 美元、貶 8.8 分，半個多月最弱；外資賣股匯出是主因之一。"},
+    {"tag": "地緣政治", "head": "中東降溫，油價跌 6%", "body": "中東緊張緩和、IEA 下修需求預測，美油跌約 6% 到每桶約 77 美元，有助壓低通膨。"},
+    {"tag": "總經影響", "head": "AI 疑慮＋升息→正二放大跌幅", "body": "通膨偏高→Fed 升息、資金變貴→AI 融資受疑→外資賣台積電、匯出→台股與台幣同跌；正二約兩倍放大單日跌幅。"}
   ],
   "watch": [
-    {"when": "12/11（五）09:00", "what": "台股開盤，看夜盤大跌是否反映"},
+    {"when": "12/14（一）", "what": "甲骨文財報，看 AI 資料中心需求"},
+    {"when": "12/15（二）", "what": "美國 11 月生產者物價（PPI）"},
     {"when": "12/17（四）", "what": "台灣央行理監事會利率決議"},
-    {"when": "接下來幾天", "what": "輝達財報是否重編、AI 融資消息"}
+    {"when": "12/17～18", "what": "日本央行利率會議"}
   ],
-  "forYou": "00631L 昨收 24.57 元，比一年高點 41.94 元低約 41%；若今天跟著大跌，正二與現金的比例偏離超過門檻時，照規則可能觸發再平衡加碼。",
+  "forYou": "00631L 週五收 21.6 元、單日 -12.09%，離一年高點 41.94 元約 -48%；股票比例可能因此低於你的目標，照偏離門檻規則可能觸發再平衡加碼，可對照自己的設定檢查。",
   "sources": [
-    {"title": "AP：S&P 500 跌 2.9%，通膨仍高", "url": "https://spectrumlocalnews.com/nc/triad/business/2026/12/10/the-s-p-500-sinks-2-9--as-inflation-stays-high"},
-    {"title": "工商時報：Fed 鷹聲、AI 疑慮，道瓊崩 1,586 點", "url": "https://www.ctee.com.tw/news/20261211700392-430702"},
-    {"title": "中時：台指期夜盤跌 1,273 點", "url": "https://www.chinatimes.com/realtimenews/20261211000935-260410"},
-    {"title": "聯合報：新台幣收 33.008 元", "url": "https://udn.com/news/story/7239/9932708"},
-    {"title": "TVBS：央行 12/17 恐升息", "url": "https://news.tvbs.com.tw/money/4061136"},
-    {"title": "工商時報：央行連 10 季按兵不動", "url": "https://www.ctee.com.tw/news/20261205700579-430301"}
+    {"title": "自由財經：費半勁揚 4.24%、台積電 ADR 漲 2.07%", "url": "https://ec.ltn.com.tw/article/breakingnews/5670520"},
+    {"title": "AP/Yahoo：美股主要指數週五收盤", "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"},
+    {"title": "Motley Fool：博通漲近 9%、那斯達克反彈", "url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/"},
+    {"title": "Vista：Fed 升息、AI 融資疑慮與油價重挫週報", "url": "https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/"},
+    {"title": "自由財經：台股崩跌 2065 點、外資大賣 501 億", "url": "https://ec.ltn.com.tw/article/breakingnews/5670152"},
+    {"title": "中央社/Yahoo：新台幣收 33.096 元", "url": "https://tw.news.yahoo.com/%E8%82%A1%E5%8C%AF%E9%9B%99%E6%AE%BA%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2%E5%8D%83%E9%BB%9E-%E6%96%B0%E5%8F%B0%E5%B9%A3%E6%94%B633-096%E5%85%83%E9%80%BE%E5%8D%8A%E5%80%8B%E6%9C%88%E4%BD%8E%E9%BB%9E-094838243.html"},
+    {"title": "Eagle Y：12/11 台股盤後與下週行事曆", "url": "https://vocus.cc/article/6b1c03befd89780001234142"},
+    {"title": "TVBS：央行 12/17 理監事會", "url": "https://news.tvbs.com.tw/money/4061136"}
   ]
 }
