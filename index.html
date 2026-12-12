@@ -270,6 +270,9 @@ table.lt{font-size:14px;margin:0 0 6px}table.lt td,table.lt th{white-space:norma
 <div class="card"><h2>最新行情</h2><p class="hint" id="mkT" style="margin:0 0 8px"></p>
 <div class="tw"><table id="mkQ"></table></div>
 <div class="say" id="mkMe" style="margin-top:12px"></div></div>
+<div class="card" id="maC" hidden><h2>0050 均線狀態</h2><p class="hint" id="maT0" style="margin:0 0 8px"></p>
+<div class="tw"><table id="maT"></table></div>
+<div class="say" id="maS" style="margin-top:12px"></div></div>
 <div class="card" id="gpC" hidden><h2>正二實際落後監測</h2>
 <div class="chips" id="gpSel"></div>
 <div class="say" id="gpS"></div>
@@ -993,7 +996,7 @@ function ago(t){if(!t)return'';const m=(Date.now()-new Date(t))/6e4;return m<60?
 const fpx=v=>v==null?'—':v>=1000?v.toLocaleString('zh-TW',{maximumFractionDigits:0}):v.toLocaleString('zh-TW',{maximumFractionDigits:2});
 async function market(){
   if(!MK){$('mkT').textContent='載入中…';const [m,n]=await Promise.all([getJ('macro.json'),getJ('news.json')]);MK={m,n,topic:'全部'}}
-  const {m,n}=MK;twRender(m);rpRender();gapRender();
+  const {m,n}=MK;twRender(m);rpRender();gapRender();maRender();
   if(!m&&!n){$('mkT').textContent='還沒有自動更新的資料。網站放在 GitHub Pages、而且 GitHub Actions 跑過一次之後，這裡就會出現最新行情、總經數據和新聞。';$('mkQ').innerHTML='';$('mkF').innerHTML='';$('mkN').innerHTML='';$('mkMe').hidden=true;return}
   $('mkT').textContent=m?`更新時間：${m.generatedAt}（台北）`:'';$('mkSt').textContent=`行情 ${m?m.generatedAt:'—'}、新聞 ${n?n.generatedAt:'—'}。`;
   if(m){const Q=m.quotes||[];
@@ -1104,6 +1107,16 @@ function gapRender(){const n=MODEL.U.length;if(!MODEL.px[GID]||n-firstReal(GID)<
     LEV.forEach(id=>store.set('sl_'+id,id===GID?'100':'0'));slUI();loadSrc(true);
     if(SRC!=='synth'){const b=document.querySelector('#src button[data-v=synth]');if(b)b.click()}else run();
     goTab('1');const ad=el.closest('details');if(ad)ad.open=true;setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)},60)}}
+// 0050 月底價（還原）和 N 個月均線：最後一個點是本月到目前為止
+function maRender(){const P=MODEL.px&&MODEL.px['0050'];if(!P||!P.v||P.v.length<14){$('maC').hidden=true;return}$('maC').hidden=false;
+  const v=P.v,L=v.length-1,K=[6,10,12],avg=(t,k)=>v.slice(t-k+1,t+1).reduce((a,b)=>a+b,0)/k;
+  const y0=+P.start.slice(0,4),m0=+P.start.slice(5,7)-1,ym=i=>{const x=m0+i;return `${y0+Math.floor(x/12)}-${String(x%12+1).padStart(2,'0')}`};
+  $('maT0').textContent=`0050 還原價，月底收盤（本月用 ${MODEL.asOf} 的價格）。均線＝最近 N 個月底價格的平均（含本月）。`;
+  const st=(t,k)=>v[t]>avg(t,k);
+  $('maT').innerHTML=`<tr><th>均線</th><th>均線值</th><th>現在距離</th><th>${+ym(L-1).slice(5)} 月底</th></tr>`+K.map(k=>{const a=avg(L,k),d=v[L]/a-1,pv=st(L-1,k);
+    return `<tr><td>${k} 個月</td><td>${fpx(a)}</td><td class="${d>=0?'pos':'neg'}">${d>=0?'在上方 ':'跌破 '}${pc(Math.abs(d),1)}</td><td>${pv?'在上方':'<span class="neg">跌破</span>'}</td></tr>`}).join('');
+  const on=st(L-1,10),now=st(L,10);
+  $('maS').innerHTML=`<p>備案規則「10 個月均線」只看月底：${ym(L-1)} 月底 0050 ${on?'<b>在 10 個月均線之上</b>，這個月持有正二':'<b>跌破 10 個月均線</b>，這個月持有現金'}。${now!==on?`本月到目前${now?'已站回':'已跌破'}均線，月底收盤才算數。`:''}</p><p class="hint">這是備案，不是主策略：回測（1997 起、月資料）均線法的回落比 70/30 淺很多（約 −52% 對 −75%），但報酬能不能贏 70/30 很看均線長度（8、10、12 個月結果差很多），盤整時也會反覆換檔。主策略仍是 70/30、每年再平衡加成本開關。</p>`}
 function twRender(m){const t=m&&m.tw;if(!t||!t.signal||!t.signal.length){$('twC').hidden=true;return}$('twC').hidden=false;
   const s=t.signal,L=s.at(-1),P=s.at(-2),pm=t.pmi&&t.pmi.length?t.pmi.at(-1):null;
   const dot=l=>`<i class="lt-dot" style="background:${LC[l]||'#999'}"></i>`;
