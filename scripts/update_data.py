@@ -285,6 +285,7 @@ def build_tw():
             sig.sort(key=lambda x: x["ym"])
             if sig:
                 out["signal"] = sig[-36:]
+                out["signalAll"] = [{"ym": x["ym"], "score": x["score"], "lead": x["lead"]} for x in sig]
                 break
     except Exception as e:
         print("tw signal fail", e, file=sys.stderr)
@@ -299,6 +300,7 @@ def build_tw():
             pm.sort(key=lambda x: x["ym"])
             if pm:
                 out["pmi"] = pm[-24:]
+                out["pmiAll"] = pm
                 break
     except Exception as e:
         print("tw pmi fail", e, file=sys.stderr)
@@ -337,6 +339,9 @@ def main(site):
         q = build_quotes()
         tw = build_tw()
         print("tw keys", list(tw), file=sys.stderr)
+        hist = {k: tw.pop(k) for k in ("signalAll", "pmiAll") if k in tw}
+        if hist:  # 完整歷史另存，給研究用；網頁只讀 macro.json 的最近幾年
+            write(site / "tw_history.json", {"generatedAt": now, **hist}); print("ok tw_history.json", {k: len(v) for k, v in hist.items()})
         write(site / "macro.json", {"generatedAt": now, "quotes": q, "fred": build_fred(), "tw": tw}); ok += 1; print("ok macro.json")
     except Exception as e:
         print("FAIL macro.json", e, file=sys.stderr)
