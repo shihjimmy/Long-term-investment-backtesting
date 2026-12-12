@@ -1,35 +1,79 @@
 {
-  "date": "2026-12-12",
-  "generatedAt": "2026-12-12 08:05",
-  "title": "台股崩 2,065 點，美晶片股夜裡反彈",
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13 07:54",
+  "title": "台股慘烈一週，本週看央行與財報",
   "tldr": [
-    "加權 -5.31% 收 36,814，史上第 6 大跌點",
-    "美股週五反彈：費半 +4.24%、台積電 ADR +2.07%",
-    "00631L 收 21.6 元，離一年高點約 -48%"
+    "台股上週 -10.13%，週跌點史上第 2",
+    "台灣央行 12/17 決議，多家銀行預期升半碼",
+    "00631L 21.6 元，離一年高點 -48.5%"
   ],
   "sections": [
-    {"tag": "台股", "head": "加權重挫，外資賣 502 億", "body": "加權 -5.31% 收 36,814 點，台積電 -4.74% 收 2,010 元；外資連 6 天賣超，單日約 502 億元。"},
-    {"tag": "美股", "head": "博通帶頭，晶片股回血", "body": "週五費半 +4.24%、那斯達克 +1.09%、S&P 500 +0.28%；博通 +8.72%、輝達 +1.56%，但全週 S&P 仍 -3.2%。"},
-    {"tag": "利率", "head": "美債殖利率小降", "body": "10 年期美債殖利率降至約 4.88%；Fed 本週已升息 1 碼，並預告 2027 年可能再升 2 碼。"},
-    {"tag": "匯率", "head": "台幣貶到 33.096", "body": "新台幣週五收 33.096 元兌 1 美元、貶 8.8 分，半個多月最弱；外資賣股匯出是主因之一。"},
-    {"tag": "地緣政治", "head": "中東降溫，油價跌 6%", "body": "中東緊張緩和、IEA 下修需求預測，美油跌約 6% 到每桶約 77 美元，有助壓低通膨。"},
-    {"tag": "總經影響", "head": "AI 疑慮＋升息→正二放大跌幅", "body": "通膨偏高→Fed 升息、資金變貴→AI 融資受疑→外資賣台積電、匯出→台股與台幣同跌；正二約兩倍放大單日跌幅。"}
+    {
+      "tag": "台股",
+      "head": "加權單週 -10.13%",
+      "body": "加權上週跌 4,149 點、-10.13%，週跌點數史上第 2 大；上市市值一週少了約 13.6 兆元。"
+    },
+    {
+      "tag": "台股",
+      "head": "國安基金擬擴編",
+      "body": "本週立法院審國安基金擴編，規模擬由 5,000 億元擴到 1～2 兆元；八大公股行庫已承諾約 259 億元進場。"
+    },
+    {
+      "tag": "匯率",
+      "head": "台幣連 2 週走貶",
+      "body": "新台幣上週收 33.096 元、全週 -0.35%；市場估本週在 32.85～33.25 元間，33.2 元是關卡。"
+    },
+    {
+      "tag": "利率",
+      "head": "台灣央行可能跟進升息",
+      "body": "美國上週已升息 1 碼；凱基、永豐等多家銀行預期台灣央行 12/17 升半碼，利率由 2% 到 2.125%。"
+    },
+    {
+      "tag": "美股",
+      "head": "甲骨文美光考 AI",
+      "body": "甲骨文週一公布財報，股價離高點約 -60%，選擇權預期波動約 14%；美光週四接棒。"
+    },
+    {
+      "tag": "總經影響",
+      "head": "升息潮壓估值，正二放大",
+      "body": "美歐英日接連升息→借錢變貴→高估值的 AI 科技股被重新定價→外資賣台股、台幣轉弱→正二把台股每日漲跌放大約兩倍。"
+    }
   ],
   "watch": [
-    {"when": "12/14（一）", "what": "甲骨文財報，看 AI 資料中心需求"},
-    {"when": "12/15（二）", "what": "美國 11 月生產者物價（PPI）"},
-    {"when": "12/17（四）", "what": "台灣央行理監事會利率決議"},
-    {"when": "12/17～18", "what": "日本央行利率會議"}
+    {
+      "when": "12/14（一）",
+      "what": "甲骨文財報，看 AI 資料中心需求"
+    },
+    {
+      "when": "12/15（二）",
+      "what": "美國 11 月生產者物價（PPI）"
+    },
+    {
+      "when": "12/17（四）",
+      "what": "台灣央行理監事會利率決議"
+    },
+    {
+      "when": "12/17～18",
+      "what": "美光財報；歐、英、日央行利率決議"
+    }
   ],
-  "forYou": "00631L 週五收 21.6 元、單日 -12.09%，離一年高點 41.94 元約 -48%；股票比例可能因此低於你的目標，照偏離門檻規則可能觸發再平衡加碼，可對照自己的設定檢查。",
+  "forYou": "00631L 上週五收 21.6 元，離一年高點 41.94 元約 -48.5%；若股票比例已低於你設定的偏離門檻，照規則可能觸發再平衡加碼，可先核對實際持股比例。",
   "sources": [
-    {"title": "自由財經：費半勁揚 4.24%、台積電 ADR 漲 2.07%", "url": "https://ec.ltn.com.tw/article/breakingnews/5670520"},
-    {"title": "AP/Yahoo：美股主要指數週五收盤", "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"},
-    {"title": "Motley Fool：博通漲近 9%、那斯達克反彈", "url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/"},
-    {"title": "Vista：Fed 升息、AI 融資疑慮與油價重挫週報", "url": "https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/"},
-    {"title": "自由財經：台股崩跌 2065 點、外資大賣 501 億", "url": "https://ec.ltn.com.tw/article/breakingnews/5670152"},
-    {"title": "中央社/Yahoo：新台幣收 33.096 元", "url": "https://tw.news.yahoo.com/%E8%82%A1%E5%8C%AF%E9%9B%99%E6%AE%BA%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2%E5%8D%83%E9%BB%9E-%E6%96%B0%E5%8F%B0%E5%B9%A3%E6%94%B633-096%E5%85%83%E9%80%BE%E5%8D%8A%E5%80%8B%E6%9C%88%E4%BD%8E%E9%BB%9E-094838243.html"},
-    {"title": "Eagle Y：12/11 台股盤後與下週行事曆", "url": "https://vocus.cc/article/6b1c03befd89780001234142"},
-    {"title": "TVBS：央行 12/17 理監事會", "url": "https://news.tvbs.com.tw/money/4061136"}
+    {
+      "title": "公視：台股單週重挫 4149 點、金管會說明",
+      "url": "https://news.pts.org.tw/article/839756"
+    },
+    {
+      "title": "聯合報：台幣本週貶 1.15 角，下週估測 33.2 元",
+      "url": "https://udn.com/news/story/7239/9935382"
+    },
+    {
+      "title": "中時：外資放長假、投信軋空與央行預期",
+      "url": "https://www.chinatimes.com/realtimenews/20261212000016-260410"
+    },
+    {
+      "title": "QUE.com：甲骨文、美光財報與三大央行週",
+      "url": "https://que.com/oracle-faces-a-make-or-break-earnings-test-60-below-its-highs-as-micron-wholesale-inflation-and-three-central-bank-hikes-crowd-wall-streets-last-full-week-before-christmas/"
+    }
   ]
 }
