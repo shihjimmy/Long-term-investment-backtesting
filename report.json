@@ -1,91 +1,95 @@
 {
-  "date": "2026-12-14",
-  "generatedAt": "2026-12-14 07:55",
-  "title": "台股跌深，本週看央行定調",
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15 08:00",
+  "title": "台股小反彈，美股晶片股又轉弱",
   "tldr": [
-    "台股週五 -5.31%，外資一週賣 1,299 億",
-    "台灣央行 12/17 決議，學者估七成機率升半碼",
-    "費半週五 +4.24%，台指夜盤反彈 779 點"
+    "費半昨夜 -3.07%，S&P 500 跌回修正區",
+    "台股 +0.58%，外資買超 249 億元",
+    "台灣央行週四決議，市場預期升半碼"
   ],
   "sections": [
     {
-      "tag": "台股",
-      "head": "加權失守 3.7 萬點",
-      "body": "上週五加權 -5.31%、收 36,814 點；全週外資賣超約 1,299 億元，國家隊持續承接。"
+      "tag": "美股",
+      "head": "晶片股早盤漲、收盤跌",
+      "body": "費半 -3.07%、那斯達克 -1.18%、S&P 500 -1.15%；S&P 離 10 月高點約 -10.7%。"
     },
     {
       "tag": "美股",
-      "head": "晶片股反彈，費半大漲",
-      "body": "上週五費半 +4.24%、那斯達克 +1.09%，台積電 ADR +2.07%；但道瓊全週 -3.5%，連 2 週跌。"
+      "head": "甲骨文財報優於預期",
+      "body": "雲端營收年增 80%，盤後股價約 +3%；但單季自由現金流約負 244 億美元，燒錢仍是疑慮。"
+    },
+    {
+      "tag": "台股",
+      "head": "外資回補，漲幅大半吐回",
+      "body": "加權 +0.58% 收 37,028 點，盤中曾漲近千點；外資買超 249 億，台積電 +1.99%。"
     },
     {
       "tag": "利率",
-      "head": "台灣央行週四可能升息",
-      "body": "12/17 理監事會，經濟學家估升息半碼（0.125 個百分點）機率約七成，可能終結連 10 次不動。"
+      "head": "台灣央行可能升息",
+      "body": "12/17 理監事會，市場預期升半碼（0.125 個百分點）至 2.125%，終結連 10 次不動。"
     },
     {
-      "tag": "利率",
-      "head": "美 1 月升息機率 77%",
-      "body": "聯準會上週升 1 碼；預測市場估 1/27 再升機率 77%，一週前約 53%。美 10 年債殖利率 4.88%。"
-    },
-    {
-      "tag": "地緣政治",
-      "head": "伊朗局勢降溫，油價急跌",
-      "body": "市場期待中東降溫，布蘭特原油上週五 -6.00% 至 84.77 美元，全週 -7.49%，創 8 月來低點。"
+      "tag": "匯率",
+      "head": "台幣小升，收 33.04",
+      "body": "新台幣 12/14 收 33.04 元兌 1 美元、升 5.6 分；市場觀望本週歐、英、台、日多家央行決議。"
     },
     {
       "tag": "總經影響",
-      "head": "升息壓估值，油跌稍解壓",
-      "body": "各國升息→借錢變貴→科技股估值被壓、外資賣台股→正二跌幅放大；油價下跌→通膨壓力減輕，升息急迫性可能降低。"
+      "head": "升息預期仍壓科技股",
+      "body": "美 1 月再升息機率約八成→資金成本高→晶片股估值被壓→台股權值股震盪；正二是兩倍日報酬，波動更大。"
     }
   ],
   "watch": [
-    {
-      "when": "12/15（二）清晨",
-      "what": "甲骨文財報，看 AI 資料中心需求"
-    },
     {
       "when": "12/15（二）21:30",
       "what": "美國 11 月生產者物價（PPI）"
     },
     {
-      "when": "12/17（四）",
-      "what": "台灣央行利率決議；歐、英央行同週決議"
+      "when": "12/16（三）上午",
+      "what": "川習 G20 後晚宴，談延長貿易休兵"
     },
     {
-      "when": "12/18（五）",
-      "what": "美光財報（清晨）、日本央行利率決議"
+      "when": "12/17（四）下午",
+      "what": "台灣央行利率決議"
+    },
+    {
+      "when": "12/18（五）清晨",
+      "what": "美光財報，看記憶體與 AI 需求"
     }
   ],
-  "forYou": "00631L 上週五收 21.6 元、單日 -12.09%，離一年高點 41.94 元約 -48.5%；若股票比例已低於你設的偏離門檻，照規則可能觸發再平衡加碼，可先核對實際持股比例。",
+  "forYou": "00631L 12/14 盤中約 22.38 元，離一年高點 41.94 元約 -47%；近期跌幅大，若股票比例已偏離你設的門檻，照規則可能觸發再平衡，可先核對實際持股比例。",
   "sources": [
     {
-      "title": "工商時報：三大銀行看升息與股市震盪",
-      "url": "https://www.ctee.com.tw/news/20261214700126-439901"
+      "title": "CEO Economy：美股 12/14 收盤",
+      "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-14"
     },
     {
-      "title": "聯合報：台股劇震成央行升息變數",
-      "url": "https://udn.com/news/story/7238/9937928"
+      "title": "Company Chronicle：S&P 500 回到修正區",
+      "url": "https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026"
     },
     {
-      "title": "經濟日報：國家隊年終作帳行情",
-      "url": "https://money.udn.com/money/story/5607/9937891"
+      "title": "Benzinga：甲骨文第 2 季財報",
+      "url": "https://www.benzinga.com/markets/earnings/26/12/64145572/oracle-tops-q2-estimates-as-cloud-revenue-jumps-80"
     },
     {
-      "title": "老韭投資筆記：12/14 台股盤前（夜盤、外資）",
-      "url": "https://vocus.cc/article/6b1f24defd89780001bd3995"
+      "title": "Unusual Whales：科技股拖累，甲骨文盤後走高",
+      "url": "https://unusualwhales.com/news/stock-market-close-tech-slides-oracle-after-hours-2026-12-14"
     },
     {
-      "title": "Unusual Whales：本週 PPI、Fed 升息機率、財報",
-      "url": "https://unusualwhales.com/news/week-ahead-november-ppi-retail-sales-fed-hike-odds-oracle-micron-2026-12-13"
+      "title": "金秘書：12/14 台股衝高回落",
+      "url": "https://vocus.cc/article/6b1fa605fd897800010e6c53"
     },
     {
-      "title": "MLQ：美股期貨在連 2 週下跌後走高",
-      "url": "https://mlq.ai/news/us-stock-futures-rise-after-wall-streets-second-straight-weekly-loss/"
+      "title": "鉅亨網：新台幣收 33.04 元",
+      "url": "https://news.cnyes.com/news/id/6692962"
     },
     {
-      "title": "EnergyNow：伊朗和平期待，油價週跌逾 7%",
-      "url": "https://energynow.ca/2026/12/closing-the-week-oil-prices-plunge-on-iran-peace-hopes-wti-and-brent-lose-more-than-7-for-the-week/"
+      "title": "NOWnews：央行週四理監事會",
+      "url": "https://www.nownews.com/news/6900462"
+    },
+    {
+      "title": "GV Wire（路透）：川普將於 G20 後宴請習近平",
+      "url": "https://gvwire.com/2026/12/12/trump-to-host-xi-for-dinner-at-end-of-g20-summit/"
     }
   ]
 }
