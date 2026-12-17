@@ -1,95 +1,57 @@
 {
-  "date": "2026-12-15",
-  "generatedAt": "2026-12-15 08:00",
-  "title": "台股小反彈，美股晶片股又轉弱",
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18 08:05",
+  "title": "晶片股狂飆，費半單日 +8.65%",
   "tldr": [
-    "費半昨夜 -3.07%，S&P 500 跌回修正區",
-    "台股 +0.58%，外資買超 249 億元",
-    "台灣央行週四決議，市場預期升半碼"
+    "費半 +8.65%、輝達約 +11.75%，晶片股強彈",
+    "台股 +3.80% 收 38,267，00631L +7.91%",
+    "台灣央行升息半碼，重貼現率 2.125%"
   ],
   "sections": [
     {
       "tag": "美股",
-      "head": "晶片股早盤漲、收盤跌",
-      "body": "費半 -3.07%、那斯達克 -1.18%、S&P 500 -1.15%；S&P 離 10 月高點約 -10.7%。"
+      "head": "晶片股兩天大反彈",
+      "body": "費半 +8.65%、那斯達克 +4.14%、S&P 500 +3.19%；輝達約 +11.75%，台積電 ADR +7.1%。"
     },
     {
       "tag": "美股",
-      "head": "甲骨文財報優於預期",
-      "body": "雲端營收年增 80%，盤後股價約 +3%；但單季自由現金流約負 244 億美元，燒錢仍是疑慮。"
+      "head": "美光財報亮眼，盤後反跌",
+      "body": "單季營收 636 億美元、年增約 366%，優於預期；但盤後股價約 -6%，市場嫌展望只小幅超標。"
     },
     {
       "tag": "台股",
-      "head": "外資回補，漲幅大半吐回",
-      "body": "加權 +0.58% 收 37,028 點，盤中曾漲近千點；外資買超 249 億，台積電 +1.99%。"
+      "head": "大漲 1,400 點，外資仍賣",
+      "body": "加權 +3.80% 收 38,267 點，台積電 +3.47%；投信買超 169 億，外資反手賣超 96 億。"
     },
     {
       "tag": "利率",
-      "head": "台灣央行可能升息",
-      "body": "12/17 理監事會，市場預期升半碼（0.125 個百分點）至 2.125%，終結連 10 次不動。"
+      "head": "央行結束連 10 凍",
+      "body": "重貼現率升至 2.125%、18 年新高，12/18 生效；同時放寬房市管制，並上修今年 GDP 至 13.5%。"
     },
     {
       "tag": "匯率",
-      "head": "台幣小升，收 33.04",
-      "body": "新台幣 12/14 收 33.04 元兌 1 美元、升 5.6 分；市場觀望本週歐、英、台、日多家央行決議。"
+      "head": "台幣貶到 33.12",
+      "body": "新台幣貶 2.2 分、3 週多新低；美元指數站上 106，市場加碼押注美國 1 月再升息。"
     },
     {
       "tag": "總經影響",
-      "head": "升息預期仍壓科技股",
-      "body": "美 1 月再升息機率約八成→資金成本高→晶片股估值被壓→台股權值股震盪；正二是兩倍日報酬，波動更大。"
+      "head": "升息壓力仍在，股匯不同調",
+      "body": "美國可能再升息→美元強、外資匯出→台幣偏弱；股價這次靠晶片反彈拉上來，但利率高仍會壓住估值。"
     }
   ],
   "watch": [
-    {
-      "when": "12/15（二）21:30",
-      "what": "美國 11 月生產者物價（PPI）"
-    },
-    {
-      "when": "12/16（三）上午",
-      "what": "川習 G20 後晚宴，談延長貿易休兵"
-    },
-    {
-      "when": "12/17（四）下午",
-      "what": "台灣央行利率決議"
-    },
-    {
-      "when": "12/18（五）清晨",
-      "what": "美光財報，看記憶體與 AI 需求"
-    }
+    {"when": "12/18（五）白天", "what": "日本央行利率決議，市場預期升到約 1.5%"},
+    {"when": "12/18（五）台股盤中", "what": "美光盤後跌約 6%，記憶體股反應"},
+    {"when": "2027 年 1 月", "what": "聯準會下次會議，市場預期可能再升息"}
   ],
-  "forYou": "00631L 12/14 盤中約 22.38 元，離一年高點 41.94 元約 -47%；近期跌幅大，若股票比例已偏離你設的門檻，照規則可能觸發再平衡，可先核對實際持股比例。",
+  "forYou": "00631L 昨收 23.74 元，仍比一年高點 41.94 元低約 -43%；單日 +7.91% 會讓正二占比回升，是否碰到再平衡門檻，可對照你自己的比例規則。",
   "sources": [
-    {
-      "title": "CEO Economy：美股 12/14 收盤",
-      "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-14"
-    },
-    {
-      "title": "Company Chronicle：S&P 500 回到修正區",
-      "url": "https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026"
-    },
-    {
-      "title": "Benzinga：甲骨文第 2 季財報",
-      "url": "https://www.benzinga.com/markets/earnings/26/12/64145572/oracle-tops-q2-estimates-as-cloud-revenue-jumps-80"
-    },
-    {
-      "title": "Unusual Whales：科技股拖累，甲骨文盤後走高",
-      "url": "https://unusualwhales.com/news/stock-market-close-tech-slides-oracle-after-hours-2026-12-14"
-    },
-    {
-      "title": "金秘書：12/14 台股衝高回落",
-      "url": "https://vocus.cc/article/6b1fa605fd897800010e6c53"
-    },
-    {
-      "title": "鉅亨網：新台幣收 33.04 元",
-      "url": "https://news.cnyes.com/news/id/6692962"
-    },
-    {
-      "title": "NOWnews：央行週四理監事會",
-      "url": "https://www.nownews.com/news/6900462"
-    },
-    {
-      "title": "GV Wire（路透）：川普將於 G20 後宴請習近平",
-      "url": "https://gvwire.com/2026/12/12/trump-to-host-xi-for-dinner-at-end-of-g20-summit/"
-    }
+    {"title": "鉅亨網：〈美股盤後〉輝達飆近12%！費半大漲8%", "url": "https://news.cnyes.com/news/id/6697257"},
+    {"title": "MoneyDJ：盧特尼克作證、輝達帶頭飆 費半漲逾8%", "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=60efe015-d063-4af8-ab07-350956cd90de"},
+    {"title": "FX Leaders：Micron Tops Estimates but MU Dives after Earnings", "url": "https://www.fxleaders.com/news/2026/12/17/micron-tops-estimates-as-revenue-soars-but-mu-stock-dives-after-earnings/"},
+    {"title": "華視（中央社）：央行升息半碼、重貼現率寫18年新高", "url": "https://news.cts.com.tw/cna/money/202612/202612173113046.html"},
+    {"title": "鉅亨網：台股強彈1400點 外資反手調節96億", "url": "https://news.cnyes.com/news/id/6696646"},
+    {"title": "Yahoo（中央社）：股匯不同調 新台幣收33.12元", "url": "https://tw.stock.yahoo.com/news/%E8%82%A1%E5%8C%AF%E4%B8%8D%E5%90%8C%E8%AA%BF-%E5%8F%B0%E8%82%A1%E6%BC%B21400%E9%BB%9E%E6%96%B0%E5%8F%B0%E5%B9%A3%E6%94%B633-12%E5%85%83%E9%80%BE3%E9%80%B1%E6%96%B0%E4%BD%8E-102852050.html"},
+    {"title": "日銀12月会合 12/18結果発表 1.5%へ利上げ報道", "url": "https://go-hoikushi.com/nichigin-12gatsu-kaigo-2026-riage/"}
   ]
 }
