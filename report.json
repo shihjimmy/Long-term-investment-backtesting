@@ -1,57 +1,87 @@
 {
-  "date": "2026-12-18",
-  "generatedAt": "2026-12-18 08:05",
-  "title": "晶片股狂飆，費半單日 +8.65%",
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19 08:15",
+  "title": "美股連三紅，美光重挫拖晶片",
   "tldr": [
-    "費半 +8.65%、輝達約 +11.75%，晶片股強彈",
-    "台股 +3.80% 收 38,267，00631L +7.91%",
-    "台灣央行升息半碼，重貼現率 2.125%"
+    "那斯達克 +1.92%，週漲 +5.5%，連 3 紅",
+    "美光 -6.22%，台積電 ADR -0.56%",
+    "美債 10 年約 4.98%，逼近 5%"
   ],
   "sections": [
     {
       "tag": "美股",
-      "head": "晶片股兩天大反彈",
-      "body": "費半 +8.65%、那斯達克 +4.14%、S&P 500 +3.19%；輝達約 +11.75%，台積電 ADR +7.1%。"
+      "head": "連三紅，週漲逾 3%",
+      "body": "道瓊 +1.23%、S&P 500 +1.46%、那斯達克 +1.92%；S&P 本週 +3.3%，VIX 降到 17.4。"
     },
     {
       "tag": "美股",
-      "head": "美光財報亮眼，盤後反跌",
-      "body": "單季營收 636 億美元、年增約 366%，優於預期；但盤後股價約 -6%，市場嫌展望只小幅超標。"
+      "head": "美光財報好，股價反跌",
+      "body": "美光 -6.22%，下季展望只略高於預期；記憶體股跟跌，費半僅 +0.14%，輝達 +2.50%。"
     },
     {
       "tag": "台股",
-      "head": "大漲 1,400 點，外資仍賣",
-      "body": "加權 +3.80% 收 38,267 點，台積電 +3.47%；投信買超 169 億，外資反手賣超 96 億。"
+      "head": "盤中衝 39K，收小漲",
+      "body": "加權 +0.44% 收 38,437 點，盤中一度大漲逾千點後回吐；台積電 +1.67% 收 2,125 元。"
     },
     {
       "tag": "利率",
-      "head": "央行結束連 10 凍",
-      "body": "重貼現率升至 2.125%、18 年新高，12/18 生效；同時放寬房市管制，並上修今年 GDP 至 13.5%。"
+      "head": "殖利率逼近 5%",
+      "body": "美債 10 年約 4.98%；紐約 Fed 總裁威廉斯表示 AI 需求推升通膨，利率可能還要更高。"
     },
     {
       "tag": "匯率",
-      "head": "台幣貶到 33.12",
-      "body": "新台幣貶 2.2 分、3 週多新低；美元指數站上 106，市場加碼押注美國 1 月再升息。"
+      "head": "台幣持平在 33 附近",
+      "body": "美元兌台幣約 33.07，與前日幾乎不變，仍在近一年偏弱區間（一年最貶約 33.30）。"
     },
     {
       "tag": "總經影響",
-      "head": "升息壓力仍在，股匯不同調",
-      "body": "美國可能再升息→美元強、外資匯出→台幣偏弱；股價這次靠晶片反彈拉上來，但利率高仍會壓住估值。"
+      "head": "利率高檔，壓著股票估值",
+      "body": "通膨未退→Fed 可能再升息→美債殖利率高、美元強→外資資金偏向美元，台股估值與正二波動都受壓。"
     }
   ],
   "watch": [
-    {"when": "12/18（五）白天", "what": "日本央行利率決議，市場預期升到約 1.5%"},
-    {"when": "12/18（五）台股盤中", "what": "美光盤後跌約 6%，記憶體股反應"},
-    {"when": "2027 年 1 月", "what": "聯準會下次會議，市場預期可能再升息"}
+    {
+      "when": "12/21（一）",
+      "what": "台灣公股銀行調升存款利率生效"
+    },
+    {
+      "when": "12/23（三）晚上 9:30",
+      "what": "美國第 3 季 GDP 終值、初領失業金"
+    },
+    {
+      "when": "12/25（五）",
+      "what": "聖誕節，美股休市"
+    }
   ],
-  "forYou": "00631L 昨收 23.74 元，仍比一年高點 41.94 元低約 -43%；單日 +7.91% 會讓正二占比回升，是否碰到再平衡門檻，可對照你自己的比例規則。",
+  "forYou": "00631L 週五收 23.79 元，比一年高點 41.94 元低約 -43%；大盤波動大時，正二占比可能偏離你的門檻，照規則檢查是否觸發再平衡即可。",
   "sources": [
-    {"title": "鉅亨網：〈美股盤後〉輝達飆近12%！費半大漲8%", "url": "https://news.cnyes.com/news/id/6697257"},
-    {"title": "MoneyDJ：盧特尼克作證、輝達帶頭飆 費半漲逾8%", "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=60efe015-d063-4af8-ab07-350956cd90de"},
-    {"title": "FX Leaders：Micron Tops Estimates but MU Dives after Earnings", "url": "https://www.fxleaders.com/news/2026/12/17/micron-tops-estimates-as-revenue-soars-but-mu-stock-dives-after-earnings/"},
-    {"title": "華視（中央社）：央行升息半碼、重貼現率寫18年新高", "url": "https://news.cts.com.tw/cna/money/202612/202612173113046.html"},
-    {"title": "鉅亨網：台股強彈1400點 外資反手調節96億", "url": "https://news.cnyes.com/news/id/6696646"},
-    {"title": "Yahoo（中央社）：股匯不同調 新台幣收33.12元", "url": "https://tw.stock.yahoo.com/news/%E8%82%A1%E5%8C%AF%E4%B8%8D%E5%90%8C%E8%AA%BF-%E5%8F%B0%E8%82%A1%E6%BC%B21400%E9%BB%9E%E6%96%B0%E5%8F%B0%E5%B9%A3%E6%94%B633-12%E5%85%83%E9%80%BE3%E9%80%B1%E6%96%B0%E4%BD%8E-102852050.html"},
-    {"title": "日銀12月会合 12/18結果発表 1.5%へ利上げ報道", "url": "https://go-hoikushi.com/nichigin-12gatsu-kaigo-2026-riage/"}
+    {
+      "title": "鉅亨網：美股盤後 科技股領軍連3紅",
+      "url": "https://news.cnyes.com/news/id/6698439"
+    },
+    {
+      "title": "自由財經：道瓊漲逾600點連三紅 台積電ADR反跌",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5677464"
+    },
+    {
+      "title": "Yahoo Finance: Stock market today Dec 18",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+    },
+    {
+      "title": "The Company Chronicle: Stocks close higher a third day",
+      "url": "https://thecompanychronicle.com/story/stocks-close-nasdaq-up-1-9-percent-sp500-3-3-percent-week-micron-falls-6-2-percent-december-18-2026"
+    },
+    {
+      "title": "鉅亨網：紐約Fed總裁威廉斯估利率還得升",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1aaXRkN1pEMVhNZG8tLVFEWU9MX29XbktKamZwN25uZFM2eWk4T0plMEtqWUUxREZnN0pSSXB0cExKLXlHR282VzNPaWcxcGM?oc=5"
+    },
+    {
+      "title": "中央社：央行升息國銀存款利率12/21起調整",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBZX0ZrX0hjNnB6U09KYW55ZXJBTWlEeHI3RTBwMDdlMHNWMGwwZVJmQUx3Q19FMFdxYy1HclZCS0M3VnRVYnpRMjQtbEVlRlhKZjNmMTBzS2RJMEdkSnc?oc=5"
+    },
+    {
+      "title": "民視財經網：台股一度飆漲1100點 39K曇花一現",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5BMUU3V2VZM1dXb0dJN0RraUl5Qndva3RBOFBkN09WT1RLMVZyRzdlSFR5bVZIeTUycHdRekY3TjFrb1FlZjRjd19DNVdJdnVhVjluX3d0WVhnLVlVZV83dXNLelRzQQ?oc=5"
+    }
   ]
 }
